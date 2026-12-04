@@ -1,0 +1,92 @@
+[
+ {
+  "word": "Raat",
+  "start": 0.0,
+  "end": 0.267
+ },
+ {
+  "word": "ke",
+  "start": 0.325,
+  "end": 0.406
+ },
+ {
+  "word": "teen",
+  "start": 0.453,
+  "end": 0.615
+ },
+ {
+  "word": "baje",
+  "start": 0.673,
+  "end": 0.882
+ },
+ {
+  "word": "database",
+  "start": 0.929,
+  "end": 1.358
+ },
+ {
+  "word": "server",
+  "start": 1.382,
+  "end": 1.707
+ },
+ {
+  "word": "ki",
+  "start": 1.765,
+  "end": 1.881
+ },
+ {
+  "word": "disk",
+  "start": 1.95,
+  "end": 2.229
+ },
+ {
+  "word": "kharaab",
+  "start": 2.299,
+  "end": 2.577
+ },
+ {
+  "word": "ho",
+  "start": 2.624,
+  "end": 2.682
+ },
+ {
+  "word": "gayi.",
+  "start": 2.74,
+  "end": 3.123
+ },
+ {
+  "word": "Orders,",
+  "start": 3.634,
+  "end": 4.342
+ },
+ {
+  "word": "users,",
+  "start": 4.783,
+  "end": 5.642
+ },
+ {
+  "word": "payments...",
+  "start": 5.793,
+  "end": 6.664
+ },
+ {
+  "word": "kya",
+  "start": 7.361,
+  "end": 7.512
+ },
+ {
+  "word": "saara",
+  "start": 7.57,
+  "end": 7.755
+ },
+ {
+  "word": "data",
+  "start": 7.802,
+  "end": 8.011
+ },
+ {
+  "word": "gaya?",
+  "start": 8.057,
+  "end": 8.591
+ }
+]
