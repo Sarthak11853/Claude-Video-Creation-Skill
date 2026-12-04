@@ -1,0 +1,30 @@
+#!/usr/bin/env python3
+"""Stand-in for whisper.cpp's `whisper-cli`, backed by OpenAI Whisper (pip openai-whisper).
+
+anidoodle's narrate.mjs runs:  whisper-cli -m MODEL -f WAV -l LANG -ml 1 -sow -ojf -of BASE -np -bs 5
+and reads BASE.json in whisper.cpp's full-JSON shape: {"transcription": [{"text", "offsets": {"from", "to"}}]},
+one segment per word (ms). This writes that shape from Whisper's own word timestamps, with no prompt,
+so the round-trip check still hears what was actually said. MODEL is an OpenAI Whisper .pt file or a
+model name (e.g. small.en).
+"""
+import json, sys, warnings
+warnings.filterwarnings("ignore")
+
+def arg(flag, default=None):
+    a = sys.argv[1:]
+    return a[a.index(flag) + 1] if flag in a else default
+
+model_arg, wav, lang, base = arg("-m", "small"), arg("-f"), arg("-l", "en"), arg("-of")
+beam = int(arg("-bs", "5"))
+if not wav or not base:
+    sys.exit("whisper-cli shim: need -f WAV and -of BASE")
+import whisper
+name = model_arg
+if name.endswith(".pt"):
+    import os
+    name = os.path.splitext(os.path.basename(name))[0]  # whisper.load_model accepts a name and finds ~/.cache/whisper/<name>.pt
+model = whisper.load_model(name, device="cpu")
+res = model.transcribe(wav, language=lang, word_timestamps=True, fp16=False, beam_size=beam, condition_on_previous_text=False)
+segs = [{"text": " " + w["word"].strip(), "offsets": {"from": int(round(w["start"] * 1000)), "to": int(round(w["end"] * 1000))}}
+        for s in res["segments"] for w in s.get("words", []) if w["word"].strip()]
+json.dump({"transcription": segs}, open(base + ".json", "w"))

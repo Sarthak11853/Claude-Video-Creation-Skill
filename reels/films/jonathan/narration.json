@@ -1,0 +1,101 @@
+{
+  "fps": 30,
+  "provider": "elevenlabs",
+  "voice": {
+    "id": "cgSgspJ2msm6clMCkdW9",
+    "model": "eleven_multilingual_v2",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "seed": 194,
+    "speed": 0.92,
+    "style": 0.3
+  },
+  "lead": 9,
+  "tail": 36,
+  "pause": 0.8,
+  "lang": "en",
+  "aliases": {
+    "Helena": [
+      "helena",
+      "elena"
+    ],
+    "Jonathan": [
+      "jonathan"
+    ],
+    "Saint": [
+      "st"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Do you know... who the oldest living land animal in history is?",
+      "voice": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "model": "eleven_multilingual_v2",
+        "stability": 0.4,
+        "similarity": 0.8,
+        "seed": 194,
+        "speed": 0.85,
+        "style": 0.3
+      },
+      "display": "Do you know who the oldest living land animal in history is?"
+    },
+    {
+      "id": "s2",
+      "text": "Meet Jonathan! He is officially the oldest verified tortoise in recorded history."
+    },
+    {
+      "id": "s3",
+      "text": "Jonathan also holds the ultimate distinction of being the oldest living land animal."
+    },
+    {
+      "id": "s4",
+      "text": "He lives on the peaceful grounds of Plantation House on Saint Helena."
+    },
+    {
+      "id": "s5",
+      "text": "This location is the official residence of the governor of Saint Helena."
+    },
+    {
+      "id": "s6",
+      "text": "Jonathan is now blind from cataracts and has lost his sense of smell."
+    },
+    {
+      "id": "s7",
+      "text": "Even without smell or sight, Jonathan has retained his good hearing!"
+    },
+    {
+      "id": "s8",
+      "text": "He is so special, he even appears on Saint Helena's five pence coin!"
+    },
+    {
+      "id": "s9",
+      "text": "In November twenty twenty two, the Governor of Saint Helena granted him an official birthday.",
+      "display": "In November 2022, the Governor of Saint Helena granted him an official birthday.",
+      "voice": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "model": "eleven_multilingual_v2",
+        "stability": 0.4,
+        "similarity": 0.8,
+        "seed": 194,
+        "speed": 0.85,
+        "style": 0.3
+      }
+    },
+    {
+      "id": "s10",
+      "text": "His new official birthday is December fourth! Follow for more amazing facts!",
+      "display": "His new official birthday is December 4! Follow for more amazing facts!",
+      "voice": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "model": "eleven_multilingual_v2",
+        "stability": 0.4,
+        "similarity": 0.8,
+        "seed": 194,
+        "speed": 0.85,
+        "style": 0.3
+      }
+    }
+  ]
+}
