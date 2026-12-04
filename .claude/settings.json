@@ -1,0 +1,27 @@
+{
+  "enabledPlugins": {
+    "anidoodle@alexgreensh-anidoodle": true,
+    "brag@brag": true,
+    "lemo-opuscar@lemolab": true
+  },
+  "extraKnownMarketplaces": {
+    "alexgreensh-anidoodle": {
+      "source": {
+        "source": "github",
+        "repo": "alexgreensh/anidoodle"
+      }
+    },
+    "brag": {
+      "source": {
+        "source": "github",
+        "repo": "latent-spaces/brag"
+      }
+    },
+    "lemolab": {
+      "source": {
+        "source": "github",
+        "repo": "lemomo-ai/lemo-opuscar"
+      }
+    }
+  }
+}
