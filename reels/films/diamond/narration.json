@@ -1,0 +1,84 @@
+{
+  "fps": 30,
+  "provider": "elevenlabs",
+  "voice": {
+    "id": "cgSgspJ2msm6clMCkdW9",
+    "model": "eleven_multilingual_v2",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "seed": 45,
+    "speed": 0.88,
+    "style": 0.3
+  },
+  "lead": 9,
+  "tail": 36,
+  "pause": 0.75,
+  "lang": "en",
+  "aliases": {
+    "carbon-rich": [
+      "carbonrich",
+      "carbon",
+      "rich"
+    ],
+    "Uranus": [
+      "uranus",
+      "urinous",
+      "yurinus"
+    ],
+    "Neptune": [
+      "neptune"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "What if I told you... diamonds might rain inside other planets?",
+      "display": "What if I told you diamonds might rain inside other planets?"
+    },
+    {
+      "id": "s2",
+      "text": "Scientists think this could happen deep inside Neptune and Uranus."
+    },
+    {
+      "id": "s3",
+      "text": "But this is nothing like ordinary rain falling from clouds."
+    },
+    {
+      "id": "s4",
+      "text": "These planets contain compounds made of carbon and hydrogen, including methane."
+    },
+    {
+      "id": "s5",
+      "text": "Deep inside, enormous pressure and heat can transform these carbon-rich materials."
+    },
+    {
+      "id": "s6",
+      "text": "Under the right conditions, carbon atoms can arrange into tiny diamond crystals."
+    },
+    {
+      "id": "s7",
+      "text": "Being denser than surrounding material, the diamonds could sink deeper into the planet.",
+      "voice": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "model": "eleven_multilingual_v2",
+        "stability": 0.4,
+        "similarity": 0.8,
+        "seed": 52,
+        "speed": 0.88,
+        "style": 0.3
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Researchers recreated similar conditions in laboratories and detected tiny diamonds forming."
+    },
+    {
+      "id": "s9",
+      "text": "We have not directly observed this rain on those planets, but experiments support the idea."
+    },
+    {
+      "id": "s10",
+      "text": "So the solar system might have its own natural diamond factories. Follow for more!"
+    }
+  ]
+}
