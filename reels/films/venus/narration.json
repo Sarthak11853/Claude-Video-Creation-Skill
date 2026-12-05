@@ -1,0 +1,97 @@
+{
+  "fps": 30,
+  "provider": "elevenlabs",
+  "voice": {
+    "id": "cgSgspJ2msm6clMCkdW9",
+    "model": "eleven_multilingual_v2",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "seed": 208,
+    "speed": 0.95,
+    "style": 0.3
+  },
+  "lead": 9,
+  "tail": 36,
+  "pause": 0.7,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz"
+    ],
+    "Venus": [
+      "venus"
+    ],
+    "Mind-blowing": [
+      "mind",
+      "blowing",
+      "mindblowing"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "factoons",
+      "factunes"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Imagine a planet where an entire year ends... before the planet finishes one spin!",
+      "display": "Imagine a planet where an entire year ends before the planet finishes one spin!"
+    },
+    {
+      "id": "s2",
+      "text": "That planet is Venus, the second planet from the Sun."
+    },
+    {
+      "id": "s3",
+      "text": "Earth takes about twenty-four hours to spin once on its axis.",
+      "display": "Earth takes about 24 hours to spin once on its axis."
+    },
+    {
+      "id": "s4",
+      "text": "But Venus takes about two hundred forty-three Earth days to complete one spin!",
+      "display": "But Venus takes about 243 Earth days to complete one spin!"
+    },
+    {
+      "id": "s5",
+      "text": "Yet Venus completes its journey around the Sun in only two hundred twenty-five Earth days.",
+      "display": "Yet Venus completes its journey around the Sun in only 225 Earth days."
+    },
+    {
+      "id": "s6",
+      "text": "So its year ends before it completes a single rotation. Mind-blowing, right?"
+    },
+    {
+      "id": "s7",
+      "text": "And unlike Earth, Venus rotates in the opposite direction."
+    },
+    {
+      "id": "s8",
+      "text": "That means the Sun appears to rise in the west and set in the east!",
+      "voice": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "model": "eleven_multilingual_v2",
+        "stability": 0.4,
+        "similarity": 0.8,
+        "seed": 208,
+        "speed": 0.78,
+        "style": 0.3
+      },
+      "pauseAfter": 1.0
+    },
+    {
+      "id": "s9",
+      "text": "But wait! From one sunrise to the next, it takes about one hundred seventeen Earth days.",
+      "display": "But wait! From one sunrise to the next, it takes about 117 Earth days."
+    },
+    {
+      "id": "s10",
+      "text": "So a full spin and a sunrise-to-sunrise day are different! Follow FactToonz for more.",
+      "display": "So a full spin and a sunrise-to-sunrise day are different! Follow Fact Toonz for more."
+    }
+  ]
+}
