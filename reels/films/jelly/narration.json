@@ -1,0 +1,106 @@
+{
+  "fps": 30,
+  "provider": "elevenlabs",
+  "voice": {
+    "id": "cgSgspJ2msm6clMCkdW9",
+    "model": "eleven_multilingual_v2",
+    "stability": 0.4,
+    "similarity": 0.8,
+    "seed": 45,
+    "speed": 0.86,
+    "style": 0.3
+  },
+  "lead": 9,
+  "tail": 36,
+  "pause": 1.0,
+  "lang": "en",
+  "aliases": {
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "factoons",
+      "factunes"
+    ],
+    "cyst": [
+      "cist",
+      "sist"
+    ],
+    "polyp": [
+      "polip",
+      "pollup"
+    ],
+    "free-swimming": [
+      "freeswimming"
+    ],
+    "cells": [
+      "sells"
+    ],
+    "jellyfish's": [
+      "jellyfishes",
+      "jellyfish"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Imagine if you could grow old... then restart your life!",
+      "display": "Imagine if you could grow old, then restart your life!"
+    },
+    {
+      "id": "s2",
+      "text": "This tiny jellyfish has a real biological reset button."
+    },
+    {
+      "id": "s3",
+      "text": "It is even smaller than your little fingernail."
+    },
+    {
+      "id": "s4",
+      "text": "When injured or starving, it can do something extraordinary."
+    },
+    {
+      "id": "s5",
+      "text": "Its bell collapses, its tentacles retract, and it forms a tiny cyst."
+    },
+    {
+      "id": "s6",
+      "text": "From that cyst, a new polyp develops on the ocean floor.",
+      "voice": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "model": "eleven_multilingual_v2",
+        "stability": 0.4,
+        "similarity": 0.8,
+        "seed": 52,
+        "speed": 0.82,
+        "style": 0.3
+      }
+    },
+    {
+      "id": "s7",
+      "text": "The polyp can produce new free-swimming jellyfish, restarting the cycle."
+    },
+    {
+      "id": "s8",
+      "text": "Scientists study how the jellyfish's cells change roles during this remarkable transformation.",
+      "voice": {
+        "id": "cgSgspJ2msm6clMCkdW9",
+        "model": "eleven_multilingual_v2",
+        "stability": 0.4,
+        "similarity": 0.8,
+        "seed": 46,
+        "speed": 0.86,
+        "style": 0.3
+      }
+    },
+    {
+      "id": "s9",
+      "text": "But immortal does not mean invincible. Predators can still eat it."
+    },
+    {
+      "id": "s10",
+      "text": "Would you restart your life if you could? Follow FactToonz for more!",
+      "display": "Would you restart your life if you could? Follow Fact Toonz for more!"
+    }
+  ]
+}
