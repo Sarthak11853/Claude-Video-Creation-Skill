@@ -1,0 +1,27 @@
+{
+  "fps": 30,
+  "provider": "elevenlabs",
+  "voice": { "id": "cgSgspJ2msm6clMCkdW9", "model": "eleven_multilingual_v2", "stability": 0.4, "similarity": 0.8, "seed": 45, "speed": 0.9, "style": 0.35 },
+  "lead": 9,
+  "tail": 36,
+  "pause": 0.75,
+  "lang": "en",
+  "aliases": {
+    "three-D": ["3d", "three", "d", "threed"],
+    "wombat": ["wombat", "wambat"],
+    "wombats": ["wombats", "wambats"],
+    "marsupial": ["marsupial"]
+  },
+  "lines": [
+    { "id": "s1", "text": "Nature has its own three-D printer... and it's inside this adorable animal!", "display": "Nature has its own 3D printer, and it's inside this adorable animal!" },
+    { "id": "s2", "text": "Meet the wombat, an Australian marsupial with a very unusual talent." },
+    { "id": "s3", "text": "Instead of ordinary pellets, this animal produces poop shaped like tiny cubes!" },
+    { "id": "s4", "text": "But how can a soft, round intestine make something with corners?" },
+    { "id": "s5", "text": "Researchers discovered that the secret lies near the end of its large intestine." },
+    { "id": "s6", "text": "Some parts of the intestinal wall are stiffer, while other parts stretch more easily." },
+    { "id": "s7", "text": "Repeated muscle contractions gradually shape the material into flat sides and rounded corners." },
+    { "id": "s8", "text": "One possible advantage? Cubes may stay in place better than round pellets." },
+    { "id": "s9", "text": "Wombats leave droppings to communicate, including marking areas they use." },
+    { "id": "s10", "text": "Who knew nature was this good at geometry? Follow for more amazing facts!" }
+  ]
+}
