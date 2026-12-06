@@ -1,0 +1,99 @@
+{
+ "fps": 30,
+ "provider": "elevenlabs",
+ "voice": {
+  "id": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.4,
+  "similarity": 0.8,
+  "seed": 71,
+  "speed": 0.88,
+  "style": 0.35
+ },
+ "lead": 18,
+ "tail": 36,
+ "pause": 0.9,
+ "lang": "en",
+ "aliases": {
+  "B.C.E.": [
+   "bc",
+   "bce",
+   "bca",
+   "bcd"
+  ],
+  "Giza": [
+   "geezer",
+   "gisa",
+   "giza's",
+   "gizeh"
+  ],
+  "pyramid's": [
+   "pyramids",
+   "pyramid"
+  ],
+  "fast-forward": [
+   "fastforward"
+  ],
+  "twentieth": [
+   "twenty",
+   "20th"
+  ],
+  "Toonz": [
+   "tunes",
+   "toons",
+   "tunez",
+   "toon"
+  ]
+ },
+ "lines": [
+  {
+   "id": "s1",
+   "text": "Which was closer to Cleopatra... the pyramids being built, or the Moon landing?",
+   "display": "Which was closer to Cleopatra: the pyramids being built, or the Moon landing?"
+  },
+  {
+   "id": "s2",
+   "text": "Around 2560 B.C.E., the Great Pyramid of Giza was completed.",
+   "display": "Around 2560 BCE, the Great Pyramid of Giza was completed."
+  },
+  {
+   "id": "s3",
+   "text": "Centuries passed, and the pyramid became an ancient monument."
+  },
+  {
+   "id": "s4",
+   "text": "Cleopatra was born around sixty-nine B.C.E., nearly two thousand five hundred years later.",
+   "display": "Cleopatra was born around 69 BCE, nearly 2,500 years later.",
+   "pauseAfter": 1.25
+  },
+  {
+   "id": "s5",
+   "text": "By the end of her life... the pyramid was already about two thousand, five hundred thirty years old.",
+   "display": "By the end of her life, the pyramid was already about 2,530 years old.",
+   "pauseAfter": 1.0
+  },
+  {
+   "id": "s6",
+   "text": "Now fast-forward through history to the twentieth century."
+  },
+  {
+   "id": "s7",
+   "text": "On July twentieth, nineteen sixty-nine, Apollo eleven landed humans on the Moon.",
+   "display": "On July 20, 1969, Apollo 11 landed humans on the Moon."
+  },
+  {
+   "id": "s8",
+   "text": "That was only one thousand, nine hundred ninety-eight years after Cleopatra died.",
+   "display": "That was only 1,998 years after Cleopatra died."
+  },
+  {
+   "id": "s9",
+   "text": "So she lived over five hundred years closer to the Moon landing than the pyramid's completion.",
+   "display": "So she lived over 500 years closer to the Moon landing than the pyramid's completion."
+  },
+  {
+   "id": "s10",
+   "text": "History is much stranger than it feels. Follow Fact Toonz for more amazing facts!"
+  }
+ ]
+}

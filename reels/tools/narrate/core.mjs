@@ -148,6 +148,8 @@ export const aliasEq = (aliases = {}) => {
  */
 export const whisperWords = (json) => (json?.transcription ?? [])
   .map((s) => ({ text: String(s.text ?? "").trim(), t0: (s.offsets?.from ?? 0) / 1000, t1: (s.offsets?.to ?? 0) / 1000 }))
+  // whisper splits a thousands separator into its own word ("2" ",500"): glue it back to one number
+  .reduce((out, w) => { const p = out[out.length - 1]; if (p && /^\d{1,3}(,\d{3})*$/.test(p.text) && /^,\d{3}\b/.test(w.text)) out[out.length - 1] = { text: p.text + w.text, t0: p.t0, t1: w.t1 }; else out.push(w); return out; }, [])
   .filter((w) => w.text && !/^\[.*\]$/.test(w.text) && tokenWords(w.text).length);
 
 /**
