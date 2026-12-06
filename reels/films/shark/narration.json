@@ -1,0 +1,25 @@
+{
+  "fps": 30,
+  "provider": "elevenlabs",
+  "voice": { "id": "cgSgspJ2msm6clMCkdW9", "model": "eleven_multilingual_v2", "stability": 0.4, "similarity": 0.8, "seed": 61, "speed": 0.86, "style": 0.35 },
+  "lead": 24,
+  "tail": 36,
+  "pause": 1.0,
+  "lang": "en",
+  "aliases": {
+    "shark-like": ["shark", "like", "sharklike"],
+    "Earth's": ["earth's", "earths", "earth"]
+  },
+  "lines": [
+    { "id": "s1", "text": "What if I told you... shark ancestors are older than trees?", "display": "What if I told you shark ancestors are older than trees?" },
+    { "id": "s2", "text": "Travel back roughly four hundred fifty million years, to an ancient ocean.", "display": "Travel back roughly 450 million years, to an ancient ocean." },
+    { "id": "s3", "text": "There were no forests like the ones we know today." },
+    { "id": "s4", "text": "Tiny fossil scales suggest shark-like ancestors already existed." },
+    { "id": "s5", "text": "Confirmed shark scales date back around four hundred twenty million years.", "display": "Confirmed shark scales date back around 420 million years." },
+    { "id": "s6", "text": "Some of the oldest known fossil forests are about three hundred ninety million years old.", "display": "Some of the oldest known fossil forests are about 390 million years old." },
+    { "id": "s7", "text": "That puts the shark lineage tens of millions of years ahead." },
+    { "id": "s8", "text": "Ancient shark relatives were not identical to modern sharks." },
+    { "id": "s9", "text": "Their lineage survived enormous changes in Earth's history." },
+    { "id": "s10", "text": "Next time you see a shark, remember its incredible history. Follow for more amazing facts!" }
+  ]
+}
