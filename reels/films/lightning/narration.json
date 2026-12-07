@@ -1,0 +1,77 @@
+{
+ "fps": 30,
+ "provider": "elevenlabs",
+ "voice": {
+  "id": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.4,
+  "similarity": 0.8,
+  "seed": 91,
+  "speed": 0.88,
+  "style": 0.35
+ },
+ "lead": 18,
+ "tail": 36,
+ "pause": 0.9,
+ "lang": "en",
+ "aliases": {
+  "Celsius": [
+   "celsius",
+   "celcius"
+  ],
+  "Sun's": [
+   "suns",
+   "sun's"
+  ],
+  "twenty-eight": [
+   "twentyeight"
+  ]
+ },
+ "lines": [
+  {
+   "id": "s1",
+   "text": "What on Earth... can get five times hotter than the surface of the Sun?",
+   "display": "What on Earth can get 5 times hotter than the surface of the Sun?"
+  },
+  {
+   "id": "s2",
+   "text": "The visible surface of our Sun is about five thousand five hundred degrees Celsius.",
+   "display": "The visible surface of our Sun is about 5,500 degrees Celsius."
+  },
+  {
+   "id": "s3",
+   "text": "But lightning can heat the air around it to roughly twenty-eight thousand degrees!",
+   "display": "But lightning can heat the air around it to roughly 28,000 degrees!"
+  },
+  {
+   "id": "s4",
+   "text": "That is about five times... the temperature of the Sun's visible surface.",
+   "display": "That is about 5 times the temperature of the Sun's visible surface."
+  },
+  {
+   "id": "s5",
+   "text": "Inside storm clouds, moving particles help separate positive and negative electrical charges."
+  },
+  {
+   "id": "s6",
+   "text": "When the electrical difference becomes large enough, a powerful discharge can travel through the air."
+  },
+  {
+   "id": "s7",
+   "text": "The electrical discharge transfers energy to the air, heating it incredibly quickly."
+  },
+  {
+   "id": "s8",
+   "text": "The hot air expands rapidly, creating a booming pressure wave that we hear as thunder."
+  },
+  {
+   "id": "s9",
+   "text": "Of course... the Sun's core is far hotter, at around fifteen million degrees Celsius.",
+   "display": "Of course, the Sun's core is far hotter, at around 15 million degrees Celsius."
+  },
+  {
+   "id": "s10",
+   "text": "Next time you hear thunder, remember this incredible science. Follow for more amazing facts!"
+  }
+ ]
+}
