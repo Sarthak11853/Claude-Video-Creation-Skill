@@ -1,0 +1,86 @@
+{
+ "fps": 30,
+ "provider": "elevenlabs",
+ "voice": {
+  "id": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.4,
+  "similarity": 0.8,
+  "seed": 81,
+  "speed": 0.88,
+  "style": 0.35
+ },
+ "lead": 18,
+ "tail": 36,
+ "pause": 0.9,
+ "lang": "en",
+ "aliases": {
+  "metre": [
+   "meter"
+  ],
+  "metres": [
+   "meters"
+  ],
+  "kilometre": [
+   "kilometer"
+  ],
+  "kilograms": [
+   "kg",
+   "kilogram"
+  ],
+  "tonnes": [
+   "tons",
+   "tonne"
+  ],
+  "cumulus": [
+   "cumulous",
+   "cumulis"
+  ]
+ },
+ "lines": [
+  {
+   "id": "s1",
+   "text": "That fluffy cloud above you could weigh as much as a hundred elephants!",
+   "display": "That fluffy cloud above you could weigh as much as 100 elephants!"
+  },
+  {
+   "id": "s2",
+   "text": "A typical cumulus cloud can contain five hundred thousand kilograms of water.",
+   "display": "A typical cumulus cloud can contain 500,000 kilograms of water."
+  },
+  {
+   "id": "s3",
+   "text": "But clouds are not solid objects. They contain countless tiny water droplets."
+  },
+  {
+   "id": "s4",
+   "text": "A cubic metre of cumulus cloud might contain only half a gram of liquid water."
+  },
+  {
+   "id": "s5",
+   "text": "Now imagine a cloud roughly one kilometre wide, long and tall. That is a billion cubic metres!",
+   "display": "Now imagine a cloud roughly 1 kilometre wide, long and tall. That is a billion cubic metres!"
+  },
+  {
+   "id": "s6",
+   "text": "Add all that water together... and you get about five hundred metric tonnes.",
+   "display": "Add all that water together, and you get about 500 metric tonnes."
+  },
+  {
+   "id": "s7",
+   "text": "So why does it not crash down? Tiny droplets fall very slowly through air."
+  },
+  {
+   "id": "s8",
+   "text": "Rising air can carry those droplets upward, helping keep the cloud visible."
+  },
+  {
+   "id": "s9",
+   "text": "When droplets grow large enough, they can fall as rain. That is gravity at work!"
+  },
+  {
+   "id": "s10",
+   "text": "Next time you see a cloud, imagine all that water floating above you. Follow for more amazing facts!"
+  }
+ ]
+}
