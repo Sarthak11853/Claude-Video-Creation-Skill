@@ -1,0 +1,105 @@
+{
+ "fps": 30,
+ "provider": "files",
+ "voice": {
+  "id": "cgSgspJ2msm6clMCkdW9",
+  "model": "eleven_multilingual_v2",
+  "stability": 0.4,
+  "similarity": 0.8,
+  "seed": 101,
+  "speed": 0.88,
+  "style": 0.35,
+  "dir": "takes",
+  "note": "ElevenLabs takes (voice Jessica, eleven_multilingual_v2) kept as files. s2 ends on the word Antarctica cut from the s4 take, before its next word: the ASR guesses a following s from that cut, so Antarctica also accepts antarcticas."
+ },
+ "lead": 18,
+ "tail": 36,
+ "pause": 0.9,
+ "lang": "en",
+ "aliases": {
+  "kilometres": [
+   "kilometers",
+   "kilometres",
+   "kilometre"
+  ],
+  "millimetres": [
+   "millimeters",
+   "millimetres"
+  ],
+  "vapour": [
+   "vapor",
+   "vapour"
+  ],
+  "Antarctica's": [
+   "antarcticas",
+   "antarctica's"
+  ],
+  "world's": [
+   "worlds",
+   "world's"
+  ],
+  "fourteen": [
+   "14"
+  ],
+  "fifty": [
+   "50"
+  ],
+  "sixty": [
+   "60"
+  ],
+  "nine": [
+   "9"
+  ],
+  "Antarctica": [
+   "antarctica",
+   "antarcticas"
+  ]
+ },
+ "lines": [
+  {
+   "id": "s1",
+   "text": "Think the Sahara is the biggest desert on Earth? Think again!"
+  },
+  {
+   "id": "s2",
+   "text": "The real winner is a frozen continent... Antarctica!",
+   "display": "The real winner is a frozen continent: Antarctica!"
+  },
+  {
+   "id": "s3",
+   "text": "A desert is defined by how little precipitation it receives, not by temperature."
+  },
+  {
+   "id": "s4",
+   "text": "Antarctica spans roughly fourteen million square kilometres.",
+   "display": "Antarctica spans roughly 14 million square kilometres."
+  },
+  {
+   "id": "s5",
+   "text": "The Sahara, the largest hot desert, covers roughly nine million.",
+   "display": "The Sahara, the largest hot desert, covers roughly 9 million."
+  },
+  {
+   "id": "s6",
+   "text": "Some interior areas receive as little as fifty millimetres of precipitation annually.",
+   "display": "Some interior areas receive as little as 50 millimetres of precipitation annually."
+  },
+  {
+   "id": "s7",
+   "text": "Extremely cold air can hold much less water vapour than warm air."
+  },
+  {
+   "id": "s8",
+   "text": "Snow can accumulate into thick ice over thousands of years."
+  },
+  {
+   "id": "s9",
+   "text": "Antarctica's ice holds around sixty percent of all the world's fresh water.",
+   "display": "Antarctica's ice holds around 60 percent of all the world's fresh water."
+  },
+  {
+   "id": "s10",
+   "text": "So the biggest desert is frozen, not sandy. Follow for more amazing facts!"
+  }
+ ]
+}

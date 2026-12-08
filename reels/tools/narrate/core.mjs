@@ -79,7 +79,7 @@ export const tokenWords = (raw) => {
   if (/\s/.test(t)) return t.split(/\s+/).flatMap(tokenWords);
   // strip the punctuation around the word, keep what lives inside it ($, %, :, ., ')
   const core = t.replace(/^[^\w$£€]+/, "").replace(/[^\w%]+$/, "");
-  if (!core) return t === "&" ? ["and"] : t === "+" ? ["plus"] : t === "@" ? ["at"] : [];
+  if (!core) return t === "&" ? ["and"] : t === "+" ? ["plus"] : t === "@" ? ["at"] : t === "%" ? ["percent"] : [];  // ASR prints "sixty percent" as "60" then a lone "%"
   const n = numberish(core);
   if (n) return n;
   if (core === "&") return ["and"];
