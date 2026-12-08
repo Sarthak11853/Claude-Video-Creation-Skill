@@ -1,0 +1,21 @@
+#!/opt/kokoro/bin/python3 -I
+# Minimal kokoro-tts compatible CLI over kokoro-onnx (Apache-2.0 Kokoro-82M, model files from the
+# kokoro-onnx GitHub release "model-files-v1.0"). Usage: kokoro-tts in.txt out.wav --voice af_heart --speed 1 [--lang en-us]
+import argparse, os, soundfile as sf
+from kokoro_onnx import Kokoro
+ap = argparse.ArgumentParser(); ap.add_argument("inp"); ap.add_argument("out")
+ap.add_argument("--voice", default="af_heart"); ap.add_argument("--speed", type=float, default=1.0); ap.add_argument("--lang", default="en-us")
+a = ap.parse_args()
+d = os.environ.get("KOKORO_MODEL_DIR", "/opt/kokoro/model")
+k = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
+# words the phonemizer gets wrong, as IPA; applied to the phonemized line, then fed back as phonemes
+LEX = {"achenes": "ˈeɪkiːnz", "achene": "ˈeɪkiːn"}
+text = open(a.inp).read().strip()
+if any(w in text.lower() for w in LEX):
+    ph = k.tokenizer.phonemize(text, a.lang)
+    for w, ipa in LEX.items():
+        ph = ph.replace(k.tokenizer.phonemize(w, a.lang).strip(), ipa)
+    samples, sr = k.create(ph, voice=a.voice, speed=a.speed, lang=a.lang, is_phonemes=True)
+else:
+    samples, sr = k.create(text, voice=a.voice, speed=a.speed, lang=a.lang)
+sf.write(a.out, samples, sr)

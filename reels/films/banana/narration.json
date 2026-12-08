@@ -1,0 +1,28 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": { "name": "af_heart", "speed": 1.0, "lang": "en-us", "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx; model files from the kokoro-onnx GitHub release model-files-v1.0" },
+  "lead": 12,
+  "tail": 36,
+  "pause": 0.8,
+  "lang": "en",
+  "aliases": {
+    "isn't": ["isnt", "isn't", "is", "not"],
+    "flower's": ["flowers", "flower's"],
+    "they're": ["theyre", "they're", "they", "are"],
+    "you're": ["youre", "you're", "you", "are"],
+    "achenes": ["achenes", "akenes", "achines", "aquines", "akins", "a", "keens", "kenes", "achene", "achenes."]
+  },
+  "lines": [
+    { "id": "s1", "text": "A banana is a berry, but a strawberry isn't. Sounds impossible, right?" },
+    { "id": "s2", "text": "In botany, fruits are classified by how they develop from flowers." },
+    { "id": "s3", "text": "A botanical berry develops from one ovary, with fleshy tissue surrounding its seeds." },
+    { "id": "s4", "text": "A banana develops from one flower's ovary, so it qualifies as a berry." },
+    { "id": "s5", "text": "Most bananas we eat are seedless varieties, but wild bananas can contain large seeds." },
+    { "id": "s6", "text": "A strawberry develops differently. One flower contains many separate ovaries." },
+    { "id": "s7", "text": "Those little dots on the outside are actually individual dry fruits, called achenes." },
+    { "id": "s8", "text": "The juicy red part grows from the flower's receptacle, making strawberries aggregate accessory fruits." },
+    { "id": "s9", "text": "And grapes and tomatoes? They're botanical berries too!" },
+    { "id": "s10", "text": "So next time you eat a banana, remember: you're eating a berry! Follow for more facts." }
+  ]
+}
