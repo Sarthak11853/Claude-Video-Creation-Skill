@@ -1,0 +1,94 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 0.92,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 10,
+  "tail": 30,
+  "pause": 0.6,
+  "lang": "en",
+  "aliases": {
+    "you're": [
+      "youre",
+      "you're",
+      "you",
+      "are"
+    ],
+    "it's": [
+      "its",
+      "it's",
+      "it",
+      "is"
+    ],
+    "that's": [
+      "thats",
+      "that's",
+      "that",
+      "is"
+    ],
+    "2009,": [
+      "2009",
+      "2009,",
+      "two",
+      "thousand",
+      "nine",
+      "two thousand nine"
+    ],
+    "ultra-sensitive": [
+      "ultra",
+      "sensitive",
+      "ultrasensitive",
+      "ultra-sensitive"
+    ],
+    "peaking": [
+      "peeking",
+      "peaking"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "What if I told you... that you're glowing, right now?"
+    },
+    {
+      "id": "s2",
+      "text": "Your body gives off tiny amounts of light, even in the dark."
+    },
+    {
+      "id": "s3",
+      "text": "But it's about a thousand times too faint for your eyes."
+    },
+    {
+      "id": "s4",
+      "text": "It all starts inside your cells."
+    },
+    {
+      "id": "s5",
+      "text": "Reactions with reactive oxygen leave some molecules excited."
+    },
+    {
+      "id": "s6",
+      "text": "As they relax, they release tiny particles of light."
+    },
+    {
+      "id": "s7",
+      "text": "In 2009, scientists filmed this glow with an ultra-sensitive camera."
+    },
+    {
+      "id": "s8",
+      "text": "In their small study, it changed through the day, peaking in the afternoon."
+    },
+    {
+      "id": "s9",
+      "text": "And it's not body heat. That's invisible infrared."
+    },
+    {
+      "id": "s10",
+      "text": "So you really do glow, just not like a firefly! Follow for more amazing facts!"
+    }
+  ]
+}
