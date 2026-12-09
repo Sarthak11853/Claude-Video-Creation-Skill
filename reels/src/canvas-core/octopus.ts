@@ -240,6 +240,8 @@ const shot = (i: number, fn: ShotFn) => (ctx: Ctx, local: number, env: Env) => {
   w.caustics.offset.set(f * 0.0011, f * 0.0007);
   w.snow.position.set(Math.sin(f / 200) * 0.3, -((f * 0.0025) % 1), 0); w.snow.rotation.y = f * 0.0004;
   w.micro.blobs.forEach((b) => (b.visible = true)); w.micro.o2.forEach((g) => (g.visible = true));
+  w.micro.root.position.set(0, 0, 0); w.micro.root.rotation.set(0, 0, 0); w.micro.root.scale.setScalar(1);
+  for (const s of w.props.sparkles.children) s.visible = false;
   const out = fn(w, f, local, cam, len);
   const vfov = (2 * Math.atan(Math.tan((out.cam.fov * 0.8 * Math.PI) / 360) * (env.H / env.W)) * 180) / Math.PI;
   place(cam, { ...out.cam, fov: vfov }, env);
