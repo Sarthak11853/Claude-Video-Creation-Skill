@@ -1,0 +1,75 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 0.92,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 10,
+  "tail": 30,
+  "pause": 0.6,
+  "lang": "en",
+  "aliases": {
+    "centimetres": [
+      "centimeters",
+      "centimetres",
+      "centimetre",
+      "centimeter",
+      "cm"
+    ],
+    "fifteen": [
+      "15",
+      "fifteen"
+    ],
+    "don't": [
+      "dont",
+      "don't",
+      "do",
+      "not"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Did you know the Eiffel Tower grows taller in summer?"
+    },
+    {
+      "id": "s2",
+      "text": "And nobody adds a single piece of metal!"
+    },
+    {
+      "id": "s3",
+      "text": "Hot sunshine warms its huge iron frame."
+    },
+    {
+      "id": "s4",
+      "text": "Heated iron atoms jiggle more and spread slightly apart."
+    },
+    {
+      "id": "s5",
+      "text": "So the metal expands, and the tower grows a little taller."
+    },
+    {
+      "id": "s6",
+      "text": "In winter, the iron contracts, and it shrinks again."
+    },
+    {
+      "id": "s7",
+      "text": "The sunny side expands more, so the tower leans slightly away from the Sun."
+    },
+    {
+      "id": "s8",
+      "text": "On sunny days, its tip traces a loop about fifteen centimetres wide."
+    },
+    {
+      "id": "s9",
+      "text": "These tiny movements are completely normal and safe."
+    },
+    {
+      "id": "s10",
+      "text": "Even giant landmarks change with the weather! Follow for more amazing facts!"
+    }
+  ]
+}

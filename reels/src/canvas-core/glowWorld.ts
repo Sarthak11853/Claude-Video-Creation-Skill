@@ -47,8 +47,9 @@ const lumpy = (r: number, seed: number, amt = 0.15, detail = 4) => {
 // ---------------------------------------------------------------- Sam, the volunteer
 export type Arm = { shoulder: THREE.Group; elbow: THREE.Group; hand: THREE.Mesh };
 export type Person = { root: THREE.Group; body: THREE.Group; head: THREE.Group; arms: { left: Arm; right: Arm }; lidL: THREE.Mesh; lidR: THREE.Mesh; skin: THREE.MeshPhysicalMaterial; smile: THREE.Mesh };
-const C = { skin: "#f2bf97", hair: "#3b2418", sweater: "#ff8a5c", sweaterDeep: "#e86a40", pants: "#3b56a8", shoe: "#2a2f45", white: "#fffaf2", ink: "#1d1630", cheek: "#ff9b9b" };
-const buildPerson = (): Person => {
+const CP = { skin: "#f2bf97", hair: "#3b2418", sweater: "#ff8a5c", sweaterDeep: "#e86a40", pants: "#3b56a8", shoe: "#2a2f45", white: "#fffaf2", ink: "#1d1630", cheek: "#ff9b9b" };
+export const buildPerson = (o: Partial<typeof CP> = {}): Person => {
+  const C = { ...CP, ...o };
   const root = new THREE.Group(), body = new THREE.Group(); root.add(body);
   const skin = satin(C.skin, 0.55), sw = satin(C.sweater, 0.7), pants = satin(C.pants, 0.7);
   for (const sx of [-1, 1]) {
