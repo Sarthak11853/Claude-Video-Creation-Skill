@@ -1,0 +1,116 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 0.96,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 10,
+  "tail": 30,
+  "pause": 0.5,
+  "lang": "en",
+  "aliases": {
+    "gps": [
+      "gps",
+      "g",
+      "p",
+      "s",
+      "gbs"
+    ],
+    "GPS": [
+      "gps",
+      "g",
+      "p",
+      "s",
+      "gbs"
+    ],
+    "forty-five.": [
+      "45",
+      "45.",
+      "forty",
+      "five",
+      "forty-five",
+      "fortyfive"
+    ],
+    "thirty-eight": [
+      "38",
+      "thirty",
+      "eight",
+      "thirty-eight"
+    ],
+    "seven": [
+      "7",
+      "seven"
+    ],
+    "eleven": [
+      "11",
+      "eleven"
+    ],
+    "kilometres": [
+      "kilometers",
+      "kilometres",
+      "km"
+    ],
+    "einstein's": [
+      "einsteins",
+      "einstein's",
+      "einstein",
+      "is"
+    ],
+    "Einstein's": [
+      "einsteins",
+      "einstein's",
+      "einstein",
+      "is"
+    ],
+    "microseconds": [
+      "microseconds",
+      "micro",
+      "seconds"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Time runs differently above your head, and your phone depends on it!"
+    },
+    {
+      "id": "s2",
+      "text": "GPS satellites beam down signals from atomic clocks."
+    },
+    {
+      "id": "s3",
+      "text": "Your phone uses those signals to work out where you are."
+    },
+    {
+      "id": "s4",
+      "text": "Einstein showed that moving clocks tick slower."
+    },
+    {
+      "id": "s5",
+      "text": "Their speed makes them lose about seven microseconds a day."
+    },
+    {
+      "id": "s6",
+      "text": "But weaker gravity up there makes them gain about forty-five."
+    },
+    {
+      "id": "s7",
+      "text": "Together, uncorrected clocks would gain thirty-eight microseconds a day."
+    },
+    {
+      "id": "s8",
+      "text": "That adds up to about eleven kilometres of distance error in one day!"
+    },
+    {
+      "id": "s9",
+      "text": "So engineers correct for it, keeping GPS clocks in sync."
+    },
+    {
+      "id": "s10",
+      "text": "Einstein's relativity guides you every day! Follow for more facts!"
+    }
+  ]
+}

@@ -310,7 +310,7 @@ const buildPlinth = (r = 0.42, h = 0.75): Plinth => {
   const band = mesh(new THREE.TorusGeometry(r * 0.99, 0.012, 10, 64), metal("#e0b04a", 0.2)); band.rotation.x = Math.PI / 2; band.position.y = h + 0.06; g.add(band);
   shadowAll(g); return { root: g, top: h + 0.06 };
 };
-const buildCapsule = () => {
+export const buildCapsule = () => {
   const g = new THREE.Group();
   const gl = mesh(sphere(0.78, 64, 40), new THREE.MeshPhysicalMaterial({ color: "#c6f6ff", roughness: 0.05, transparent: true, opacity: 0.17, clearcoat: 1, clearcoatRoughness: 0.03, depthWrite: false, side: THREE.DoubleSide })); gl.position.y = 0.5; g.add(gl);
   const collar = mesh(new THREE.TorusGeometry(0.62, 0.09, 20, 96), glossy("#17b8ab", 0.25)); collar.rotation.x = Math.PI / 2; g.add(collar);
