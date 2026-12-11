@@ -1,0 +1,86 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 0.96,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 10,
+  "tail": 30,
+  "pause": 0.5,
+  "lang": "en",
+  "aliases": {
+    "NASA": [
+      "nasa",
+      "nasa's",
+      "naza"
+    ],
+    "twenty": [
+      "20",
+      "twenty"
+    ],
+    "kilometres": [
+      "kilometers",
+      "kilometres",
+      "km"
+    ],
+    "What's": [
+      "whats",
+      "what's",
+      "what"
+    ],
+    "It's": [
+      "its",
+      "it's"
+    ],
+    "teaspoon": [
+      "teaspoon",
+      "tea",
+      "spoon"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Imagine a teaspoon with the mass of a whole mountain!"
+    },
+    {
+      "id": "s2",
+      "text": "That stuff is real, inside a neutron star."
+    },
+    {
+      "id": "s3",
+      "text": "It starts when a giant star reaches the end of its life."
+    },
+    {
+      "id": "s4",
+      "text": "Its core collapses under gravity, squeezing matter incredibly tight."
+    },
+    {
+      "id": "s5",
+      "text": "The outer layers blast away in a supernova!"
+    },
+    {
+      "id": "s6",
+      "text": "What's left can be just twenty kilometres across, about city-sized."
+    },
+    {
+      "id": "s7",
+      "text": "Yet it can hold more mass than our entire Sun."
+    },
+    {
+      "id": "s8",
+      "text": "Gravity crushes it so hard that most of it becomes neutrons."
+    },
+    {
+      "id": "s9",
+      "text": "NASA says one teaspoon could hold about a billion tons!"
+    },
+    {
+      "id": "s10",
+      "text": "It's just a thought experiment. Follow for more amazing facts!"
+    }
+  ]
+}

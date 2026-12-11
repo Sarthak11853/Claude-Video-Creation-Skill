@@ -256,7 +256,7 @@ const buildElevator = (h = 4): Elevator => {
   return { root, cab };
 };
 export type Scale = { root: THREE.Group; beam: THREE.Group; pans: THREE.Group[] };
-const buildScale = (): Scale => {
+export const buildScale = (): Scale => {
   const root = new THREE.Group(), white = glossy("#e9eef7", 0.3), teal = glossy("#17b8ab", 0.3);
   const base = mesh(new THREE.CylinderGeometry(0.5, 0.6, 0.16, 48), white); base.position.y = 0.08; root.add(base);
   const post = mesh(new THREE.CylinderGeometry(0.06, 0.08, 1.6, 20), teal); post.position.y = 0.9; root.add(post);
@@ -313,7 +313,7 @@ const buildConsole = (): Console => {
   shadowAll(base);
   return { root, dial, lights };
 };
-const buildPlatform = () => { const g = new THREE.Group(); const d = mesh(new THREE.CylinderGeometry(1.4, 1.2, 0.2, 64), glossy("#e9eef7", 0.3)); d.position.y = -0.1; d.receiveShadow = true; g.add(d); const rr = mesh(new THREE.TorusGeometry(1.4, 0.03, 10, 96), glow("#62e8ff", 1.6)); rr.rotation.x = Math.PI / 2; g.add(rr); const under = haloCard("#62e8ff", 4, 0.25); under.position.y = -0.4; g.add(under); return g; };
+export const buildPlatform = () => { const g = new THREE.Group(); const d = mesh(new THREE.CylinderGeometry(1.4, 1.2, 0.2, 64), glossy("#e9eef7", 0.3)); d.position.y = -0.1; d.receiveShadow = true; g.add(d); const rr = mesh(new THREE.TorusGeometry(1.4, 0.03, 10, 96), glow("#62e8ff", 1.6)); rr.rotation.x = Math.PI / 2; g.add(rr); const under = haloCard("#62e8ff", 4, 0.25); under.position.y = -0.4; g.add(under); return g; };
 
 // ---------------------------------------------------------------- WORLD
 export type World = { scene: THREE.Scene; key: THREE.DirectionalLight; rimA: THREE.DirectionalLight; rimB: THREE.DirectionalLight; fill: THREE.HemisphereLight;
