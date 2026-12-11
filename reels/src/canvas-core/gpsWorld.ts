@@ -100,7 +100,7 @@ const ringTube = (color: string, tube = 0.035) => {
   m.frustumCulled = false; return m;
 };
 const hand = (len: number, w: number, color: string, z: number) => { const g = new THREE.Group(); const b = mesh(new RoundedBoxGeometry(w, len, 0.02, 2, w * 0.45), glossy(color, 0.25)); b.position.set(0, len / 2 - len * 0.12, z); g.add(b); return g; };
-const buildClock = (rimColor: string): Clock => {
+export const buildClock = (rimColor: string): Clock => {
   const root = new THREE.Group();
   const back = mesh(new THREE.CylinderGeometry(0.5, 0.5, 0.08, 64), glossy("#1b2250", 0.3)); back.rotation.x = Math.PI / 2; back.position.z = -0.05; root.add(back);
   const face = mesh(new THREE.CircleGeometry(0.47, 64), new THREE.MeshPhysicalMaterial({ map: FACE, roughness: 0.4, clearcoat: 0.6 })); face.position.z = -0.005; root.add(face);

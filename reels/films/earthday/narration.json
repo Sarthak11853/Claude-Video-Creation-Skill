@@ -1,0 +1,115 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 0.96,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.4,
+  "lang": "en",
+  "aliases": {
+    "Earth's": [
+      "earths",
+      "earth's",
+      "earth"
+    ],
+    "Moon's": [
+      "moons",
+      "moon's",
+      "moon"
+    ],
+    "centimetres": [
+      "centimeters",
+      "centimetres",
+      "cm"
+    ],
+    "wasn't": [
+      "wasnt",
+      "wasn't",
+      "was"
+    ],
+    "twenty-four-hour": [
+      "twenty-four-hour",
+      "twentyfour",
+      "twenty",
+      "four",
+      "hour",
+      "24hour",
+      "24"
+    ],
+    "eighteen": [
+      "eighteen",
+      "18"
+    ],
+    "one": [
+      "one",
+      "1"
+    ],
+    "three": [
+      "three",
+      "3"
+    ],
+    "point": [
+      "point",
+      "."
+    ],
+    "farther": [
+      "farther",
+      "further"
+    ],
+    "drifts": [
+      "drifts",
+      "drift"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Imagine losing more than five hours from every day!"
+    },
+    {
+      "id": "s2",
+      "text": "About 1.4 billion years ago, Earth's days were much shorter."
+    },
+    {
+      "id": "s3",
+      "text": "Back then, a day lasted only about 18.7 hours!"
+    },
+    {
+      "id": "s4",
+      "text": "Earth spun faster, so sunrise came back sooner."
+    },
+    {
+      "id": "s5",
+      "text": "And the Moon was much closer than today.",
+      "voice": {
+        "speed": 0.86
+      },
+      "pauseAfter": 0.6
+    },
+    {
+      "id": "s6",
+      "text": "The Moon's gravity raises tides, and tidal friction slows Earth's spin."
+    },
+    {
+      "id": "s7",
+      "text": "As Earth slows down, the Moon drifts farther away."
+    },
+    {
+      "id": "s8",
+      "text": "Even today, it drifts away about 3.8 centimetres a year."
+    },
+    {
+      "id": "s9",
+      "text": "Scientists read ancient rock layers and bounce lasers off the Moon."
+    },
+    {
+      "id": "s10",
+      "text": "Our 24-hour day wasn't always the norm. Follow for more amazing facts!"
+    }
+  ]
+}

@@ -140,7 +140,7 @@ const buildCliff = (): Cliff => {
   return { root, fall, river, pool, foam, spray, streak: [s1, s2] };
 };
 export type Portal = { root: THREE.Group; mat: THREE.ShaderMaterial; set: (open: number, t: number) => void };
-const buildPortal = (): Portal => {
+export const buildPortal = (): Portal => {
   const root = new THREE.Group();
   root.add(mesh(new THREE.TorusGeometry(1, 0.07, 20, 120), glow("#62f4ff", 2.2)));
   const r2 = mesh(new THREE.TorusGeometry(1.03, 0.025, 12, 120), glow("#ffe680", 1.8)); r2.position.z = 0.03; root.add(r2);
@@ -184,7 +184,7 @@ const blur = (src: Float32Array, rad: number, passes = 2) => { let a = src.slice
     for (let x = 0; x < GW; x++) { let s = 0; for (let y = -rad; y <= rad; y++) s += b[Math.min(GH - 1, Math.max(0, y)) * GW + x]; for (let y = 0; y < GH; y++) { a[y * GW + x] = s / (2 * rad + 1); s += b[Math.min(GH - 1, y + rad + 1) * GW + x] - b[Math.max(0, y - rad) * GW + x]; } } }
   return a; };
 export type Globe = { root: THREE.Group; ball: THREE.Mesh; strait: THREE.Group; overflow: THREE.Mesh; deep: THREE.Mesh; surface: THREE.Mesh; tex: THREE.Texture[]; atmo: THREE.Mesh };
-const buildGlobe = (): Globe => {
+export const buildGlobe = (): Globe => {
   const root = new THREE.Group(), fbm = noise3(66), mask = landMask(), mf = Float32Array.from(mask), near = blur(mf, 10), soft = blur(mf, 2, 1), dome = blur(mf, 28);
   const OCEAN = new THREE.Color("#1d5cc0"), SHELF = new THREE.Color("#3ab4ee"), GREEN = new THREE.Color("#5cbf4e"), DRY = new THREE.Color("#b9b35c"), DESERT = new THREE.Color("#efbb68"), TUNDRA = new THREE.Color("#9cc08a"), ICE = new THREE.Color("#f4f8ff"), c = new THREE.Color();
   const isGreenland = (lon: number, lat: number) => lat > 59 && lon > -75 && lon < -11 && !(lon > -25 && lat < 67.5);
@@ -345,7 +345,7 @@ const buildGate = (): Gate => {
   return { root, pane, paneMat, frameMat };
 };
 export type Sea = { root: THREE.Mesh; base: Float32Array };
-const buildSea = (): Sea => {
+export const buildSea = (): Sea => {
   const g = new THREE.PlaneGeometry(160, 160, 200, 200); g.rotateX(-Math.PI / 2);
   const m = mesh(g, new THREE.MeshPhysicalMaterial({ color: "#145a8c", roughness: 0.14, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.05 })); m.receiveShadow = true;
   return { root: m, base: Float32Array.from(g.attributes.position.array) };

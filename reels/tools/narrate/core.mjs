@@ -77,6 +77,9 @@ export const tokenWords = (raw) => {
   if (!t) return [];
   t = t.replace(/[‘’ʼ]/g, "'").replace(/[“”]/g, '"').replace(/[–—]/g, " ");
   if (/\s/.test(t)) return t.split(/\s+/).flatMap(tokenWords);
+  // whisper with one word per segment splits "3.8" into "3" and ".8": the dot is the spoken "point"
+  const lead = t.match(/^\.(\d+)[^\w%]*$/);
+  if (lead) return ["point", ...digitsWords(lead[1])];
   // strip the punctuation around the word, keep what lives inside it ($, %, :, ., ')
   const core = t.replace(/^[^\w$£€]+/, "").replace(/[^\w%]+$/, "");
   if (!core) return t === "&" ? ["and"] : t === "+" ? ["plus"] : t === "@" ? ["at"] : t === "%" ? ["percent"] : [];  // ASR prints "sixty percent" as "60" then a lone "%"
