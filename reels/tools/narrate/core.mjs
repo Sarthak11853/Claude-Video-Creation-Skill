@@ -64,7 +64,8 @@ const numberish = (core) => {
   if (dec) return [...cardinalWords(+dec[1].replace(/,/g, "")), "point", ...digitsWords(dec[2])];
   if (/^\d{1,3}(,\d{3})+$/.test(core)) return cardinalWords(+core.replace(/,/g, ""));
   if (/^\d{4}$/.test(core) && +core >= 1100 && +core <= 2099) return yearWords(+core);
-  if (/^\d+$/.test(core)) return core.length > 15 ? digitsWords(core) : cardinalWords(+core);
+  // a long run of digits with no commas is a catalogue number (HD 189733), read digit by digit; amounts get commas
+  if (/^\d+$/.test(core)) return core.length >= 5 ? digitsWords(core) : cardinalWords(+core);
   // digits glued to letters: 2AM -> two am, 3D -> three d, 24fps -> twenty four fps
   const glued = core.match(/^(\d+)([a-z]+)$/i);
   if (glued) return [...numberish(glued[1]), glued[2].toLowerCase()];
