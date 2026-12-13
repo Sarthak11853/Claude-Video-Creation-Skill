@@ -1,0 +1,33 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 0.96,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.55,
+  "lang": "en",
+  "aliases": {
+    "Toonz": ["toons", "tunes", "toonz"],
+    "Chad": ["chad", "chat", "shad", "chad,"],
+    "Mega": ["mega", "megha", "mecca"],
+    "Africa's": ["africas", "africa's", "africa"],
+    "Earth's": ["earths", "earth's", "earth"]
+  },
+  "lines": [
+    { "id": "s1", "text": "What if the world's biggest hot desert was once green?", "voice": { "speed": 0.9 } },
+    { "id": "s2", "text": "Travel back eight thousand years, and much of the Sahara looks different." },
+    { "id": "s3", "text": "Lakes, rivers and grasslands spread where it's now extremely dry." },
+    { "id": "s4", "text": "Wildlife thrived, and people lived across the region." },
+    { "id": "s5", "text": "The reason? Slow changes in how Earth moves around the Sun." },
+    { "id": "s6", "text": "Northern summers got more sunlight, strengthening the monsoon rains." },
+    { "id": "s7", "text": "Ancient Lake Mega Chad was once Africa's largest lake!", "display": "Ancient Lake Mega-Chad was once Africa's largest lake!" },
+    { "id": "s8", "text": "But as the orbit slowly shifted, the rains weakened and lakes shrank." },
+    { "id": "s9", "text": "Around five thousand years ago, much of the region turned dry." },
+    { "id": "s10", "text": "Earth's landscapes never stand still! Follow Fact Toonz for more!" }
+  ]
+}

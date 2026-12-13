@@ -166,9 +166,9 @@ export const pathLL = (pts: [number, number][], r: number, steps = 12) => { cons
   for (let i = 0; i < pts.length - 1; i++) { const a = fromLL(pts[i][0], pts[i][1]), b = fromLL(pts[i + 1][0], pts[i + 1][1]), w = a.angleTo(b);
     for (let s = 0; s < steps; s++) { const t = s / steps, k = w < 1e-6 ? 0 : 1 / Math.sin(w); out.push(a.clone().multiplyScalar(Math.sin((1 - t) * w) * k).add(b.clone().multiplyScalar(Math.sin(t * w) * k)).normalize().multiplyScalar(r)); } }
   out.push(fromLL(pts[pts.length - 1][0], pts[pts.length - 1][1], r)); return out; };
-const GW = 2048, GH = 1024;
+export const GW = 2048, GH = 1024;
 /** land mask on the equirectangular grid (row 0 = south), filled scanline by scanline from the coastline rings */
-const landMask = () => {
+export const landMask = () => {
   const m = new Uint8Array(GW * GH), boxes = LAND.map((ring) => { let c = 1e9, d = -1e9; for (const [, y] of ring) { c = Math.min(c, y); d = Math.max(d, y); } return [c, d]; });
   for (let y = 0; y < GH; y++) { const lat = -90 + (180 * (y + 0.5)) / GH;
     if (lat < -80) { m.fill(1, y * GW, (y + 1) * GW); continue; }
@@ -178,7 +178,7 @@ const landMask = () => {
       for (let p = 0; p + 1 < xs.length; p += 2) { const x0 = Math.max(0, Math.ceil(((xs[p] + 180) / 360) * GW - 0.5)), x1 = Math.min(GW - 1, Math.floor(((xs[p + 1] + 180) / 360) * GW - 0.5)); for (let x = x0; x <= x1; x++) m[y * GW + x] = 1; } }); }
   return m;
 };
-const blur = (src: Float32Array, rad: number, passes = 2) => { let a = src.slice(), b = new Float32Array(a.length);
+export const blur = (src: Float32Array, rad: number, passes = 2) => { let a = src.slice(), b = new Float32Array(a.length);
   for (let p = 0; p < passes; p++) {
     for (let y = 0; y < GH; y++) { let s = 0; const o = y * GW; for (let x = -rad; x <= rad; x++) s += a[o + ((x + GW) % GW)]; for (let x = 0; x < GW; x++) { b[o + x] = s / (2 * rad + 1); s += a[o + ((x + rad + 1) % GW)] - a[o + ((x - rad + GW) % GW)]; } }
     for (let x = 0; x < GW; x++) { let s = 0; for (let y = -rad; y <= rad; y++) s += b[Math.min(GH - 1, Math.max(0, y)) * GW + x]; for (let y = 0; y < GH; y++) { a[y * GW + x] = s / (2 * rad + 1); s += b[Math.min(GH - 1, y + rad + 1) * GW + x] - b[Math.max(0, y - rad) * GW + x]; } } }
