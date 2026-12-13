@@ -204,6 +204,8 @@ const shot = (i: number, fn: ShotFn) => (ctx: Ctx, local: number, env: Env) => {
   for (const o of objs) { o.position.set(0, -300, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1); }
   w.floor.rotation.x = -Math.PI / 2;
   if (w.hero.stalk) growStalk(w.hero.stalk, 0);
+  w.holo.inner!.brainRing.scale.setScalar(1); (w.holo.inner!.brainRing.material as THREE.MeshBasicMaterial).color.set("#7fd0ff").multiplyScalar(1.6);
+  w.spore.ball.rotation.set(0, 0, 0);
   w.zombie.mat.opacity = 1; w.zombie.eyes.opacity = 1;
   zero(w.spores); zero(w.dew); zero(w.forest.motes);
   w.warm.intensity = 0; w.beam.intensity = 0; w.key.color.set("#fff0d6"); w.fill.color.set("#d9ffd0"); w.fill.groundColor.set("#3a2a1a"); w.rimA.color.set("#ff7ab8"); w.rimB.color.set("#7fe7ff");
