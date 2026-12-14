@@ -68,7 +68,7 @@ export const noise3 = (seed: number) => {
   return (x: number, y: number, z: number, oct = 5) => { let a = 0, f = 1, amp = 0.5; for (let i = 0; i < oct; i++) { a += amp * n(x * f + 31.7 * i, y * f, z * f); f *= 2.03; amp *= 0.5; } return a; };
 };
 const onSphere = (w: number, h: number, x: number, y: number): [number, number, number] => { const lon = (x / w) * TAU, lat = (0.5 - y / h) * Math.PI; return [Math.cos(lat) * Math.cos(lon), Math.sin(lat), Math.cos(lat) * Math.sin(lon)]; };
-const earthTexture = () => dataTexture(1024, 512, (img, w, h) => {
+export const earthTexture = () => dataTexture(1024, 512, (img, w, h) => {
   const n = noise3(2024), m = noise3(77), cl = noise3(5);
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const [px, py, pz] = onSphere(w, h, x, y), e = n(px * 1.8 + 3, py * 1.8, pz * 1.8, 5), land = e - 0.53, lat = Math.abs(py), det = m(px * 9, py * 9, pz * 9, 3);
@@ -80,7 +80,7 @@ const earthTexture = () => dataTexture(1024, 512, (img, w, h) => {
   }
 });
 /** the Moon: bright highlands, dark basalt maria, rayed craters */
-const moonTexture = () => dataTexture(1024, 512, (img, w, h) => {
+export const moonTexture = () => dataTexture(1024, 512, (img, w, h) => {
   const n = noise3(1969), m = noise3(11), r = rand(20), craters = Array.from({ length: 70 }, () => { const a = r() * TAU, b = Math.acos(2 * r() - 1); return { p: [Math.sin(b) * Math.cos(a), Math.cos(b), Math.sin(b) * Math.sin(a)], s: 0.02 + 0.09 * r() ** 2 }; });
   for (let y = 0; y < h; y++) for (let x = 0; x < w; x++) {
     const [px, py, pz] = onSphere(w, h, x, y), mare = n(px * 1.3 + 4, py * 1.3, pz * 1.3, 4), det = m(px * 14, py * 14, pz * 14, 3);
@@ -89,19 +89,19 @@ const moonTexture = () => dataTexture(1024, 512, (img, w, h) => {
     v = Math.max(40, Math.min(250, v)); img.set([v, v * 0.985, v * 0.96, 255], (y * w + x) * 4);
   }
 });
-const dotTexture = () => {
+export const dotTexture = () => {
   const s = 64, data = new Uint8Array(s * s * 4);
   for (let y = 0; y < s; y++) for (let x = 0; x < s; x++) { const rr = Math.hypot(x + 0.5 - s / 2, y + 0.5 - s / 2) / (s / 2), a = Math.max(0, 1 - rr) ** 1.6; data.set([255, 255, 255, Math.round(255 * a)], (y * s + x) * 4); }
   const t = new THREE.DataTexture(data, s, s, THREE.RGBAFormat); t.magFilter = THREE.LinearFilter; t.needsUpdate = true; return t;
 };
-const atmosphere = (color: THREE.ColorRepresentation, power = 2.6, strength = 1.4) => new THREE.ShaderMaterial({
+export const atmosphere = (color: THREE.ColorRepresentation, power = 2.6, strength = 1.4) => new THREE.ShaderMaterial({
   uniforms: { uColor: { value: new THREE.Color(color) }, uPow: { value: power }, uK: { value: strength } },
   vertexShader: "varying vec3 vN; varying vec3 vV; void main(){ vec4 mv = modelViewMatrix * vec4(position,1.0); vN = normalize(normalMatrix * normal); vV = normalize(-mv.xyz); gl_Position = projectionMatrix * mv; }",
   fragmentShader: "uniform vec3 uColor; uniform float uPow; uniform float uK; varying vec3 vN; varying vec3 vV; void main(){ float f = pow(1.0 - abs(dot(normalize(vN), normalize(vV))), uPow); gl_FragColor = vec4(uColor * f * uK, f); }",
   transparent: true, blending: THREE.AdditiveBlending, depthWrite: false,
 });
 /** a heightfield coloured per vertex */
-const field = (sx: number, sz: number, seg: number, height: (x: number, z: number) => number, colour: (x: number, z: number, y: number, c: THREE.Color) => void, mat: Partial<THREE.MeshStandardMaterialParameters> = {}) => {
+export const field = (sx: number, sz: number, seg: number, height: (x: number, z: number) => number, colour: (x: number, z: number, y: number, c: THREE.Color) => void, mat: Partial<THREE.MeshStandardMaterialParameters> = {}) => {
   const g = new THREE.PlaneGeometry(sx, sz, seg, seg); g.rotateX(-Math.PI / 2);
   const p = g.getAttribute("position"), col = new Float32Array(p.count * 3), c = new THREE.Color();
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), z = p.getZ(i), y = height(x, z); p.setY(i, y); colour(x, z, y, c); col.set([c.r, c.g, c.b], i * 3); }
@@ -243,7 +243,7 @@ const buildCleo = (): Cleo => {
 
 // ---------------------------------------------------------------- the lunar module
 export type Lander = { root: THREE.Group; flame: THREE.Mesh; legs: THREE.Group };
-const makeLander = (r: () => number): Lander => {
+export const makeLander = (r: () => number): Lander => {
   const root = new THREE.Group(), foil = new THREE.MeshPhysicalMaterial({ color: "#e0a73a", metalness: 1, roughness: 0.28, clearcoat: 0.6, flatShading: true }), foilDark = new THREE.MeshPhysicalMaterial({ color: "#8a5a20", metalness: 1, roughness: 0.35, flatShading: true });
   const silver = new THREE.MeshPhysicalMaterial({ color: "#c9ccd2", metalness: 0.65, roughness: 0.35, clearcoat: 0.6, flatShading: true }), grey = satin("#5f646e", 0.6), black = glossy("#15181f", 0.2), strut = metal("#d8c27a", 0.3);
   // descent stage: an octagonal box wrapped in crinkled gold foil
