@@ -15,7 +15,9 @@
     "Toonz": [
       "toons",
       "tunes",
-      "toonz"
+      "toonz",
+      "facttunes",
+      "facttoons"
     ],
     "FactToonz": [
       "facttunes",
@@ -64,6 +66,11 @@
     "three": [
       "three",
       "3"
+    ],
+    "struggle": [
+      "struggle",
+      "struggled",
+      "struggles"
     ]
   },
   "lines": [
