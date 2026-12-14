@@ -1,0 +1,122 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 0.96,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.55,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "factoons",
+      "fact"
+    ],
+    "metre": [
+      "meter",
+      "metre",
+      "metres",
+      "meters"
+    ],
+    "eighty-seven": [
+      "eighty-seven",
+      "87",
+      "eighty",
+      "seven"
+    ],
+    "six": [
+      "six",
+      "687",
+      "6"
+    ],
+    "hundred": [
+      "hundred"
+    ],
+    "one": [
+      "one",
+      "1000",
+      "a"
+    ],
+    "thousand": [
+      "thousand",
+      "1000",
+      "000"
+    ],
+    "Saturn's": [
+      "saturns",
+      "saturn's",
+      "saturn"
+    ],
+    "it's": [
+      "its",
+      "it's",
+      "it"
+    ],
+    "That's": [
+      "thats",
+      "that's",
+      "that"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Imagine a planet that could float in water!",
+      "voice": {
+        "speed": 0.92
+      }
+    },
+    {
+      "id": "s2",
+      "text": "Meet Saturn, the giant ringed planet!"
+    },
+    {
+      "id": "s3",
+      "text": "Saturn is huge, but its average density is low."
+    },
+    {
+      "id": "s4",
+      "text": "Density is how much mass is packed into a space."
+    },
+    {
+      "id": "s5",
+      "text": "Things less dense than water float, like this wooden ball."
+    },
+    {
+      "id": "s6",
+      "text": "Saturn averages six hundred eighty-seven kilograms per cubic metre. Water, about one thousand.",
+      "voice": {
+        "speed": 1.02
+      },
+      "display": "Saturn averages 687 kilograms per cubic metre. Water, about 1,000."
+    },
+    {
+      "id": "s7",
+      "text": "That's because it's mostly hydrogen and helium."
+    },
+    {
+      "id": "s8",
+      "text": "In an imaginary bathtub, a model with Saturn's density would float!"
+    },
+    {
+      "id": "s9",
+      "text": "But real Saturn has no solid surface, so it's just imagination."
+    },
+    {
+      "id": "s10",
+      "text": "It's the only planet less dense than water! Follow FactToonz for more!"
+    }
+  ]
+}
