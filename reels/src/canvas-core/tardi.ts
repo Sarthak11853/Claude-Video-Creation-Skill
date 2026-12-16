@@ -450,7 +450,7 @@ const SCORE = tardiScore(), MUSIC = filmAudio(SCORE, N / FPS);
 const FX = filmSfx(MUSIC, { fps: FPS, frames: N, sfxVersion: 2, score: { piece: SCORE }, minDb: -9, cues: [
   { frame: 22, kind: "chime", variant: "glint", label: "the bubble opens" },
   { frame: 147, kind: "chime", variant: "sparkle", label: "meet the tardigrade" },
-  { frame: 436, kind: "chime", variant: "glint", label: "the tun" },
+  { frame: 452, kind: "chime", variant: "glint", label: "the tun" },
   { frame: 606, kind: "whoosh", variant: "soft", label: "the capsule rises" },
   { frame: 879, kind: "chime", variant: "sparkle", label: "they survived" },
   { frame: 1187, kind: "pop", label: "follow" },
