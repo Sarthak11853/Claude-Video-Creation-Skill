@@ -1,0 +1,143 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.35,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "Greenland": [
+      "greenland",
+      "green",
+      "land"
+    ],
+    "centimeter": [
+      "centimeter",
+      "centimetre",
+      "centimeters",
+      "centimetres",
+      "cm"
+    ],
+    "radiocarbon": [
+      "radiocarbon",
+      "radio",
+      "carbon"
+    ],
+    "twenty": [
+      "twenty",
+      "2016",
+      "20"
+    ],
+    "sixteen": [
+      "sixteen",
+      "16"
+    ],
+    "three": [
+      "three",
+      "3",
+      "392"
+    ],
+    "hundred": [
+      "hundred"
+    ],
+    "ninety-two": [
+      "ninetytwo",
+      "ninety",
+      "92",
+      "392",
+      "ninety-two"
+    ],
+    "That's": [
+      "thats",
+      "that's",
+      "that"
+    ],
+    "DNA": [
+      "dna"
+    ],
+    "extraordinary": [
+      "extraordinary"
+    ],
+    "Mike": [
+      "mike"
+    ],
+    "one": [
+      "one",
+      "a",
+      "1"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Imagine a shark living for nearly four hundred years!",
+      "voice": {
+        "speed": 0.94
+      }
+    },
+    {
+      "id": "s2",
+      "text": "Meet the Greenland shark, a giant fish from icy northern seas."
+    },
+    {
+      "id": "s3",
+      "text": "It grows less than one centimeter a year.",
+      "voice": {
+        "speed": 0.92
+      }
+    },
+    {
+      "id": "s4",
+      "text": "Scientists found a clue to its age inside its eyes."
+    },
+    {
+      "id": "s5",
+      "text": "Lens proteins formed before birth can be radiocarbon dated.",
+      "voice": {
+        "speed": 0.94
+      }
+    },
+    {
+      "id": "s6",
+      "text": "In twenty sixteen, the oldest shark studied was estimated at three hundred ninety-two years!"
+    },
+    {
+      "id": "s7",
+      "text": "That's only an estimate, with a wide range, but still extraordinary!",
+      "voice": {
+        "speed": 0.92
+      }
+    },
+    {
+      "id": "s8",
+      "text": "They may take about one hundred fifty years to become adults.",
+      "voice": {
+        "speed": 0.92
+      }
+    },
+    {
+      "id": "s9",
+      "text": "Scientists are studying how slow metabolism and DNA repair might help."
+    },
+    {
+      "id": "s10",
+      "text": "This shark could outlive many human generations! Follow Fact Toonz, for more!",
+      "voice": {
+        "speed": 0.94
+      }
+    }
+  ]
+}
