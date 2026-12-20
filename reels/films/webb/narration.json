@@ -1,0 +1,144 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.3,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "Hebe": [
+      "hebe",
+      "heebie",
+      "heebee",
+      "hebie",
+      "heby",
+      "heebe"
+    ],
+    "eighteenth": [
+      "eighteenth",
+      "18th",
+      "18"
+    ],
+    "December": [
+      "december"
+    ],
+    "Webb": [
+      "webb",
+      "web"
+    ],
+    "four": [
+      "four",
+      "440",
+      "4"
+    ],
+    "hundred": [
+      "hundred"
+    ],
+    "forty": [
+      "forty",
+      "40"
+    ],
+    "first-generation": [
+      "firstgeneration",
+      "first",
+      "generation"
+    ],
+    "Sun's": [
+      "suns",
+      "sun's",
+      "sun"
+    ],
+    "We're": [
+      "were",
+      "we're",
+      "we"
+    ],
+    "it's": [
+      "its",
+      "it's",
+      "it"
+    ],
+    "Mike": [
+      "mike"
+    ],
+    "one": [
+      "one",
+      "a",
+      "1"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Scientists may have found the universe's very first stars!",
+      "voice": {
+        "speed": 0.9
+      }
+    },
+    {
+      "id": "s2",
+      "text": "Astronomers announced it on December eighteenth, using Webb.",
+      "voice": {
+        "speed": 0.9
+      }
+    },
+    {
+      "id": "s3",
+      "text": "The clue comes from a galaxy called Hebe.",
+      "voice": {
+        "speed": 0.88
+      },
+      "pauseAfter": 0.5
+    },
+    {
+      "id": "s4",
+      "text": "We see it just four hundred forty million years after the Big Bang.",
+      "voice": {
+        "speed": 0.9
+      }
+    },
+    {
+      "id": "s5",
+      "text": "The earliest stars were likely made almost entirely of hydrogen and helium."
+    },
+    {
+      "id": "s6",
+      "text": "Models suggest they may average over one hundred times the Sun's mass!"
+    },
+    {
+      "id": "s7",
+      "text": "Webb splits their light into a spectrum, revealing what they contain.",
+      "voice": {
+        "speed": 0.95
+      }
+    },
+    {
+      "id": "s8",
+      "text": "Their explosions spread heavier elements for later stars and planets."
+    },
+    {
+      "id": "s9",
+      "text": "These signals fit first-generation stars, but it's evidence, not final proof."
+    },
+    {
+      "id": "s10",
+      "text": "We're uncovering the universe's earliest chapters! Follow Fact Toonz for more!",
+      "voice": {
+        "speed": 0.92
+      }
+    }
+  ]
+}
