@@ -119,7 +119,7 @@ const buildWebb = (): Webb => {
 
 // ---------------------------------------------------------------- Mike's pod
 export type Pod = { root: THREE.Group; seat: THREE.Vector3; flames: THREE.Mesh[] };
-const buildPod = (dot: THREE.Texture): Pod => {
+export const buildPod = (dot: THREE.Texture): Pod => {
   const root = new THREE.Group(), teal = glossy("#18a99c", 0.22), yel = glossy("#ffc93a", 0.25), white = glossy("#eef6f4", 0.3), brass = metal("#d8a64a", 0.25);
   const hullG = new THREE.CapsuleGeometry(0.42, 0.7, 16, 40); hullG.rotateZ(Math.PI / 2); hullG.scale(1, 0.92, 1);
   root.add(mesh(hullG, teal));
@@ -149,7 +149,7 @@ const buildPod = (dot: THREE.Texture): Pod => {
 
 // ---------------------------------------------------------------- the orbital observatory and its telescope display
 export type Observatory = { root: THREE.Group; display: THREE.Group; galaxy: THREE.Mesh; frame: THREE.Mesh[]; projector: THREE.Mesh; beam: THREE.Mesh; window: THREE.Vector3 };
-const buildObservatory = (gtex: THREE.Texture): Observatory => {
+export const buildObservatory = (gtex: THREE.Texture): Observatory => {
   const root = new THREE.Group(), WR = 1.5, wallM = satin("#1d2a44", 0.55), brass = metal("#d8a64a", 0.25);
   const s = new THREE.Shape(); s.moveTo(-7, -3); s.lineTo(7, -3); s.lineTo(7, 7); s.lineTo(-7, 7); s.lineTo(-7, -3);
   const hole = new THREE.Path(); hole.absarc(0, 1.85, WR, 0, TAU, true); s.holes.push(hole);

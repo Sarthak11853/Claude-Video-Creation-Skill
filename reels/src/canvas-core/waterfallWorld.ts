@@ -168,14 +168,17 @@ export const pathLL = (pts: [number, number][], r: number, steps = 12) => { cons
   out.push(fromLL(pts[pts.length - 1][0], pts[pts.length - 1][1], r)); return out; };
 export const GW = 2048, GH = 1024;
 /** land mask on the equirectangular grid (row 0 = south), filled scanline by scanline from the coastline rings */
-export const landMask = () => {
-  const m = new Uint8Array(GW * GH), boxes = LAND.map((ring) => { let c = 1e9, d = -1e9; for (const [, y] of ring) { c = Math.min(c, y); d = Math.max(d, y); } return [c, d]; });
+export const landMask = (wrapFix = false) => {
+  // wrapFix: rings that cross the antimeridian (Fiji, far-east Russia) have their far-west points shifted east by 360 degrees and filled modulo the
+  // world, instead of being filled as one span across the whole globe (a stray strip of land). Off by default: older films keep their pixels.
+  const RINGS = wrapFix ? LAND.map((ring) => { let a = 1e9, b = -1e9, s = 1e9; for (const [x, y] of ring) { a = Math.min(a, x); b = Math.max(b, x); s = Math.min(s, y); } return a < -150 && b > 150 && s > -60 ? ring.map(([x, y]) => [x < -150 ? x + 360 : x, y] as [number, number]) : ring; }) : LAND;
+  const m = new Uint8Array(GW * GH), boxes = RINGS.map((ring) => { let c = 1e9, d = -1e9; for (const [, y] of ring) { c = Math.min(c, y); d = Math.max(d, y); } return [c, d]; });
   for (let y = 0; y < GH; y++) { const lat = -90 + (180 * (y + 0.5)) / GH;
     if (lat < -80) { m.fill(1, y * GW, (y + 1) * GW); continue; }
-    LAND.forEach((ring, k) => { if (lat < boxes[k][0] || lat > boxes[k][1]) return; const xs: number[] = [];
+    RINGS.forEach((ring, k) => { if (lat < boxes[k][0] || lat > boxes[k][1]) return; const xs: number[] = [];
       for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > lat) !== (yj > lat)) xs.push(xi + ((lat - yi) * (xj - xi)) / (yj - yi)); }
       xs.sort((a, b) => a - b);
-      for (let p = 0; p + 1 < xs.length; p += 2) { const x0 = Math.max(0, Math.ceil(((xs[p] + 180) / 360) * GW - 0.5)), x1 = Math.min(GW - 1, Math.floor(((xs[p + 1] + 180) / 360) * GW - 0.5)); for (let x = x0; x <= x1; x++) m[y * GW + x] = 1; } }); }
+      for (let p = 0; p + 1 < xs.length; p += 2) { const x0 = Math.max(0, Math.ceil(((xs[p] + 180) / 360) * GW - 0.5)), x1 = Math.min(wrapFix ? 2 * GW - 1 : GW - 1, Math.floor(((xs[p + 1] + 180) / 360) * GW - 0.5)); for (let x = x0; x <= x1; x++) m[y * GW + (x % GW)] = 1; } }); }
   return m;
 };
 export const blur = (src: Float32Array, rad: number, passes = 2) => { let a = src.slice(), b = new Float32Array(a.length);
@@ -184,8 +187,8 @@ export const blur = (src: Float32Array, rad: number, passes = 2) => { let a = sr
     for (let x = 0; x < GW; x++) { let s = 0; for (let y = -rad; y <= rad; y++) s += b[Math.min(GH - 1, Math.max(0, y)) * GW + x]; for (let y = 0; y < GH; y++) { a[y * GW + x] = s / (2 * rad + 1); s += b[Math.min(GH - 1, y + rad + 1) * GW + x] - b[Math.max(0, y - rad) * GW + x]; } } }
   return a; };
 export type Globe = { root: THREE.Group; ball: THREE.Mesh; strait: THREE.Group; overflow: THREE.Mesh; deep: THREE.Mesh; surface: THREE.Mesh; tex: THREE.Texture[]; atmo: THREE.Mesh };
-export const buildGlobe = (): Globe => {
-  const root = new THREE.Group(), fbm = noise3(66), mask = landMask(), mf = Float32Array.from(mask), near = blur(mf, 10), soft = blur(mf, 2, 1), dome = blur(mf, 28);
+export const buildGlobe = (o: { wrapFix?: boolean } = {}): Globe => {
+  const root = new THREE.Group(), fbm = noise3(66), mask = landMask(!!o.wrapFix), mf = Float32Array.from(mask), near = blur(mf, 10), soft = blur(mf, 2, 1), dome = blur(mf, 28);
   const OCEAN = new THREE.Color("#1d5cc0"), SHELF = new THREE.Color("#3ab4ee"), GREEN = new THREE.Color("#5cbf4e"), DRY = new THREE.Color("#b9b35c"), DESERT = new THREE.Color("#efbb68"), TUNDRA = new THREE.Color("#9cc08a"), ICE = new THREE.Color("#f4f8ff"), c = new THREE.Color();
   const isGreenland = (lon: number, lat: number) => lat > 59 && lon > -75 && lon < -11 && !(lon > -25 && lat < 67.5);
   const tex = dataTex(GW, GH, (d) => { for (let y = 0; y < GH; y++) { const lat = -90 + (180 * (y + 0.5)) / GH; for (let x = 0; x < GW; x++) { const lon = -180 + (360 * (x + 0.5)) / GW, i = y * GW + x, n = fbm(x / 60, y / 60, 3);

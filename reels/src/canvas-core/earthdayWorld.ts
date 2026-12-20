@@ -54,7 +54,7 @@ const sphereTex = (W: number, H: number, col: (p: THREE.Vector3, c: THREE.Color)
 // ---------------------------------------------------------------- PLANETS
 export type Planet = { root: THREE.Group; spin: THREE.Group; ball: THREE.Mesh; clouds?: THREE.Mesh };
 /** the ancient Earth: one wide ocean, barren rocky continents (rust, ochre, dark basalt), no life on land */
-const buildAncient = (): Planet => {
+export const buildAncient = (): Planet => {
   const fbm = noise3(1400), fbm2 = noise3(1401), OCEAN = new THREE.Color("#1d6fb0"), SHELF = new THREE.Color("#3fb0d8"), RUST = new THREE.Color("#b5683e"), OCHRE = new THREE.Color("#d79a55"), BASALT = new THREE.Color("#5a4a52"), ICEC = new THREE.Color("#eef4ff");
   const tex = sphereTex(1024, 512, (p, c) => { const e = fbm(p.x * 1.7 + 4, p.y * 1.7 + 4, p.z * 1.7 + 4), m = fbm2(p.x * 4, p.y * 4, p.z * 4);
     if (e > 0.53) { c.copy(OCHRE).lerp(RUST, sstep(0.4, 0.6, m)).lerp(BASALT, sstep(0.6, 0.72, e) * 0.8); c.offsetHSL(0, 0, (m - 0.5) * 0.1); }

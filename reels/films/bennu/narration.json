@@ -1,0 +1,123 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.3,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "It's": [
+      "its",
+      "it's"
+    ],
+    "Mike": [
+      "mike"
+    ],
+    "DNA": [
+      "dna"
+    ],
+    "Bennu": [
+      "bennu",
+      "benu",
+      "bennou",
+      "benoo",
+      "b\u00e9nou",
+      "bennew"
+    ],
+    "OSIRIS-REx": [
+      "osiris-rex",
+      "osiris rex",
+      "osirisrex",
+      "osiris",
+      "rex",
+      "osiris-rax"
+    ],
+    "2023": [
+      "2023",
+      "twenty twenty-three",
+      "twenty-twenty-three"
+    ],
+    "rubble-pile": [
+      "rubble-pile",
+      "rubble pile",
+      "rubblepile",
+      "rubble"
+    ],
+    "aren't": [
+      "arent",
+      "are not"
+    ],
+    "NASA's": [
+      "nasa",
+      "nasas",
+      "nasa's"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "What if life's ingredients came from outer space?",
+      "voice": {
+        "speed": 0.9
+      }
+    },
+    {
+      "id": "s2",
+      "text": "Meet Bennu, a rubble-pile asteroid from the early solar system."
+    },
+    {
+      "id": "s3",
+      "text": "NASA's OSIRIS-REx brought pieces of it back to Earth in 2023."
+    },
+    {
+      "id": "s4",
+      "text": "This December, scientists shared new findings from those samples."
+    },
+    {
+      "id": "s5",
+      "text": "They found phosphorus compounds tied to the chemistry of living cells."
+    },
+    {
+      "id": "s6",
+      "text": "Some share a type of bond found in DNA's backbone."
+    },
+    {
+      "id": "s7",
+      "text": "Others form phosphate chains, like the ones that carry energy in cells."
+    },
+    {
+      "id": "s8",
+      "text": "Salty water drying up on Bennu's ancient parent body may have made them."
+    },
+    {
+      "id": "s9",
+      "text": "But life's ingredients aren't life. No living things were found."
+    },
+    {
+      "id": "s10",
+      "text": "Could space have helped stock Earth's early chemistry? Follow FactToonz for more!",
+      "voice": {
+        "speed": 0.95
+      }
+    }
+  ]
+}
