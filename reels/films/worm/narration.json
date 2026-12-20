@@ -1,0 +1,123 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.3,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "Auanema": [
+      "auanema",
+      "aonema",
+      "awanema",
+      "anima",
+      "enema",
+      "awanima",
+      "awanema",
+      "owanima",
+      "auanima"
+    ],
+    "rhodense": [
+      "rhodense",
+      "rodense",
+      "rodents",
+      "rhodens",
+      "rodenz",
+      "rodensi",
+      "rhodensi",
+      "rodency"
+    ],
+    "sixty-one": [
+      "sixtyone",
+      "61",
+      "sixty",
+      "one"
+    ],
+    "percent": [
+      "percent",
+      "%"
+    ],
+    "It's": [
+      "its",
+      "it's"
+    ],
+    "Mike": [
+      "mike"
+    ],
+    "seven": [
+      "seven",
+      "7"
+    ],
+    "fourteen": [
+      "fourteen",
+      "14"
+    ],
+    "DNA": [
+      "dna"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Imagine an animal deleting over half its DNA before it's even born!",
+      "voice": {
+        "speed": 0.94
+      }
+    },
+    {
+      "id": "s2",
+      "text": "Meet Auanema rhodense, a tiny roundworm with a remarkable trick.",
+      "voice": {
+        "speed": 0.92
+      }
+    },
+    {
+      "id": "s3",
+      "text": "Think of DNA as a huge instruction book inside your cells."
+    },
+    {
+      "id": "s4",
+      "text": "It all begins while the worm is still growing inside its egg."
+    },
+    {
+      "id": "s5",
+      "text": "Its future body cells discard about sixty-one percent of their DNA!"
+    },
+    {
+      "id": "s6",
+      "text": "But two cells, thought to lead to eggs and sperm, keep the complete genome."
+    },
+    {
+      "id": "s7",
+      "text": "Most of what's lost is repeated DNA, with very few genes."
+    },
+    {
+      "id": "s8",
+      "text": "Its seven chromosomes are reshaped into fourteen smaller ones."
+    },
+    {
+      "id": "s9",
+      "text": "DNA sequencing revealed this, but why it happens is still a mystery."
+    },
+    {
+      "id": "s10",
+      "text": "Nature keeps rewriting the rulebook! Follow Fact Toonz for more!",
+      "voice": {
+        "speed": 0.92
+      }
+    }
+  ]
+}

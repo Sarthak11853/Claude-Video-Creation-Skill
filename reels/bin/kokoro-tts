@@ -10,11 +10,16 @@ d = os.environ.get("KOKORO_MODEL_DIR", "/opt/kokoro/model")
 k = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
 # words the phonemizer gets wrong, as IPA; applied to the phonemized line, then fed back as phonemes
 LEX = {"achenes": "ˈeɪkiːnz", "achene": "ˈeɪkiːn"}
+# words whose phonemes change with their place in the line: every variant the phonemizer gives -> the IPA to say
+VAR = {"auanema": (["ˈɔːeɪnmɚ", "ˈɔːeɪnmə"], "aʊɑːnˈiːmə"), "rhodense": (["ɹˈoʊdɛns"], "ɹoʊdˈɛnsi")}
 text = open(a.inp).read().strip()
-if any(w in text.lower() for w in LEX):
+if any(w in text.lower() for w in list(LEX) + list(VAR)):
     ph = k.tokenizer.phonemize(text, a.lang)
     for w, ipa in LEX.items():
         ph = ph.replace(k.tokenizer.phonemize(w, a.lang).strip(), ipa)
+    for w, (vs, ipa) in VAR.items():
+        if w in text.lower():
+            for v in vs: ph = ph.replace(v, ipa)
     samples, sr = k.create(ph, voice=a.voice, speed=a.speed, lang=a.lang, is_phonemes=True)
 else:
     samples, sr = k.create(text, voice=a.voice, speed=a.speed, lang=a.lang)
