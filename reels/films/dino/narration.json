@@ -1,0 +1,164 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.45,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez"
+    ],
+    "Plateosaurus": [
+      "plateosaurus",
+      "plateosaurs",
+      "platosaurus",
+      "plato-saurus",
+      "plato",
+      "saurus",
+      "plateausaurus",
+      "plattosaurus",
+      "platyosaurus"
+    ],
+    "Frick": [
+      "frick",
+      "frik",
+      "frack",
+      "frisk"
+    ],
+    "metres": [
+      "metres",
+      "meters",
+      "metre",
+      "meter"
+    ],
+    "200": [
+      "200",
+      "two hundred"
+    ],
+    "pterosaurs": [
+      "pterosaurs",
+      "terrosaurs",
+      "terosaurs",
+      "pterosaurus",
+      "pterosaur",
+      "teresaurs",
+      "terasaurs"
+    ],
+    "Pterosaurs": [
+      "pterosaurs",
+      "terrosaurs",
+      "terosaurs",
+      "pterosaurus",
+      "pterosaur",
+      "teresaurs",
+      "terasaurs"
+    ],
+    "They're": [
+      "they're",
+      "theyre",
+      "their",
+      "there"
+    ],
+    "Juliet": [
+      "juliet",
+      "juliette"
+    ],
+    "Triassic": [
+      "triassic",
+      "triasic"
+    ],
+    "plant-eaters": [
+      "plant-eaters",
+      "plant eaters",
+      "planteaters",
+      "plant",
+      "planteaters"
+    ],
+    "long-necked": [
+      "long-necked",
+      "long necked",
+      "longnecked",
+      "long"
+    ],
+    "fossilized": [
+      "fossilized",
+      "fossilised"
+    ],
+    "excavated": [
+      "excavated",
+      "excavate"
+    ],
+    "herbivores": [
+      "herbivores",
+      "herbivore"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "These two dinosaurs were fossilized with their arms entwined, almost like holding hands!",
+      "voice": {
+        "speed": 0.95
+      }
+    },
+    {
+      "id": "s2",
+      "text": "They were excavated from clay in Frick, Switzerland."
+    },
+    {
+      "id": "s3",
+      "text": "Both were Plateosaurus, long-necked herbivores about six metres long."
+    },
+    {
+      "id": "s4",
+      "text": "Over 200 million years ago, they likely got stuck in deep, sticky mud."
+    },
+    {
+      "id": "s5",
+      "text": "The pair is nicknamed Romeo and Juliet, but their sexes are unknown."
+    },
+    {
+      "id": "s6",
+      "text": "Nearby lay the remains of over thirty small reptiles.",
+      "voice": {
+        "speed": 0.92
+      }
+    },
+    {
+      "id": "s7",
+      "text": "Distinctive teeth revealed two new species of pterosaurs."
+    },
+    {
+      "id": "s8",
+      "text": "Pterosaurs were flying reptiles, not dinosaurs."
+    },
+    {
+      "id": "s9",
+      "text": "Together, they reveal a lost Triassic world in Europe."
+    },
+    {
+      "id": "s10",
+      "text": "What other secrets are still buried? Follow FactToonz for more!",
+      "voice": {
+        "speed": 0.95
+      }
+    }
+  ]
+}
