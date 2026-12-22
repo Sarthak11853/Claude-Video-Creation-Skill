@@ -54,7 +54,7 @@ const noise3 = (seed: number) => {
 
 // ---------------------------------------------------------------- EARTH
 export type Earth = { root: THREE.Group; ball: THREE.Mesh; clouds: THREE.Mesh; atmo: THREE.Mesh };
-const buildEarth = (): Earth => {
+export const buildEarth = (): Earth => {
   const fbm = noise3(2024), W = 1024, H = 512;
   const ground = dataTex(W, H, (d) => {
     const deep = new THREE.Color("#1546a8"), sea = new THREE.Color("#2a8ff0"), green = new THREE.Color("#4cc24a"), forest = new THREE.Color("#2e9a46"), sand = new THREE.Color("#e2c27a"), ice = new THREE.Color("#f4f8ff"), c = new THREE.Color();
