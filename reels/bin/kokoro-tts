@@ -9,7 +9,7 @@ a = ap.parse_args()
 d = os.environ.get("KOKORO_MODEL_DIR", "/opt/kokoro/model")
 k = Kokoro(os.path.join(d, "kokoro-v1.0.onnx"), os.path.join(d, "voices-v1.0.bin"))
 # words the phonemizer gets wrong, as IPA; applied to the phonemized line, then fed back as phonemes
-LEX = {"achenes": "ˈeɪkiːnz", "achene": "ˈeɪkiːn", "alfvén": "ˈælfvɛn"}
+LEX = {"achenes": "ˈeɪkiːnz", "achene": "ˈeɪkiːn", "alfvén": "ˈælfvɛn", "khaemwaset": "kæmwˈɑːsɛt", "isetnofret": "ˌiːsɛtnˈɒfɹɛt"}
 # words whose phonemes change with their place in the line: every variant the phonemizer gives -> the IPA to say
 VAR = {"auanema": (["ˈɔːeɪnmɚ", "ˈɔːeɪnmə"], "aʊɑːnˈiːmə"), "rhodense": (["ɹˈoʊdɛns"], "ɹoʊdˈɛnsi"), "toonz": (["tˈuːnts"], "tˈuːnz"), "miipuvuchi": (["mˌɪɪpjuːvˈʌtʃi", "mˈɪɪpjuːvˌʌtʃi", "mɪɪpjuːvˈʌtʃi"], "mˈiːpuːvˌuːtʃ")}
 text = open(a.inp).read().strip()
