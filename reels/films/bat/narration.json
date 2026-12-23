@@ -1,0 +1,147 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.38,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez"
+    ],
+    "Tirunelveli": [
+      "tirunelveli",
+      "thirunelveli",
+      "tirunelvelli",
+      "tirunalveli",
+      "thirunelvelli",
+      "tirunelveli,"
+    ],
+    "Nellai": [
+      "nellai",
+      "nelai",
+      "nelly",
+      "nellie",
+      "nelay",
+      "nalai",
+      "nellay",
+      "neli"
+    ],
+    "leaf-nosed": [
+      "leaf-nosed",
+      "leafnosed",
+      "leaf-nose",
+      "leafnose"
+    ],
+    "golden-brown": [
+      "golden-brown",
+      "goldenbrown"
+    ],
+    "centimetres": [
+      "centimetres",
+      "centimeters",
+      "cm"
+    ],
+    "twenty-seven": [
+      "twenty-seven",
+      "27"
+    ],
+    "four": [
+      "four",
+      "4"
+    ],
+    "percent": [
+      "percent",
+      "%"
+    ],
+    "it's": [
+      "it's",
+      "its"
+    ],
+    "twelve": [
+      "twelve",
+      "12"
+    ],
+    "barcode": [
+      "barcode",
+      "bar-code"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "A golden bat was found roosting in an Indian stone temple!",
+      "pauseAfter": 0.6,
+      "voice": {
+        "speed": 0.95
+      }
+    },
+    {
+      "id": "s2",
+      "text": "Researchers from Sarah Tucker College found it in Tamil Nadu."
+    },
+    {
+      "id": "s3",
+      "text": "They call it the Nellai golden leaf-nosed bat."
+    },
+    {
+      "voice": {
+        "speed": 0.85
+      },
+      "id": "s4",
+      "text": "Its nose has extra fleshy, leaf-like flaps that help set it apart."
+    },
+    {
+      "id": "s5",
+      "text": "The specimen's wings stretched about twenty-seven centimetres!",
+      "voice": {
+        "speed": 0.95
+      }
+    },
+    {
+      "voice": {
+        "speed": 0.85
+      },
+      "id": "s6",
+      "text": "Its fur is golden-brown, with twelve ridges on each ear."
+    },
+    {
+      "id": "s7",
+      "text": "Its DNA barcode differed by about four percent from its closest relatives."
+    },
+    {
+      "id": "s8",
+      "text": "So it's proposed as a new subspecies, not a whole new species."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s9",
+      "text": "India's wildlife still holds so many secrets."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s10",
+      "text": "What else is out there? Follow FactToonz for more!"
+    }
+  ]
+}
