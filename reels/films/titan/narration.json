@@ -1,0 +1,146 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.45,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "two": [
+      "3,200",
+      "3200",
+      "to",
+      "too",
+      "two"
+    ],
+    "Kraken": [
+      "kraken",
+      "cracken",
+      "craken",
+      "kracken",
+      "crock",
+      "crocken",
+      "krakken",
+      "croc"
+    ],
+    "Mare": [
+      "mare",
+      "mari",
+      "marie",
+      "maré",
+      "mary",
+      "mar",
+      "murray",
+      "marae"
+    ],
+    "Cassini": [
+      "cassini",
+      "casini",
+      "cassiny"
+    ],
+    "ethane": [
+      "ethane",
+      "ethan",
+      "eathane"
+    ],
+    "methane": [
+      "methane",
+      "methan"
+    ],
+    "Titan": [
+      "titan",
+      "titans"
+    ],
+    "Titan's": [
+      "titans",
+      "titan's"
+    ],
+    "Celsius": [
+      "celsius"
+    ],
+    "NASA's": [
+      "nasas",
+      "nasa's",
+      "nasa"
+    ],
+    "kilometres": [
+      "kilometers",
+      "kilometres"
+    ],
+    "seventy-nine": [
+      "seventynine",
+      "79"
+    ],
+    "hundred": [
+      "hundred"
+    ]
+  },
+  "lines": [
+    {
+      "id": "s1",
+      "text": "Imagine rain made of liquid methane, not water. It's real!",
+      "voice": {
+        "speed": 0.95
+      },
+      "pauseAfter": 0.45
+    },
+    {
+      "id": "s2",
+      "text": "Meet Titan, Saturn's biggest moon, wrapped in orange haze."
+    },
+    {
+      "id": "s3",
+      "text": "It's about minus one hundred seventy-nine degrees Celsius."
+    },
+    {
+      "id": "s4",
+      "text": "So methane and ethane form liquid lakes and seas."
+    },
+    {
+      "id": "s5",
+      "text": "Methane evaporates, forms clouds, and sometimes falls as rain."
+    },
+    {
+      "id": "s6",
+      "text": "It flows through channels into lakes, like Earth's water cycle."
+    },
+    {
+      "id": "s7",
+      "text": "The biggest sea, Kraken Mare, is about 1,200 kilometres long."
+    },
+    {
+      "id": "s8",
+      "text": "NASA's Cassini spacecraft mapped them with radar that sees through haze."
+    },
+    {
+      "id": "s9",
+      "text": "Besides Earth, it's the only known world with stable surface liquid."
+    },
+    {
+      "id": "s10",
+      "text": "Same cycle, different liquid! Follow Fact Toonz for more!"
+    }
+  ]
+}
