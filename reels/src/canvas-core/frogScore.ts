@@ -1,90 +1,88 @@
-// THE SCORE for "The Frog That Survives Being Frozen!": a whimsical orchestral piece, 1800/17 bpm (about 105.9: a beat
-// = 17 frames exactly; the brief asks ~100), 4/4, 19 bars cut to the film's ten shots. Celesta, pizzicato strings,
-// cello, flute and light percussion as the brief asks, with held strings, a soft pad, a marimba for the sugar and a
-// glockenspiel for the ice. No vocals, no heavy beats, nothing scary. A minor mystery -> a playful autumn in C ->
-// winter suspense (A minor) -> a hush when the heart stops -> a hopeful thaw on the cello -> a bright C major spring.
+// THE SCORE for "The Frog That Becomes Almost Invisible!": a delicate rainforest science cue at 120 bpm (a beat = 15
+// frames at 30 fps; the brief gives no tempo), 4/4, 22 bars under the film's ten shots. Plucked, airy textures (celesta,
+// harp, soft pluck, marimba), a flute, a shaker, strings, warm pad, bass and triangle; no vocals; mixed well under the
+// narration. F major for curiosity and discovery, D minor for "the blood problem", F major again for the finish.
 //
-// The motif: THE SNOWFLAKE, a falling figure that settles and lifts (E C A · B C), in minor in the frost; spring turns
-// it major (G E C · D E G) and the finale sings it high.
+// The motif: THE CLEARING, a rising F major arpeggio (F A C) that lifts to a held high F and thins out as it goes,
+// like a frog turning clear: shy at the start, bright at the reveal, and as the button at the finale.
 //
-//   bars  0-1   mystery     celesta snowflakes over a cold pad
-//   bars  2-3   autumn      pizzicato bounces, the flute plays the motif in C major
-//   bars  4-5   winter      soft descending strings
-//   bars  6-7   ice         celesta and glockenspiel glints, a thin pad
-//   bars  8-9   glucose     a curious marimba, pizzicato
-//   bar  10     stop        almost nothing: a held pad and one celesta note
-//   bars 11-12  months      a steady, gentle pizzicato pulse, the motif on the celesta
-//   bars 13-14  thaw        the cello swells with the motif in major
-//   bars 15-16  hop         the flute bright over pizzicato and a light shaker
-//   bars 17-18  finale      full and joyful, a button on bar 18
+//   bars  0-1   surprise  the clearing on celesta over the pad, a glockenspiel glint
+//   bars  2-3   meet      a curious marimba line over soft-pluck ripples
+//   bars  4-5   hide      a hushed flute over harp
+//   bars  6-7   problem   D minor: a low marimba question over strings, the shaker enters
+//   bars  8-9   reveal    the clearing high on marimba, a triangle on the downbeat
+//   bars 10-12  clearer   a shimmering celesta line over harp and strings
+//   bars 13-14  storage   a soft marimba "data pulse" of repeated notes
+//   bars 15-16  wake      the flute rises over soft plucks
+//   bars 17-18  camo      a quiet celesta answer over the pad
+//   bars 19-21  finale    the clearing returns in full; a button on F
 import { line, type Note, type Part, type Piece } from "./music/plan";
 
-const B = 4, BARS = 19;
-const BPM = 1800 / 17;
-const BAR: [string, string][] = [["Am", "F"], ["Dm", "E"], ["C", "G"], ["Am", "G"], ["Am", "F"], ["Dm", "E"], ["Am", "Em"], ["F", "E"], ["F", "C"], ["Dm", "G"],
-  ["Am", "Am"], ["Am", "F"], ["C", "G"], ["F", "C"], ["Dm", "G"], ["C", "G"], ["Am", "G"], ["C", "F"], ["C", "C"]];
+const B = 4, BARS = 22;
+const BPM = 120;                                                   // a beat = 15 frames at 30 fps
+const BAR: [string, string][] = [["F", "Bb"], ["F", "C"], ["Dm", "Bb"], ["Gm", "C"], ["F", "Am"], ["Bb", "C"], ["Dm", "Gm"], ["Dm", "A"], ["Bb", "C"], ["F", "F"],
+  ["Dm", "Bb"], ["F", "C"], ["Bb", "C"], ["Am", "Dm"], ["Gm", "C"], ["F", "Bb"], ["Gm", "C"], ["Dm", "Bb"], ["Gm", "C"], ["Bb", "C"], ["F", "Dm"], ["F", "F"]];
 const HARM: [number, string][] = BAR.flatMap(([a, b], i) => [[i * 4, a], [i * 4 + 2, b]] as [number, string][]);
-const TONES: Record<string, [string, string, string]> = { Am: ["A", "C", "E"], F: ["F", "A", "C"], Dm: ["D", "F", "A"], E: ["E", "G#", "B"], C: ["C", "E", "G"], G: ["G", "B", "D"], Em: ["E", "G", "B"] };
-const PC: Record<string, number> = { C: 0, D: 2, E: 4, F: 5, G: 7, "G#": 8, A: 9, B: 11 };
+const TONES: Record<string, [string, string, string]> = { F: ["F", "A", "C"], Bb: ["Bb", "D", "F"], C: ["C", "E", "G"], Dm: ["D", "F", "A"], Gm: ["G", "Bb", "D"], Am: ["A", "C", "E"], A: ["A", "C#", "E"] };
+const PC: Record<string, number> = { C: 0, "C#": 1, D: 2, E: 4, F: 5, G: 7, A: 9, Bb: 10, B: 11 };
 
 const score = (bars: Record<number, string>, role: Part["role"], v: number): Note[] =>
   line(0, Array.from({ length: BARS }, (_, i) => bars[i] ?? "r:4").join(" | "), { role, v, bpb: B });
 const chordAt = (beat: number) => { let c = HARM[0][1]; for (const [t, n] of HARM) if (t <= beat) c = n; return c; };
 const each = (bars: number[], fn: (b: number) => string) => Object.fromEntries(bars.map((b) => [b, fn(b)]));
-const low = (r: string, o = 2) => `${r}${["A", "B", "G#"].includes(r) ? o - 1 : o}`;
+const low = (r: string, o = 2) => `${r}${["A", "Bb", "B", "G"].includes(r) ? o - 1 : o}`;
 const voice = (c: string, o = 3) => { const [r, ...rest] = TONES[c]; return [`${r}${o}`, ...rest.map((n) => `${n}${PC[n] < PC[r] ? o + 1 : o}`)]; };
 const halves = (b: number, fn: (c: string) => string) => `${fn(chordAt(b * 4))} ${fn(chordAt(b * 4 + 2))}`;
 const ripple = (c: string, o: number, v: number) => { const [a, b2, d] = voice(c, o); return `${a}:.5@${v} ${b2}:.5@${v} ${d}:.5@${v} ${b2}:.5@${v}`; };
 
 export const frogScore = (): Piece => {
-  const celesta = score({ 0: "E6:.5@.36 C6:.5@.36 A5:1@.36 B5:.5@.34 C6:1.5@.34", 1: "D6:.5@.34 A5:.5@.34 F5:1@.34 E5:.5@.32 G#5:1.5@.32",
-    6: "E6:.5 r:.5 B5:.5 r:.5 G5:.5 r:.5 E6:1", 7: "C6:.5 r:.5 A5:.5 r:.5 B5:1 G#5:1",
-    10: "A5:2@.32 E6:2@.34",
-    11: "E6:.5@.34 C6:.5@.34 A5:1@.34 B5:.5@.32 C6:1.5@.32", 12: "E6:.5@.32 C6:.5@.32 G5:1@.32 D6:2@.3" }, "melody", 0.42);
-  const flute = score({ 2: "G5:.5@.4 E5:.5@.4 C5:1@.4 D5:.5@.4 E5:.5@.4 G5:1@.42", 3: "A5:.5@.4 E5:.5@.4 C5:1@.4 B4:2@.38",
-    4: "E5:1.5@.32 D5:.5@.32 C5:1@.32 A4:1@.3", 5: "F5:1@.3 D5:1@.3 B4:2@.3",
-    8: "C5:.5@.4 D5:.5@.4 E5:1@.4 A5:.5@.4 G5:.5@.4 E5:1@.4", 9: "F5:.5@.4 E5:.5@.4 D5:1@.4 B4:1@.4 D5:1@.4",
-    15: "G5:.5@.42 E5:.5@.42 C5:1@.42 D5:.5@.42 E5:.5@.42 G5:1@.44", 16: "A5:.5@.42 C6:.5@.42 A5:1@.42 B5:1@.42 D6:1@.42",
-    17: "G6:.5@.56 E6:.5@.56 C6:1@.56 D6:.5@.56 E6:.5@.56 A6:1@.58", 18: "G6:1@.28 E6:.5@.24 D6:.5@.22 C6:1@.2 r:1" }, "melody", 0.46);
-  const cello = score({ 13: "C3:.5@.36 E3:.5@.38 G3:1@.4 A3:1@.42 G3:1@.42", 14: "F3:1@.44 E3:.5@.44 D3:.5@.42 B2:2@.44",
-    17: "C3:2@.4 F3:2@.4", 18: "C3:1@.26 r:3" }, "melody", 0.46);
-  const marimba = score({ ...each([8, 9], (b) => halves(b, (c) => ripple(c, 3, 0.24))), 17: halves(17, (c) => ripple(c, 5, 0.32)), 18: "C5:.5@.2 E5:.5@.2 G5:.5@.18 C6:.5@.18 r:2" }, "accomp", 0.38);
-  const pizz = score(each([2, 3, 8, 9, 11, 12, 15, 16], (b) => halves(b, (c) => `${low(TONES[c][0], 3)}:.5 r:.5 ${TONES[c][2]}3:.5 r:.5`)), "bass", 0.44);
-  const strings = score({ 4: "[A3 C4 E4 A4]:1@.24 [A3 C4 E4 G4]:1@.24 [F3 A3 C4 F4]:1@.22 [F3 A3 C4 E4]:1@.22", 5: "[D3 F3 A3 D4]:1@.2 [D3 F3 A3 C4]:1@.2 [E3 G#3 B3 E4]:2@.2",
-    17: halves(17, (c) => `[${voice(c).join(" ")}]:2@.42`), 18: "[C3 G3 C4 E4]:1@.26 r:3" }, "accomp", 0.44);
-  const pad = score(each([0, 1, 6, 7, 10, 11, 12], (b) => halves(b, (c) => `[${voice(c, 3).join(" ")}]:2`)), "accomp", 0.3);
-  const bass = score({ 0: "A1:2@.26 F1:2@.26", 1: "D2:2@.26 E2:2@.26", ...each([2, 3, 13, 14, 15, 16], (b) => halves(b, (c) => `${low(TONES[c][0])}:1.5 ${low(TONES[c][0])}:.5`)),
-    17: halves(17, (c) => `r:.5 ${low(TONES[c][0])}:1@.4 ${low(TONES[c][0])}:.5@.4`), 18: "C2:1@.26 r:3" }, "bass", 0.46);
-  const glock = score({ 6: "r:3 B6:1", 7: "r:2 E7:1 r:1", 12: "r:3 G6:1", 17: "r:3 C7:1@.3" }, "color", 0.34);
-  const shaker = score(each([2, 3, 15, 16, 17], () => "C4:.5 C4:.5 C4:.5 C4:.5 C4:.5 C4:.5 C4:.5 C4:.5"), "drum", 0.16);
-  const tri = score({ 0: "C5:1 r:3", 2: "C5:1 r:3", 6: "C5:1 r:3", 13: "C5:1 r:3", 17: "C5:1 r:3" }, "drum", 0.3);
+  const cel = score({ 0: "F5:.5@.4 A5:.5@.4 C6:.5@.42 F6:1.5@.44 D6:.5@.36 Bb5:.5@.34", 1: "F5:.5@.4 A5:.5@.4 C6:.5@.42 A6:1@.44 G6:.5@.4 E6:.5@.38 C6:.5@.38",
+    10: "A5:1@.42 D6:.5@.42 F6:.5@.44 Bb5:1@.42 D6:1@.42", 11: "C6:1.5@.44 A5:.5@.42 G5:1@.42 E5:1@.4", 12: "F5:1@.42 Bb5:1@.42 C6:1@.44 E6:1@.44",
+    17: "D5:1.5@.36 F5:.5@.36 Bb4:2@.36", 18: "G5:1.5@.36 Bb5:.5@.36 C5:1@.36 E5:1@.36" }, "melody", 0.42);
+  const mar = score({ 2: "D5:1@.4 F5:.5@.4 A5:.5@.42 Bb5:1@.42 F5:1@.4", 3: "G5:1@.42 Bb5:.5@.42 D6:.5@.44 C6:1@.42 G5:1@.4",
+    6: "D4:1@.4 F4:.5@.4 A4:.5@.42 Bb4:1@.42 G4:1@.4", 7: "F4:1@.42 A4:.5@.42 D5:.5@.44 C#5:2@.44",
+    8: "D5:.5@.44 F5:.5@.44 Bb5:.5@.46 D6:.5@.46 E5:.5@.46 G5:.5@.48 C6:.5@.48 E6:.5@.5", 9: "F5:.5@.5 A5:.5@.5 C6:.5@.52 F6:1.5@.54 C6:.5@.44 A5:.5@.42",
+    13: "E5:.5@.38 E5:.5@.36 A5:.5@.38 E5:.5@.36 F5:.5@.38 F5:.5@.36 A5:.5@.38 F5:.5@.36", 14: "D5:.5@.38 D5:.5@.36 G5:.5@.38 D5:.5@.36 E5:.5@.38 E5:.5@.36 G5:1@.38",
+    19: "Bb4:.5@.46 D5:.5@.46 F5:.5@.48 Bb5:.5@.48 C5:.5@.48 E5:.5@.5 G5:.5@.5 C6:.5@.52", 20: "F5:.5@.52 A5:.5@.52 C6:.5@.54 F6:1.5@.56 D6:.5@.48 A5:.5@.46",
+    21: "F5:.25@.5 A5:.25@.5 C6:.5@.52 F6:1@.54 r:2" }, "melody", 0.46);
+  const flute = score({ 4: "C5:1.5@.34 A4:.5@.32 C5:1@.34 E5:1@.34", 5: "D5:1.5@.34 F5:.5@.32 E5:2@.34",
+    15: "F4:1@.4 A4:.5@.4 C5:.5@.42 D5:1@.42 F5:1@.44", 16: "G5:1.5@.44 F5:.5@.42 E5:1@.44 G5:1@.42" }, "melody", 0.42);
+  const glock = score({ 0: "r:3 F6:1@.22", 9: "r:1 C7:.5@.2 A6:.5@.2 F6:1@.2 r:1", 21: "r:1 A6:.5@.22 C7:.5@.24 F7:1@.24 r:1" }, "color", 0.3);
+  const pluck = score(each([2, 3, 8, 13, 14, 15, 16, 19, 20], (b) => halves(b, (c) => ripple(c, 4, 0.16))), "accomp", 0.3);
+  const harp = score(each([4, 5, 10, 11, 12, 17, 18], (b) => halves(b, (c) => ripple(c, 3, 0.15))), "accomp", 0.32);
+  const strings = score(each([6, 7, 10, 11, 12, 19, 20], (b) => halves(b, (c) => `[${voice(c).join(" ")}]:2@${b >= 19 ? 0.28 : 0.24}`)), "accomp", 0.32);
+  const pad = score({ ...each([0, 1, 2, 3, 4, 5, 8, 9, 13, 14, 15, 16, 17, 18], (b) => halves(b, (c) => `[${voice(c, 3).join(" ")}]:2`)), 21: "[F3 C4 A4]:2 r:2" }, "accomp", 0.26);
+  const bass = score({ ...each([6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 19, 20], (b) => halves(b, (c) => `${low(TONES[c][0])}:1@.36 r:.5 ${low(TONES[c][0])}:.5@.28`)),
+    ...each([0, 1, 2, 3, 4, 5, 17, 18], (b) => halves(b, (c) => `${low(TONES[c][0])}:2@.26`)), 21: "F2:1@.28 r:3" }, "bass", 0.42);
+  const shaker = score(each([6, 7, 8, 9, 10, 11, 12, 15, 16, 19, 20], () => "C4:.25 r:.25 C4:.5 C4:.25 r:.25 C4:.5 C4:.25 r:.25 C4:.5 C4:.25 r:.25 C4:.5"), "drum", 0.3);
+  const tri = score({ 0: "C5:1 r:3", 8: "C5:1 r:3", 10: "C5:1 r:3", 15: "C5:1 r:3", 21: "C5:1 r:3" }, "drum", 0.28);
   const parts: Part[] = [
-    { id: "celesta", inst: "celesta", role: "melody", notes: celesta, gainDb: -3, pan: 0.2, send: 0.5 },
-    { id: "flute", inst: "woodwind", role: "melody", notes: flute, gainDb: -2, pan: 0.1, send: 0.45 },
-    { id: "cello", inst: "bowedSolo", role: "melody", notes: cello, gainDb: -3, pan: -0.15, send: 0.4, opts: { cello: true, vibrato: 14 } },
-    { id: "marimba", inst: "marimba", role: "accomp", notes: marimba, gainDb: -5, pan: -0.2, send: 0.3 },
-    { id: "pizz", inst: "softPluck", role: "bass", notes: pizz, gainDb: -7, pan: 0.2, send: 0.2 },
-    { id: "strings", inst: "strings", role: "accomp", notes: strings, gainDb: -10, send: 0.45 },
-    { id: "pad", inst: "warmPad", role: "accomp", notes: pad, gainDb: -14, opts: { cut: 1100, attack: 0.9, release: 1.8, spread: 0.8 } },
-    { id: "bass", inst: "bass", role: "bass", notes: bass, gainDb: -11 },
-    { id: "glock", inst: "glockenspiel", role: "color", notes: glock, gainDb: -11, pan: 0.3, send: 0.45 },
-    { id: "shaker", inst: "hat", role: "drum", notes: shaker, gainDb: -20, pan: 0.3 },
-    { id: "tri", inst: "triangle", role: "drum", notes: tri, gainDb: -14, pan: 0.35, send: 0.4 },
+    { id: "celesta", inst: "celesta", role: "melody", notes: cel, gainDb: 6, pan: 0.15, send: 0.28 },
+    { id: "marimba", inst: "marimba", role: "melody", notes: mar, gainDb: 15, pan: 0.05, send: 0.25 },
+    { id: "flute", inst: "woodwind", role: "melody", notes: flute, gainDb: 4, pan: -0.1, send: 0.28 },
+    { id: "glock", inst: "glockenspiel", role: "color", notes: glock, gainDb: -12, pan: 0.3, send: 0.28 },
+    { id: "pluck", inst: "softPluck", role: "accomp", notes: pluck, gainDb: -13, pan: -0.2, send: 0.22 },
+    { id: "harp", inst: "harp", role: "accomp", notes: harp, gainDb: -12, pan: -0.25, send: 0.28 },
+    { id: "strings", inst: "strings", role: "accomp", notes: strings, gainDb: -14, send: 0.28 },
+    { id: "pad", inst: "warmPad", role: "accomp", notes: pad, gainDb: -17, opts: { cut: 1400, attack: 0.9, release: 1.8, spread: 0.85 } },
+    { id: "bass", inst: "bass", role: "bass", notes: bass, gainDb: -12 },
+    { id: "shaker", inst: "hat", role: "drum", notes: shaker, gainDb: -20, pan: 0.2, opts: { piece: "shaker" } },
+    { id: "tri", inst: "triangle", role: "drum", notes: tri, gainDb: -27, pan: -0.3, send: 0.28 },
   ];
   return {
-    title: "Frozen Frog (A minor to C major, 105.9 bpm)", seed: 2626, tail: 2,
+    title: "The Frog That Becomes Almost Invisible! (F major, D minor problem, 120 bpm)", seed: 4848, tail: 2,
     harmony: HARM.map(([t, name]) => ({ t, name })),
     plan: { style: "cinematic", tempo: BPM, meter: "4/4", sections: [
-      { id: "mystery", bars: 2, mood: "curious", key: "A", mode: "aeolian", melody: ["hook"], dyn: [0.3, 0.34] },
-      { id: "autumn", bars: 2, mood: "playful", key: "C", mode: "major", melody: ["hook"], dyn: [0.42, 0.46] },
-      { id: "winter", bars: 2, mood: "tender", key: "A", mode: "aeolian", melody: ["stepwise"], dyn: [0.36, 0.4] },
-      { id: "ice", bars: 2, mood: "curious", key: "A", mode: "aeolian", melody: ["stepwise"], dyn: [0.36, 0.4] },
-      { id: "glucose", bars: 2, mood: "playful", key: "C", mode: "major", melody: ["stepwise"], dyn: [0.4, 0.44] },
-      { id: "stop", bars: 1, mood: "tender", key: "A", mode: "aeolian", melody: ["stepwise"], dyn: [0.26, 0.28] },
-      { id: "months", bars: 2, mood: "tender", key: "A", mode: "aeolian", melody: ["hook"], dyn: [0.34, 0.38] },
-      { id: "thaw", bars: 2, mood: "hopeful", key: "C", mode: "major", melody: ["hook"], dyn: [0.44, 0.5] },
-      { id: "hop", bars: 2, mood: "playful", key: "C", mode: "major", melody: ["stepwise"], dyn: [0.46, 0.5] },
-      { id: "finale", bars: 2, mood: "triumph", key: "C", mode: "major", melody: ["themeTransformation"], dyn: [0.84, 0.86], ending: "button" },
+      { id: "surprise", bars: 2, mood: "curious", key: "F", mode: "major", melody: ["hook"], dyn: [0.4, 0.42] },
+      { id: "meet", bars: 2, mood: "curious", key: "F", mode: "major", melody: ["arpeggio"], dyn: [0.38, 0.4] },
+      { id: "hide", bars: 2, mood: "curious", key: "F", mode: "major", melody: ["stepwise"], dyn: [0.34, 0.34] },
+      { id: "problem", bars: 2, mood: "curious", key: "D", mode: "harmonicMinor", melody: ["stepwise"], dyn: [0.4, 0.42] },
+      { id: "reveal", bars: 2, mood: "triumph", key: "F", mode: "major", melody: ["themeTransformation"], dyn: [0.46, 0.52] },
+      { id: "clearer", bars: 3, mood: "awe", key: "F", mode: "major", melody: ["stepwise"], dyn: [0.44, 0.46] },
+      { id: "storage", bars: 2, mood: "curious", key: "F", mode: "major", melody: ["sequence"], dyn: [0.36, 0.38] },
+      { id: "wake", bars: 2, mood: "hopeful", key: "F", mode: "major", melody: ["stepwise"], dyn: [0.42, 0.44] },
+      { id: "camo", bars: 2, mood: "wistful", key: "F", mode: "major", melody: ["stepwise"], dyn: [0.34, 0.36] },
+      { id: "finale", bars: 3, mood: "joy", key: "F", mode: "major", melody: ["themeTransformation"], dyn: [0.52, 0.5], ending: "button" },
     ] },
     parts,
   };

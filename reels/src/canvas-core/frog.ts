@@ -1,22 +1,24 @@
-// THE FROG THAT SURVIVES BEING FROZEN! A ~43 s vertical (9:16) 3D cartoon explainer, narrated.
+// THE FROG THAT BECOMES ALMOST INVISIBLE! A ~44 s vertical (9:16) 3D cartoon explainer about Fleischmann's glass frog
+// (Hyalinobatrachium fleischmanni), narrated. An established finding (Taboada et al. 2022, Science 378: 1315-1320), not
+// a new discovery.
 //
 // Story in three sentences:
-//   Setup:          in a snowy wood Mike finds a wood frog lying still under frosty leaves; back in autumn the same
-//                   little frog had hopped up to say hello.
-//   Transformation: as winter comes it shelters under leaf litter and freezes: ice forms between its cells, its liver
-//                   floods the body with glucose that protects the cells, and its heartbeat and breathing stop; Alaskan
-//                   wood frogs have survived more than six months like this.
-//   Payoff:         in spring the ice melts, the heart starts beating again and the frog hops away to the pond: it
-//                   never died. Nature has survival superpowers.
-// The token: the same frog in the same leaf shelter, seen through every season.
+//   Setup:          a small green glass frog sleeps upside down under a backlit rainforest leaf, and light passes
+//                   through its limbs and underside; Mike, on a separate twig, is astonished.
+//   Transformation: red blood cells absorb light and would give the frog away, so when it rests it moves about 89 % of
+//                   them into its liver and becomes two to three times more transparent; packed tightly, they do not
+//                   clot; when it wakes, the cells return and it becomes less transparent.
+//   Payoff:         the sleeping frog stays hard to spot in the rainforest.
+// The token: the soft red disc (the red blood cell) and the white liver that hides them (shots 4, 5, 7, 8).
+//
+// Honesty: every internal view is a SIMPLIFIED, NON-GRAPHIC EDUCATIONAL ILLUSTRATION, not actual imaging; the frog is
+// never shown invisible (eyes, organs and bones always show); no blood outside the body; 89 % is of the red blood cells
+// (not of all blood; plasma and some cells keep circulating); 2-3x is a relative change in transparency measured at rest;
+// no clotting was observed and how is not fully understood; camouflage is a likely benefit, not immunity; no handling.
 //
 // Clock: the narration (Kokoro, voice af_heart; films/frog/narration.json, baked in frogVoice.ts) is measured first;
-// every cut sits on the 1800/17 bpm grid (a beat = 17 frames) just before its line.
-// HONESTY AND CARE: the insides (cells, ice, the liver, the glucose and the heart) are simplified, non-graphic
-// illustrations, not to scale; ice is shown only BETWEEN the cells, never inside them. The frog is never harmed or
-// handled, and the film says plainly that nobody should freeze a real frog. A 2014 field study followed Alaskan wood
-// frogs that stayed frozen for 193 days on average (over six months). Every value is set from the frame; nothing reads
-// a clock.
+// every cut sits on the 120 bpm grid (a beat = 15 frames) just before its line, and each event lands on the word that
+// names it. Every value is set from the frame; nothing reads a clock.
 import * as THREE from "three";
 import type { Ctx, Env } from "./core";
 import { probeRect } from "./core";
@@ -32,58 +34,41 @@ import poppins from "../../assets/fonts/Poppins-Bold.ttf";
 import { draw3d, memo, stage, rand } from "../three-core/stage";
 import { look, place, type CamState, type V3 } from "../three-core/camera";
 import { ease as E, seg, tween } from "../three-core/time";
-import { pose, type Pose, type LimbPose } from "../three-core/rig";
+import { pose, walkCycle, type Pose, type LimbPose } from "../three-core/rig";
 import { grain, vignette } from "../three-core/look";
 import { checking, registerRig, resetChecks, runChecks } from "../three-core/checks3d";
-import { buildWorld, showOnly, poseFrog, hopArc, poseTissue, poseHolo, sstep, gh, POND, type World, type FrogPose, type Season } from "./frogWorld";
+import { buildWorld, showOnly, underLeaf, type World, type Frog, type Leaf } from "./frogWorld";
+import { groundH } from "./sandboxWorld";
 
 registerFaces([{ family: "Poppins", file: poppins }]);
 
-const FPS = 30, BPM = 1800 / 17;
+const BEAT = 15, FPS = 30, BPM = (60 * FPS) / BEAT;                             // a whole-frame beat: 120 bpm
 const T = VOICE.timing;
-const N = 1292;                                                              // 19 bars: the voice (1252) up to the bar
-const CUTS = [0, 119, 255, 374, 510, 646, 731, 867, 986, 1105, N];          // each just before its line, on the grid
-const TITLES = ["FROZEN ALIVE?", "MEET THE WOOD FROG", "WINTER ARRIVES", "ICE INSIDE", "NATURAL ANTIFREEZE", "HEART STOPS", "MONTHS FROZEN", "SPRING THAW", "BACK TO HOPPING", "NATURE IS AMAZING"];
-const TITLE_ACCENT = ["#9fe2ff", "#ffbf5a", "#cfe8ff", "#7fd4ff", "#ffd23f", "#ff8aa8", "#b8c8ff", "#8dff7a", "#7dff9a", "#ffd23f"];
+const N = 88 * BEAT;                                                             // the voice (1315) on the 22-bar score: 1320
+const CUTS = [0, 9, 17, 23, 32, 41, 51, 60, 69, 77].map((b) => b * BEAT).concat(N);   // each on a beat just before its line
+const TITLES = ["INVISIBLE WHILE SLEEPING?", "MEET THE GLASS FROG", "HIDING ON LEAVES", "THE BLOOD PROBLEM", "89% OF RED BLOOD CELLS", "TWO TO THREE TIMES CLEARER", "A HIDDEN STORAGE SPACE", "WHEN IT WAKES UP", "NATURE'S CAMOUFLAGE", "COULD YOU DO THAT?"];
+const TITLE_ACCENT = ["#9fe86a", "#ffd34a", "#9fe86a", "#ff7a7a", "#ff8a8a", "#7fe7d0", "#e8f4ff", "#ffc070", "#9fe86a", "#ffd34a"];
 const EVENTS = phrases(T, { shape: "9x16" });
 const TAU = Math.PI * 2;
 const AT = (frame: number, cut: number) => frame - CUTS[cut];
 
 // ---------------------------------------------------------------- shared helpers
 const FONT = (px: number, w = 700) => `${w} ${px}px Poppins, "Helvetica Neue", Arial, sans-serif`;
-type Bg = { top: string; mid: string; low: string; glow?: string };
-const WINTER: Bg = { top: "#4f8fd0", mid: "#a9cdec", low: "#eef5fb" };
-const AUTUMN: Bg = { top: "#5aa0dc", mid: "#f3cf98", low: "#f6b874" };
-const SPRING: Bg = { top: "#3f9ee8", mid: "#a8dcff", low: "#e6f7dc" };
-const NIGHT: Bg = { top: "#070b26", mid: "#18205a", low: "#34407c" };
-const MICRO: Bg = { top: "#071434", mid: "#123067", low: "#1c4a86", glow: "rgba(120,220,255,0.18)" };
-const HOLO: Bg = { top: "#06122a", mid: "#0f2a4a", low: "#163d5f", glow: "rgba(120,255,200,0.14)" };
-const mixBg = (a: Bg, b: Bg, t: number): Bg => { const m = (x: string, y: string) => "#" + new THREE.Color(x).lerp(new THREE.Color(y), t).getHexString(); return { top: m(a.top, b.top), mid: m(a.mid, b.mid), low: m(a.low, b.low) }; };
-const backdrop = (ctx: Ctx, env: Env, o: Bg) => {
+type Sky = { top?: string; mid?: string; low?: string };
+const SPACE: Sky = { top: "#03050d", mid: "#08102a", low: "#0f1638" };
+const sky = (ctx: Ctx, env: Env, o: Sky = SPACE) => {
   ctx.save(); ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0);
-  const g = ctx.createLinearGradient(0, 0, 0, env.H); g.addColorStop(0, o.top); g.addColorStop(0.55, o.mid); g.addColorStop(1, o.low);
+  const g = ctx.createLinearGradient(0, 0, 0, env.H); g.addColorStop(0, o.top ?? SPACE.top!); g.addColorStop(0.55, o.mid ?? SPACE.mid!); g.addColorStop(1, o.low ?? SPACE.low!);
   ctx.fillStyle = g; ctx.fillRect(0, 0, env.W, env.H);
-  if (o.glow) { const rg = ctx.createRadialGradient(env.W * 0.5, env.H * 0.4, 0, env.W * 0.5, env.H * 0.4, env.H * 0.6); rg.addColorStop(0, o.glow); rg.addColorStop(1, "rgba(0,0,0,0)"); ctx.fillStyle = rg; ctx.fillRect(0, 0, env.W, env.H); }
   ctx.restore();
 };
-/** the finale's split sky: frost on the left of `x` (0..1 of the width), blossom on the right */
-const splitBackdrop = (ctx: Ctx, env: Env, x: number) => {
-  backdrop(ctx, env, SPRING);
-  if (x <= 0) return;
-  ctx.save(); ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0);
-  const bx = env.W * x; ctx.beginPath(); ctx.rect(0, 0, bx, env.H); ctx.clip();
-  const g = ctx.createLinearGradient(0, 0, 0, env.H); g.addColorStop(0, WINTER.top); g.addColorStop(0.55, WINTER.mid); g.addColorStop(1, WINTER.low); ctx.fillStyle = g; ctx.fillRect(0, 0, env.W, env.H);
-  ctx.restore();
-  ctx.save(); ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0); const e = ctx.createLinearGradient(bx - 40, 0, bx + 40, 0); e.addColorStop(0, "rgba(255,255,255,0)"); e.addColorStop(0.5, "rgba(255,255,255,0.7)"); e.addColorStop(1, "rgba(255,255,255,0)"); ctx.fillStyle = e; ctx.fillRect(bx - 40, 0, 80, env.H); ctx.restore();
-};
-const wash = (ctx: Ctx, env: Env, color: string, a: number) => { if (a <= 0) return; ctx.save(); ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0); ctx.globalAlpha = Math.min(1, a); ctx.fillStyle = color; ctx.fillRect(0, 0, env.W, env.H); ctx.restore(); };
 const title = (ctx: Ctx, env: Env, i: number, local: number) => {
   const t = local - 3; if (t < 0) return;
   const k = E.outBack(seg(t, 0, 10)), wob = Math.sin(t / 9) * 0.012, text = TITLES[i], maxW = env.W * 0.8;
   ctx.save(); ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0);
   ctx.font = FONT(100, 800);
   let lines = [text];
-  if (ctx.measureText(text).width > maxW) {
+  if (ctx.measureText(text).width > maxW && text.includes(" ")) {
     let best = -1; for (let j = 0; j < text.length; j++) if (text[j] === " " && (best < 0 || Math.abs(j - text.length / 2) < Math.abs(best - text.length / 2))) best = j;
     lines = [text.slice(0, best).trim(), text.slice(best).trim()];
   }
@@ -94,8 +79,8 @@ const title = (ctx: Ctx, env: Env, i: number, local: number) => {
   ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.lineJoin = "round";
   lines.forEach((l, j) => {
     const y = j * lh;
-    ctx.fillStyle = "rgba(6,12,20,0.45)"; ctx.fillText(l, 5, y + 9);
-    ctx.lineWidth = px * 0.2; ctx.strokeStyle = "#14285e"; ctx.strokeText(l, 0, y);
+    ctx.fillStyle = "rgba(0,0,10,0.6)"; ctx.fillText(l, 5, y + 9);
+    ctx.lineWidth = px * 0.2; ctx.strokeStyle = "#1e1a2e"; ctx.strokeText(l, 0, y);
     const g = ctx.createLinearGradient(0, y - px * 0.45, 0, y + px * 0.45); g.addColorStop(0, "#ffffff"); g.addColorStop(0.55, "#ffffff"); g.addColorStop(0.56, TITLE_ACCENT[i]); g.addColorStop(1, TITLE_ACCENT[i]);
     ctx.fillStyle = g; ctx.fillText(l, 0, y);
   });
@@ -103,13 +88,13 @@ const title = (ctx: Ctx, env: Env, i: number, local: number) => {
   probeRect(ctx, env, -w / 2 - px * 0.1, -px * 0.6, w + px * 0.2, lh * (lines.length - 1) + px * 1.2, text, "text");
   ctx.restore();
 };
-const SUB = { highlight: true, accent: "#ffd34a", color: "#ffffff", plate: "rgba(14,24,64,0.8)", font: (px: number) => FONT(px, 700), home: [0.45, 0.72] as [number, number] };
+const SUB = { highlight: true, accent: "#ffd23f", color: "#ffffff", plate: "rgba(14,20,12,0.82)", font: (px: number) => FONT(px, 700), home: [0.45, 0.72] as [number, number] };
 type Label = { at: THREE.Vector3; text: string; color: string; k: number; dx?: number; dy?: number };
 const pill = (ctx: Ctx, env: Env, x: number, y: number, text: string, color: string, k: number, px = 40) => {
   if (k <= 0.01) return;
   ctx.save(); ctx.globalAlpha = Math.min(1, k * 2); ctx.translate(x, y); const s = E.outBack(Math.min(1, k)); ctx.scale(s, s);
   ctx.font = FONT(px, 800); const tw = ctx.measureText(text).width, pw = tw + px * 1.1, ph = px * 1.5;
-  ctx.fillStyle = "rgba(14,22,58,0.88)"; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2); ctx.fill();
+  ctx.fillStyle = "rgba(14,22,14,0.88)"; ctx.beginPath(); ctx.roundRect(-pw / 2, -ph / 2, pw, ph, ph / 2); ctx.fill();
   ctx.lineWidth = 4; ctx.strokeStyle = color; ctx.stroke();
   ctx.fillStyle = "#ffffff"; ctx.textAlign = "center"; ctx.textBaseline = "middle"; ctx.fillText(text, 0, 2);
   probeRect(ctx, env, -pw / 2, -ph / 2, pw, ph, text, "text");
@@ -131,364 +116,373 @@ const labels = (ctx: Ctx, env: Env, cam: THREE.PerspectiveCamera, ls: Label[]) =
 };
 type Pill = { x: number; y: number; text: string; color: string; k: number; px?: number };
 const pills = (ctx: Ctx, env: Env, ps: Pill[]) => { ctx.save(); ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0); for (const p of ps) pill(ctx, env, p.x * env.W, p.y * env.H, p.text, p.color, p.k, p.px); ctx.restore(); };
-const TOP = (text: string, color: string, k: number): Pill => ({ x: 0.5, y: 0.255, text, color, k, px: 34 });
+const TOP = (l: number, text: string, color: string, a = 6, b = 9999, px = 32, y = 0.255): Pill => ({ x: 0.5, y, text, color, k: seg(l, a, a + 8) * (1 - seg(l, b, b + 6)), px });
+const NOTE = ["ILLUSTRATION · HYALINOBATRACHIUM FLEISCHMANNI", "ILLUSTRATION · FLEISCHMANN'S GLASS FROG", "ILLUSTRATION · RESTING BY DAY", "SIMPLIFIED DIAGRAM · NOT ACTUAL IMAGING",
+  "SIMPLIFIED DIAGRAM · TABOADA ET AL. (2022)", "ILLUSTRATION · SAME FRAMING AND LIGHT", "SIMPLIFIED DIAGRAM · NOT ACTUAL IMAGING", "ILLUSTRATION · SIMPLIFIED DIAGRAM",
+  "ILLUSTRATION · FICTIONAL REMOTE CAMERA", "ILLUSTRATION"];
+const ILLUS = (i: number, l: number): Pill => ({ x: 0.5, y: 0.805, text: NOTE[i], color: "#9fe86a", k: seg(l, 4, 10), px: 22 });
+const JUNGLE: Sky = { top: "#5f8f3a", mid: "#b8d07a", low: "#f2dfa0" };
+const GOLD: Sky = { top: "#6a7a3a", mid: "#e8b860", low: "#ffd890" };
+const STUDIO: Sky = { top: "#0c2228", mid: "#14363a", low: "#1e4a44" };
+const DUSK: Sky = { top: "#3a3a5a", mid: "#b07a6a", low: "#f0b070" };
+const CANOPY: Sky = { top: "#cfe8a0", mid: "#a8d070", low: "#6a9a3a" };
+const SPACE_ = SPACE; void SPACE_;
 
 const blinkAt = (f: number, seed: number) => { const p = (f + seed * 37) % 97; return p < 2 ? p / 2 : p < 5 ? 1 - (p - 2) / 3 : 0; };
 const v3 = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
-const frac = (x: number) => x - Math.floor(x);
-const yawTo = (from: V3, to: THREE.Vector3) => Math.atan2(to.x - from[0], to.z - from[2]);
-const on = (x: number, z: number, dy = 0): V3 => [x, gh(x, z) + dy, z];
+const hash = (a: number, b: number, c = 0) => { const s = Math.sin(a * 127.1 + b * 311.7 + c * 74.7) * 43758.5453; return s - Math.floor(s); };
 
-type MikeOpts = { at: V3; yaw?: number; arms?: Record<string, LimbPose>; look?: THREE.Vector3; lift?: number; tilt?: number; lean?: number; squash?: number; joy?: boolean; surprise?: number; float?: boolean; scale?: number };
+type MikeOpts = { at: V3; yaw?: number; arms?: Record<string, LimbPose>; look?: THREE.Vector3; lift?: number; tilt?: number; lean?: number; squash?: number; joy?: boolean; surprise?: number; float?: boolean; scale?: number; walk?: { dist: number; moving: number } };
 const poseMike = (w: World, f: number, o: MikeOpts) => {
-  w.mike.rig.root.visible = true; w.mike.rig.root.scale.setScalar(o.scale ?? 1); w.mike.rig.root.updateMatrixWorld(true);
+  w.mike.rig.root.visible = true;
+  const sc = o.scale ?? 1;
+  w.mike.rig.root.scale.setScalar(sc); w.mike.rig.root.updateMatrixWorld(true);
   const m = w.mike, bob = o.float ? Math.sin(f / 19) * 0.045 : 0, breathe = Math.sin(f / 22) * 0.012;
-  const p: Pose = { at: [o.at[0], o.at[1] + bob, o.at[2]], yaw: o.yaw ?? 0, lift: (o.lift ?? 0) + breathe, tilt: (o.tilt ?? 0) + (o.float ? Math.sin(f / 27) * 0.04 : 0), lean: o.lean ?? 0, squash: o.squash ?? 0,
-    arms: o.arms ?? {}, flags: { blink: o.joy ? 0 : blinkAt(f, 1), joy: !!o.joy, antenna: Math.sin(f / 7) * 0.12 + (o.lift ?? 0) * 1.2, hat: false, glow: 0.5 + 0.5 * Math.sin(f / 5) } };
+  const wk = o.walk ? walkCycle(f, { distance: o.walk.dist / sc, stride: 0.34, bob: 0.03, lift: 0.07, moving: o.walk.moving }) : null;
+  const p: Pose = { at: [o.at[0], o.at[1] + bob, o.at[2]], yaw: o.yaw ?? 0, lift: (o.lift ?? 0) + breathe + (wk ? wk.bob : 0), tilt: (o.tilt ?? 0) + (o.float ? Math.sin(f / 27) * 0.04 : 0) + (wk ? wk.sway * 0 + 0.05 * wk.twist : 0), lean: o.lean ?? 0, squash: o.squash ?? 0,
+    arms: o.arms ?? (wk ? { left: { offset: [0, 0.02 * Math.abs(wk.arms[1]), 0.1 * wk.arms[1]] }, right: { offset: [0, 0.02 * Math.abs(wk.arms[0]), 0.1 * wk.arms[0]] } } : {}),
+    flags: { blink: o.joy ? 0 : blinkAt(f, 1), joy: !!o.joy, antenna: Math.sin(f / 7) * 0.12 + (o.lift ?? 0) * 1.2, hat: false, glow: 0.5 + 0.5 * Math.sin(f / 5) } };
   if (o.look) p.look = { target: o.look, amount: 0.8 };
   pose(m.rig, p);
+  // the feet are separate pieces under the ball: they step with the walk (and rest otherwise)
+  (["left", "right"] as const).forEach((side, i) => { const ft = m.rig.root.getObjectByName(`foot.${side}`); if (!ft) return; const s = side === "left" ? -1 : 1;
+    ft.position.set(0.14 * s, 0.05 + (wk ? wk.feet[i].lift : 0) - (wk ? wk.bob : 0) * 0, 0.03 + (wk ? wk.feet[i].fwd : 0)); });
   const s = 1 + 0.4 * (o.surprise ?? 0); m.eyeL.scale.multiplyScalar(s); m.eyeR.scale.multiplyScalar(s);
   m.shadow.visible = !o.float; m.shadow.position.y = 0.006 - (o.lift ?? 0) - breathe;
   m.rig.root.updateMatrixWorld(true);
 };
 const ballAt = (f: number, at: V3, float = false, scale = 1) => v3(at[0], at[1] + (float ? Math.sin(f / 19) * 0.045 : 0) + 0.52 * scale, at[2]);
 const reach = (from: THREE.Vector3, to: THREE.Vector3, d = 0.55) => from.clone().add(to.clone().sub(from).normalize().multiplyScalar(d));
-type Lights = { key?: number; rimA?: number; rimB?: number; fill?: number; env?: number; dir?: THREE.Vector3 };
-const KEYDIR = v3(0.5, 0.75, 0.6).normalize();
-const lightAt = (w: World, focus: THREE.Vector3, o: Lights = {}) => {
-  w.key.position.copy(focus).add((o.dir ?? KEYDIR).clone().normalize().multiplyScalar(20)); w.key.target.position.copy(focus); w.key.intensity = 2.6 * (o.key ?? 1);
-  w.rimA.position.copy(focus).add(v3(-5, 3, -5)); w.rimA.target.position.copy(focus); w.rimA.intensity = 1.4 * (o.rimA ?? 1);
-  w.rimB.position.copy(focus).add(v3(5, 2, -5)); w.rimB.target.position.copy(focus); w.rimB.intensity = 1.2 * (o.rimB ?? 1);
-  w.fill.intensity = 0.9 * (o.fill ?? 1); w.scene.environmentIntensity = 0.5 * (o.env ?? 1);
+const wave = (ball: THREE.Vector3, l: number, scale = 1) => ball.clone().add(v3((0.3 + 0.07 * Math.sin(l / 3)) * scale, 0.35 * scale, 0.15 * scale));
+const lightAt = (w: World, focus: THREE.Vector3, o: { key?: number; rimA?: number; rimB?: number; fill?: number; from?: THREE.Vector3 } = {}) => {
+  w.key.position.copy(o.from ?? focus.clone().add(v3(5, 4, 4))); w.key.target.position.copy(focus); w.key.intensity = 2.2 * (o.key ?? 1);
+  w.rimA.position.copy(focus).add(v3(-6, 3, -6)); w.rimA.target.position.copy(focus); w.rimA.intensity = 1.6 * (o.rimA ?? 1);
+  w.rimB.position.copy(focus).add(v3(6, 2, -6)); w.rimB.target.position.copy(focus); w.rimB.intensity = 1.0 * (o.rimB ?? 1);
+  w.fill.intensity = 0.8 * (o.fill ?? 1);
 };
-const sparkle = (w: World, f: number, center: THREE.Vector3, radius: number, count: number, seed = 1, size = 1, color = "#eaf6ff") => {
-  const r = rand(seed); w.sparkles.visible = true;
-  w.sparkles.children.forEach((s, i) => {
+const sparkle = (w: World, f: number, center: THREE.Vector3, radius: number, count: number, seed = 1, size = 1) => {
+  const r = rand(seed); w.props.sparkles.visible = true;
+  w.props.sparkles.children.forEach((s, i) => {
     if (i >= count) { s.visible = false; return; }
     const a = r() * TAU, b = (r() - 0.5) * 2, ph = r() * 40, per = 26 + r() * 20, t = ((f + ph) % per) / per, rad = radius * (0.7 + 0.5 * r());
     s.visible = true; s.userData.spin = t * 1.5;
-    s.position.set(center.x + Math.cos(a) * rad, center.y + b * radius * 0.5, center.z + Math.sin(a) * rad * 0.6);
+    s.position.set(center.x + Math.cos(a) * rad, center.y + b * radius * 0.8, center.z + Math.sin(a) * rad * 0.6);
     s.scale.setScalar(Math.sin(Math.PI * t) * (0.6 + r() * 0.8) * size);
-    ((s as THREE.Mesh).material as THREE.MeshBasicMaterial).color.set(color);
   });
 };
-const SEASON = { autumn: { autumn: 1, snow: 0, spring: 0 }, winter: { autumn: 1, snow: 1, spring: 0 }, spring: { autumn: 0, snow: 0, spring: 1 } } satisfies Record<string, Season>;
-const setFog = (w: World, color: string, near = 12, far = 40) => { w.fog.color.set(color); w.fog.near = near; w.fog.far = far; };
-/** falling snow: n flakes in a box round `c` */
-const snowAt = (w: World, f: number, c: THREE.Vector3, wd: number, h: number, k: number, speed = 0.01) => {
-  const s = w.forest.snowfall, r = rand(5101), m = new THREE.Matrix4(), q = new THREE.Quaternion(), sc = v3(1, 1, 1);
-  s.visible = k > 0.01;
-  for (let i = 0; i < s.count; i++) { const a = r(), b = r(), sp = r(), u = frac(f * speed * (0.7 + 0.6 * sp) + r()); sc.setScalar(k * (0.6 + 0.8 * r()));
-    m.compose(v3(c.x + (a - 0.5) * wd + 0.2 * Math.sin(f / 23 + i), c.y + h * (0.5 - u), c.z + (b - 0.5) * wd * 0.7), q, sc); s.setMatrixAt(i, m); }
-  s.instanceMatrix.needsUpdate = true; };
-const petalsAt = (w: World, f: number, c: THREE.Vector3, wd: number, h: number, k: number) => {
-  const s = w.forest.petals, r = rand(5201), m = new THREE.Matrix4(), q = new THREE.Quaternion(), e = new THREE.Euler(), sc = v3(1, 1, 1);
-  s.visible = k > 0.01;
-  for (let i = 0; i < s.count; i++) { const a = r(), b = r(), u = frac(f * 0.006 * (0.7 + 0.6 * r()) + r()); e.set(f * 0.05 + i, f * 0.07 + i * 2, i); q.setFromEuler(e); sc.setScalar(k);
-    m.compose(v3(c.x + (a - 0.5) * wd + 0.4 * Math.sin(f / 30 + i), c.y + h * (0.5 - u), c.z + (b - 0.5) * wd * 0.6), q, sc); s.setMatrixAt(i, m); }
-  s.instanceMatrix.needsUpdate = true; };
-/** the frog placed in the world */
-const placeFrog = (w: World, f: number, at: V3, yaw: number, scale: number, p: FrogPose) => { const fr = w.frog; fr.root.visible = true; fr.root.position.set(...at); fr.root.rotation.set(0, yaw, 0); fr.root.scale.setScalar(scale); poseFrog(fr, { f, ...p }); };
-/** a run of hops from `from` toward `to`: hop k of n spans frames [s + k*len, s + (k+1)*len) */
-const hopsAlong = (l: number, start: number, len: number, n: number, from: V3, to: V3, height = 0.14) => {
-  const k = Math.min(n - 1, Math.max(0, Math.floor((l - start) / len))), ph = l < start ? 0 : l >= start + n * len ? 0 : ((l - start) % len) / len;
-  const done = l >= start + n * len ? n : k + (l < start ? 0 : hopArc(ph).fwd), u = done / n, up = l < start || l >= start + n * len ? 0 : hopArc(ph).up;
-  const x = from[0] + (to[0] - from[0]) * u, z = from[2] + (to[2] - from[2]) * u;
-  return { at: [x, gh(x, z) + up * height, z] as V3, hop: l < start || l >= start + n * len ? 0 : ph };
+const lerpSky = (a: Sky, b: Sky, k: number): Sky => { const c = (x: string, y: string) => "#" + new THREE.Color(x).lerp(new THREE.Color(y), k).getHexString(); return { top: c(a.top!, b.top!), mid: c(a.mid!, b.mid!), low: c(a.low!, b.low!) }; };
+const wp = (o: THREE.Object3D) => o.getWorldPosition(v3(0, 0, 0));
+
+// ---------------------------------------------------------------- the layout (constant; set every frame so any frame renders alone)
+const at = (x: number, z: number, dy = 0) => v3(x, groundH(x, z) + dy, z);
+const BR = at(-4, 3, 1.9), SA = v3(70, 0, 70), MKG = at(-2.2, 5.6);
+const FROG_S = 0.42, MODEL_S = 1.35;
+const layout = (w: World) => {
+  w.branch.root.position.copy(BR); w.branch.root.rotation.set(0, 0.3, 0);
+  w.branch.twig.position.copy(BR).add(v3(0.75, -0.55, 1.25)); w.branch.twig.rotation.set(0, -0.35, 0);
+  w.studio.root.position.copy(SA);
+  w.monitor.root.position.copy(MKG).add(v3(0.7, 0, 0.1)); w.monitor.root.rotation.set(0, -0.6, 0);
+  w.frog.root.position.set(0, -50, 0); w.frogB.root.position.set(0, -50, 0);
 };
-/** a heartbeat: each beat a quick swell that settles, and a ring that spreads and fades */
-const heartAt = (w: World, l: number, beats: number[], at: THREE.Vector3, scale: number, fade = 1) => {
-  const h = w.heart; h.root.visible = fade > 0.01; h.root.position.copy(at);
-  let last = -1; for (const b of beats) if (b <= l) last = b;
-  const k = last < 0 ? 99 : l - last, pulse = Math.exp(-k / 3) - 0.5 * Math.exp(-k / 1.5) * 0;
-  h.shell.scale.setScalar(scale * (1 + 0.16 * pulse)); (h.shell.material as THREE.MeshPhysicalMaterial).opacity = 0.75 * fade; (h.shell.material as THREE.MeshPhysicalMaterial).emissiveIntensity = 0.3 + 0.6 * pulse;
-  const rk = Math.min(1, k / 18); h.ring.scale.setScalar(scale * (1 + 1.4 * rk)); h.ringMat.opacity = 0.75 * (1 - rk) * fade * (last < 0 ? 0 : 1);
-  (h.halo.material as THREE.MeshBasicMaterial).opacity = (0.15 + 0.3 * pulse) * fade; h.halo.scale.setScalar(scale);
-  return pulse;
-};
+// the frog clings upside down under a leaf: its belly toward the leaf, its back toward the ground, its head toward the tip
+const QX = new THREE.Quaternion().setFromAxisAngle(v3(1, 0, 0), -Math.PI / 2);
+const slope = (y: number) => Math.atan(-0.32 * y + 0.36 * Math.cos(9 * y));
+const attachQ = (lf: Leaf, yaw: number, y = HY) => { lf.root.updateMatrixWorld(true); const q = lf.root.getWorldQuaternion(new THREE.Quaternion()); return q.multiply(new THREE.Quaternion().setFromAxisAngle(v3(1, 0, 0), slope(y))).multiply(new THREE.Quaternion().setFromAxisAngle(v3(0, 0, 1), yaw)).multiply(QX); };
+const attachP = (lf: Leaf, x: number, y: number, s = FROG_S) => lf.root.localToWorld(underLeaf(lf, x, y, (0.125 * s) / lf.L));
+const attach = (fr: Frog, lf: Leaf, x: number, y: number, yaw = 0, s = FROG_S) => { fr.root.position.copy(attachP(lf, x, y, s)); fr.root.quaternion.copy(attachQ(lf, yaw, y)); fr.root.scale.setScalar(s); fr.root.updateMatrixWorld(true); };
+const HOME = (w: World) => w.branch.home, NEXT = (w: World) => w.branch.next;
+const HX = 0.02, HY = 0.5, HYAW = 0.15;                                   // the frog's resting spot on its home leaf
+const frogAt = (w: World, fr: Frog, p: THREE.Vector3) => fr.root.localToWorld(p.clone());   // a point in frog units -> world
+const leafN = (lf: Leaf) => v3(0, 0, 1).applyQuaternion(lf.root.getWorldQuaternion(new THREE.Quaternion()));
+const model = (fr: Frog, p: THREE.Vector3, yaw: number, s = MODEL_S) => { fr.root.position.copy(p).add(v3(0, 0.15 * s, 0)); fr.root.quaternion.setFromEuler(new THREE.Euler(0.12, yaw, 0)); fr.root.scale.setScalar(s); fr.root.updateMatrixWorld(true); };
 
 // ---------------------------------------------------------------- the frame
-type Out = { cam: CamState; bg: Bg; split?: number; exposure?: number; vig?: number; labels?: Label[]; pills?: Pill[]; wash?: [string, number] };
+type Split = { x: number; apply: (w: World) => void };
+type Out = { cam: CamState; exposure?: number; bg?: Sky; vig?: number; labels?: Label[]; pills?: Pill[]; far?: number; split?: Split };
 type ShotFn = (w: World, f: number, local: number, cam: THREE.PerspectiveCamera, len: number) => Out;
-const SHELTER: V3 = [0, 0, 0], NEST: V3 = [0, 0.012, -0.1], NEST_S = 0.95;
 const shot = (i: number, fn: ShotFn) => (ctx: Ctx, local: number, env: Env) => {
   const st = stage(env, { ss: 2, shadows: true });
   const w = memo(env, "frogWorld", (e) => buildWorld(e, st.renderer));
-  const cam = memo(env, "frogCam", () => new THREE.PerspectiveCamera(35, env.W / env.H, 0.05, 200));
+  const cam = memo(env, "frogCam", () => new THREE.PerspectiveCamera(35, env.W / env.H, 0.05, 900));
   const f = CUTS[i] + local, len = CUTS[i + 1] - CUTS[i];
   resetChecks();
   showOnly(w, []);
-  // reset everything a shot may move (so any frame renders the same, in any order)
-  for (const s of w.sparkles.children) s.visible = false;
-  const objs: THREE.Object3D[] = [w.frog.root, w.shelter.root, w.tissue.root, w.holo.root, w.heart.root, w.flashlight, w.calendar.root, w.sky.sun, w.sky.moon, w.platform];
-  for (const o of objs) { o.position.set(0, -300, 0); o.rotation.set(0, 0, 0); o.scale.setScalar(1); }
-  w.calendar.pages.forEach((p) => p.rotation.set(0, 0, 0));
-  w.forest.set(SEASON.winter); w.forest.ripples.forEach((r) => ((r.material as THREE.MeshBasicMaterial).opacity = 0));
-  w.shelter.set(0, 0); w.shelter.drops.visible = false;
-  w.key.color.set("#fff0d6"); w.rimA.color.set("#ff9ad5"); w.rimB.color.set("#7fe7ff"); w.fill.color.set("#e6f6ff"); w.fill.groundColor.set("#6a5a3a");
-  w.spot.intensity = 0; w.spot.position.set(0, -300, 0);
-  setFog(w, "#dfeaf6");
+  for (const s of w.props.sparkles.children) s.visible = false;
+  layout(w);
+  for (const fr of [w.frog, w.frogB, w.modelA, w.modelB]) fr.set({ rest: 0, eyes: 0, pose: 0, f });
+  for (const lf of w.branch.leaves) lf.mat.emissiveIntensity = lf.mat.userData.g0 ?? 0.3;
+  w.branch.home.mat.emissiveIntensity = 0.32; (w.props.glint.material as THREE.MeshBasicMaterial).opacity = 0;
+  w.fog.color.set("#b9cf8a"); w.fog.near = 14; w.fog.far = 60; w.key.color.set("#ffd9a0"); w.fill.color.set("#e6f4c0"); w.fill.groundColor.set("#6a8a3c");
+  w.scene.updateMatrixWorld(true);
   const out = fn(w, f, local, cam, len);
+  cam.far = out.far ?? 900; cam.near = 0.01;
   const vfov = (2 * Math.atan(Math.tan((out.cam.fov * 0.8 * Math.PI) / 360) * (env.H / env.W)) * 180) / Math.PI;
   place(cam, { ...out.cam, fov: vfov }, env);
   cam.setViewOffset(env.W, env.H, 0, -env.H * 0.03, env.W, env.H); cam.updateMatrixWorld(true);
-  for (const s of w.sparkles.children) if (s.visible) { s.quaternion.copy(cam.quaternion); s.rotateZ(s.userData.spin ?? 0); }
-  const pq = new THREE.Quaternion();
-  w.scene.traverse((o) => { if (o.userData.bill && o.parent && o.visible) { o.parent.getWorldQuaternion(pq); o.quaternion.copy(pq.invert().multiply(cam.quaternion)); } });
-  const opts = { ss: 2, shadows: true, clear: null, toneMapping: THREE.NeutralToneMapping, exposure: out.exposure ?? 1.0 } as const;
-  if (out.split !== undefined) splitBackdrop(ctx, env, out.split); else backdrop(ctx, env, out.bg);
-  draw3d(ctx, env, w.scene, cam, opts);
-  vignette(ctx, env, out.vig ?? 0.22, "#0a1a2a");
+  const face = () => { for (const s of w.props.sparkles.children) if (s.visible) { s.quaternion.copy(cam.quaternion); s.rotateZ(s.userData.spin ?? 0); } if (w.props.glint.visible) w.props.glint.quaternion.copy(cam.quaternion); };
+  face(); w.scene.updateMatrixWorld(true);
+  sky(ctx, env, out.bg);
+  draw3d(ctx, env, w.scene, cam, { ss: 2, shadows: true, clear: null, toneMapping: THREE.NeutralToneMapping, exposure: out.exposure ?? 1.0 });
+  if (out.split && out.split.x < 0.999) {
+    out.split.apply(w); w.scene.updateMatrixWorld(true);
+    ctx.save(); ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0); ctx.beginPath(); ctx.rect(env.W * out.split.x, 0, env.W * (1 - out.split.x), env.H); ctx.clip();
+    sky(ctx, env, out.bg);
+    draw3d(ctx, env, w.scene, cam, { ss: 2, shadows: true, clear: null, toneMapping: THREE.NeutralToneMapping, exposure: out.exposure ?? 1.0 });
+    ctx.restore();
+    ctx.save(); ctx.setTransform(env.scale, 0, 0, env.scale, 0, 0); const x = env.W * out.split.x;
+    const g = ctx.createLinearGradient(x - 14, 0, x + 14, 0); g.addColorStop(0, "rgba(200,255,230,0)"); g.addColorStop(0.5, "rgba(220,255,240,0.95)"); g.addColorStop(1, "rgba(200,255,230,0)");
+    ctx.fillStyle = g; ctx.fillRect(x - 14, 0, 28, env.H); ctx.restore();
+  }
+  vignette(ctx, env, out.vig ?? 0.28, "#061006");
   if (out.labels) labels(ctx, env, cam, out.labels);
-  if (out.pills) pills(ctx, env, out.pills);
-  if (out.wash) wash(ctx, env, out.wash[0], out.wash[1]);
+  pills(ctx, env, [...(out.pills ?? []), ILLUS(i, local)]);
   title(ctx, env, i, local);
   drawSubtitles(ctx, env, f, EVENTS, SUB);
-  grain(ctx, env, f, 0.018, 9);
+  grain(ctx, env, f, 0.02, 9);
   registerRig("mike", w.mike.rig);
   if (checking()) runChecks(f, cam, env);
 };
-const nestFrog = (w: World, f: number, p: FrogPose) => placeFrog(w, f, NEST, 0, NEST_S, p);
-const shelterAt = (w: World, snow: number, frost: number) => { w.shelter.root.position.set(...SHELTER); w.shelter.set(snow, frost); };
-const FROG_C = v3(0, 0.16, -0.05);
 
-// 1 · FROZEN ALIVE? In a snowy wood, Mike peers at a wood frog lying perfectly still in its hollow under frosty leaves;
-// ice crystals sparkle and his eyes widen. Slow macro dolly toward the frog.
-const M1: V3 = [-1.15, 0, 0.35];
-const s1: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "frog", "forest", "shelter", "sparkles", "snowfall"]);
-  shelterAt(w, 0.55, 1); nestFrog(w, f, { frozen: 1 });
-  snowAt(w, f, v3(0, 2, 0), 6, 5, 0.7, 0.006);
-  const wow = seg(l, 68, 76);
-  poseMike(w, f, { at: M1, yaw: yawTo(M1, FROG_C) , look: FROG_C, lean: 0.18, surprise: 0.9 * wow, squash: 0.04 * wow * Math.sin(l / 2),
-    arms: { left: { offset: [-0.2, 0.18, 0.14], weight: 0.85 * wow }, right: { offset: [0.2, 0.18, 0.14], weight: 0.85 * wow } } });
-  sparkle(w, f, FROG_C.clone().add(v3(0, 0.15, 0.1)), 0.35, 12, 3, 0.4);
-  lightAt(w, FROG_C, { key: 0.9, dir: v3(0.4, 0.8, 0.6) }); w.key.color.set("#eef4ff"); w.fill.groundColor.set("#bcd0e6");
-  const t = tween(l, 0, len, E.inOutSine);
-  return { cam: look([0.3 - 0.15 * t, 1.1 - 0.4 * t, 3.5 - 1.0 * t], [-0.3, 0.3, 0], 50), bg: WINTER, labels: [
-    { at: FROG_C.clone().add(v3(0.05, 0.05, 0.1)), text: "FROZEN SOLID?", color: "#9fe2ff", k: seg(l, 16, 24) * (1 - seg(l, 90, 96)), dx: 140, dy: -260 },
+// ---------------------------------------------------------------- shot helpers
+const P3 = (p: THREE.Vector3): V3 => [p.x, p.y, p.z];
+const yawTo = (a: V3, p: THREE.Vector3) => Math.atan2(p.x - a[0], p.z - a[2]);
+const pulse = (f: number, a: number, up = 4, down = 18) => seg(f, a, a + up) * (1 - seg(f, a + up, a + up + down));
+// a camera below the leaf: from the frog F, out along the leaf's downward normal, swung around by `ang` and pulled to `d`
+const under = (w: World, F: THREE.Vector3, d: number, ang: number, drop = 0.75) => { const n = leafN(HOME(w)).multiplyScalar(-1), side = v3(Math.cos(ang), 0, Math.sin(ang));
+  return F.clone().add(n.multiplyScalar(drop * d)).add(side.multiplyScalar(d * Math.sqrt(1 - drop * drop))); };
+const mikeOnTwig = (w: World, x = 0.15) => P3(w.branch.twig.localToWorld(v3(x, 0.06, 0)));
+const homeFrog = (w: World, rest: number, eyes: number, pose = 0) => { attach(w.frog, HOME(w), HX, HY, HYAW); w.frog.set({ rest, eyes, pose, f: 0 }); return frogAt(w, w.frog, v3(0, 0, 0.05)); };
+const glow = (w: World, k: number) => { HOME(w).mat.emissiveIntensity = k; };
+
+// 1 · INVISIBLE WHILE SLEEPING? A quick macro push-in from below on a small glass frog asleep upside down under a backlit
+// leaf; on "see-through" the light through the leaf rises and its limbs and underside turn clearer (it never vanishes:
+// the eyes, organs and bones still show). A cut to Mike, on his own twig nearby, astonished.
+const s1: ShotFn = (w, f, l) => {
+  const tC = 88;
+  const k = tween(f, 36, 62, E.inOutSine);
+  if (l < tC) {
+    showOnly(w, ["frog", "branch", "jungle", "sparkles"]);
+    const F = homeFrog(w, k, 0); w.frog.set({ rest: k, eyes: 0, pose: 0, f });
+    glow(w, 0.3 + 0.35 * k);
+    if (f > 38) sparkle(w, f, F, 0.12, 8, 3, 0.12 * seg(f, 38, 46));
+    lightAt(w, F, { from: F.clone().add(v3(1.5, -2.2, 2.0)), key: 0.9, fill: 1.0, rimA: 1.3, rimB: 1.0 });
+    const t = tween(l, 0, tC, E.outCubic), p = under(w, F, 1.05 - 0.4 * t, 2.2, 0.62);
+    return { cam: look(P3(p), P3(F.clone().add(v3(0, 0.02, 0))), 40), bg: CANOPY, vig: 0.3, exposure: 1.02, labels: [
+      { at: frogAt(w, w.frog, v3(0.2, -0.08, -0.1)), text: "CLEARER LIMBS", color: "#9fe86a", k: seg(f, 50, 58), dx: 150, dy: 200 },
+    ] };
+  }
+  showOnly(w, ["mike", "frog", "branch", "twig", "jungle"]);
+  const F = homeFrog(w, 1, 0); glow(w, 0.6);
+  const MK = mikeOnTwig(w);
+  poseMike(w, f, { at: MK, yaw: yawTo(MK, F), look: F, surprise: tween(f, 92, 100, E.outBack), lift: 0.04 * pulse(f, 92, 4, 14), scale: 0.42,
+    arms: { left: { target: ballAt(f, MK, false, 0.42).add(v3(-0.12, 0.12, 0.1)), weight: seg(f, 92, 98) }, right: { target: ballAt(f, MK, false, 0.42).add(v3(0.12, 0.12, 0.1)), weight: seg(f, 92, 98) } } });
+  lightAt(w, F, { from: F.clone().add(v3(-2, 2, 3)), key: 1.0, fill: 1.0 });
+  const mb = ballAt(f, MK, false, 0.42), mid = mb.clone().lerp(F, 0.5), t = tween(l, tC, 135, E.inOutSine);
+  const dd = F.clone().sub(mb).setY(0).normalize(), perp = v3(dd.z, 0, -dd.x);
+  const p = mid.clone().add(perp.multiplyScalar(2.0 - 0.15 * t)).add(dd.clone().multiplyScalar(-0.7)).add(v3(0, -0.6, 0));
+  return { cam: look(P3(p), P3(mid.clone().add(v3(0, 0.08, 0))), 50), bg: CANOPY, vig: 0.28, labels: [
+    { at: frogAt(w, w.frog, v3(0, 0, 0)), text: "A SLEEPING GLASS FROG", color: "#9fe86a", k: seg(f, 104, 112), dx: 0, dy: -170 },
   ] };
 };
+const camRel = (p: THREE.Vector3, _c: THREE.Vector3, _rx: number, _uy: number, _fz: number) => p.clone();
 
-// 2 · MEET THE WOOD FROG. Autumn flashback: the same frog hops over the moss and leaves and stops beside Mike, who
-// waves. Warm amber leaves, cool shadows. Low tracking shot.
-const M2: V3 = [-0.55, 0, 0.0], F2A: V3 = [1.9, 0, 0.45], F2B: V3 = [-0.05, 0, 0.45];
-const s2: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "frog", "forest", "sparkles"]);
-  w.forest.set(SEASON.autumn);
-  const hp = hopsAlong(l, 6, 24, 3, F2A, F2B, 0.16), yaw = -Math.PI / 2 + 0.25 * seg(l, 80, 92);
-  placeFrog(w, f, hp.at, yaw, 0.8, { hop: hp.hop, eyes: 1 });
-  const fc = v3(hp.at[0], 0.18, hp.at[2]), wave = seg(l, 64, 70) * (1 - seg(l, 112, 120));
-  poseMike(w, f, { at: M2, yaw: yawTo(M2, fc) - 0.2, look: fc, joy: l > 70 && l < 115,
-    arms: { right: { offset: [0.16 + 0.07 * Math.sin(l / 3), 0.42, 0.08], weight: wave } } });
-  lightAt(w, v3(0.4, 0.3, 0.3), { dir: v3(0.7, 0.6, 0.5), rimA: 1.2 }); w.key.color.set("#ffd8a0"); w.rimA.color.set("#ff9a5a"); w.fill.color.set("#ffe6c0"); w.fill.groundColor.set("#7a4a2a");
-  setFog(w, "#f3c890", 10, 34);
-  const camX = (hp.at[0] + M2[0]) / 2 + 0.15;
-  return { cam: look([camX, 0.62, 3.1], [camX - 0.1, 0.3, 0.1], 50), bg: AUTUMN, labels: [
-    { at: fc.clone().add(v3(0, 0.05, 0)), text: "WOOD FROG", color: "#ffbf5a", k: seg(l, AT(141, 1) - 2, AT(141, 1) + 6) * (1 - seg(l, 74, 80)), dx: -120, dy: -230 },
-    { at: v3(hp.at[0] - 0.1, 0.25, hp.at[2] + 0.02), text: "DARK EYE MASK", color: "#ffd8a0", k: seg(l, 84, 92), dx: 60, dy: -260 },
-  ], pills: [TOP("FLASHBACK: AUTUMN", "#ffbf5a", seg(l, 4, 12))] };
+// 2 · MEET THE GLASS FROG. A gentle side orbit on the frog, awake: lime-green back, pale translucent underside, golden
+// eyes, toes with round pads holding the leaf. Mike watches from his own twig behind, without touching.
+const s2: ShotFn = (w, f, l) => {
+  showOnly(w, ["mike", "frog", "branch", "twig", "jungle"]);
+  const F = homeFrog(w, 0.4, 1, 0.15); w.frog.set({ rest: 0.4, eyes: 1, pose: 0.15, f }); glow(w, 0.45);
+  const MK = mikeOnTwig(w, 0.3); poseMike(w, f, { at: MK, yaw: yawTo(MK, F), look: F, scale: 0.42, joy: f > 200 });
+  lightAt(w, F, { from: F.clone().add(v3(2, -1.2, 2.2)), key: 1.0, fill: 1.0, rimA: 1.5, rimB: 1.2 });
+  const t = tween(l, 0, 120, E.inOutSine), p = under(w, F, 0.68, 0.9 + 0.6 * t, 0.5);
+  return { cam: look(P3(p), P3(F.clone().add(v3(0, 0.01, 0))), 40), bg: CANOPY, vig: 0.28, labels: [
+    { at: frogAt(w, w.frog, v3(0.09, 0.1, 0.33)), text: "GOLDEN EYES", color: "#ffd34a", k: seg(f, 158, 166) * (1 - seg(f, 196, 202)), dx: 150, dy: -230 },
+    { at: frogAt(w, w.frog, v3(-0.17, -0.02, -0.05)), text: "SEE-THROUGH UNDERSIDE", color: "#9fe86a", k: seg(f, 207, 215), dx: -100, dy: -260 },
+  ], pills: [TOP(l, "FLEISCHMANN'S GLASS FROG", "#9fe86a", 14, 9999, 30)] };
 };
 
-// 3 · WINTER ARRIVES. Time-lapse: snow piles up over the leaf litter; a cutaway reveals the frog resting in a shallow
-// hollow under the leaves while Mike watches from beside it, careful not to disturb it. Gentle crane down.
-const M3: V3 = [-1.0, 0, 0.15];
-const s3: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "frog", "forest", "shelter", "snowfall", "sparkles"]);
-  const sn = tween(l, 0, 80, E.inOutSine);
-  w.forest.set({ autumn: 1, snow: sn, spring: 0 });
-  shelterAt(w, 0.6 * tween(l, 20, 100, E.inOutSine), sn);
-  nestFrog(w, f, { frozen: 0.5 * seg(l, 88, 115), eyes: 1 - seg(l, 85, 105), breathe: 1 });
-  snowAt(w, f, v3(0, 2.4, 0), 7, 5, seg(l, 0, 10), 0.012);
-  poseMike(w, f, { at: M3, yaw: yawTo(M3, FROG_C) - 0.1, look: FROG_C, lean: 0.12, tilt: -0.05 });
-  lightAt(w, v3(-0.3, 0.3, 0), { key: 0.9 - 0.2 * sn }); w.key.color.set("#fff0d6").lerp(new THREE.Color("#e6efff"), sn);
-  setFog(w, "#" + new THREE.Color("#f3c890").lerp(new THREE.Color("#dfeaf6"), sn).getHexString(), 10, 36);
-  if (sn > 0.5) sparkle(w, f, v3(0, 0.6, 0.2), 0.8, 8, 5, 0.3);
-  const t = tween(l, 0, len, E.inOutSine);
-  return { cam: look([0.3 - 0.1 * t, 2.6 - 1.7 * t, 3.2 - 0.9 * t], [-0.25, 0.3 - 0.0 * t, 0], 50), bg: mixBg(AUTUMN, WINTER, sn), labels: [
-    { at: v3(-0.4, 0.55, -0.2), text: "LEAF SHELTER", color: "#ffbf5a", k: seg(l, AT(322, 2) - 4, AT(322, 2) + 4), dx: 40, dy: -240 },
-  ], pills: [TOP("TIME-LAPSE", "#cfe8ff", seg(l, 6, 14))] };
+// 3 · HIDING ON LEAVES. A slow low-angle track under the broad leaves; the one sleeping frog is tucked against its leaf,
+// blending with the green light (still visible).
+const s3: ShotFn = (w, f, l) => {
+  showOnly(w, ["frog", "branch", "jungle", "sparkles"]);
+  const F = homeFrog(w, 1, 0); w.frog.set({ rest: 1, eyes: 0, pose: 0, f }); glow(w, 0.55);
+  for (const lf of w.branch.leaves.slice(1)) lf.mat.emissiveIntensity = 0.3;
+  lightAt(w, F, { from: F.clone().add(v3(1, -2, 2)), key: 0.8, fill: 1.0 });
+  const t = tween(l, 0, 90, E.inOutSine), p = under(w, F, 1.0 - 0.22 * t, 2.9 - 0.5 * t, 0.58), c = F.clone().add(v3(-0.12 + 0.12 * t, 0.02, 0.05 - 0.05 * t));
+  return { cam: look(P3(p), P3(c), 44), bg: CANOPY, vig: 0.32, labels: [
+    { at: F.clone(), text: "RESTING BY DAY", color: "#9fe86a", k: seg(f, 279, 287), dx: 0, dy: -220 },
+  ], pills: [TOP(l, "UNDER GREEN LEAVES", "#9fe86a", AT(286, 2), 9999, 30)] };
 };
 
-// 4 · ICE INSIDE. Into a simplified, see-through tissue model: blue ice crystals grow in the spaces BETWEEN rounded
-// cells, never inside them. Mike points his tiny flashlight. Macro orbit.
-const TIS4 = v3(0.3, 1.25, -0.6), M4: V3 = [-0.95, 0.42, 0.9];
-const s4: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "tissue", "platform", "flashlight", "sparkles"]);
-  const ts = w.tissue; ts.root.position.copy(TIS4); ts.root.rotation.set(0.12, -0.35 + 0.0025 * l, 0);
-  poseTissue(ts, f, tween(l, 8, 110, E.inOutSine));
-  w.platform.position.set(M4[0], M4[1] - 0.15, M4[2]); w.platform.scale.setScalar(0.6);
-  const ball = ballAt(f, M4, false, 0.8), hand = reach(ball, TIS4, 0.42).add(v3(0, -0.05, 0));
-  poseMike(w, f, { at: M4, yaw: yawTo(M4, TIS4) - 0.15, look: TIS4, scale: 0.8, surprise: 0.4 * seg(l, 60, 70), arms: { right: { target: hand, weight: tween(l, 4, 14, E.outBack) } } });
-  const fl = w.flashlight; fl.position.copy(hand); fl.lookAt(TIS4); fl.scale.setScalar(0.9 * tween(l, 4, 14, E.outBack) + 0.0001);
-  w.spot.position.copy(TIS4).add(v3(-0.8, 0.3, 1.0)); w.spot.intensity = 3;
-  sparkle(w, f, TIS4, 1.3, 10, 9, 0.3, "#bfe8ff");
-  lightAt(w, TIS4, { dir: v3(0.4, 0.7, 0.8), rimA: 1.2, rimB: 1.4, fill: 0.7 }); w.rimA.color.set("#7fb8ff");
-  setFog(w, "#123067", 60, 120);
-  const ang = 0.25 - 0.5 * tween(l, 0, len, E.inOutSine), R = 4.6;
-  const cell = ts.root.localToWorld(ts.cellPos[13].clone()), ice = ts.root.localToWorld(ts.icePos[ts.iceOrder[4]].clone());
-  return { cam: look([TIS4.x - 0.3 + Math.sin(ang) * R, 1.5, TIS4.z + 0.6 + Math.cos(ang) * R], [0.0, 1.05, -0.3], 50), bg: MICRO, wash: ["#ffffff", 0.7 * (1 - seg(l, 0, 8))], labels: [
-    { at: ice, text: "ICE", color: "#7fd4ff", k: seg(l, AT(388, 3) + 6, AT(388, 3) + 14), dx: -60, dy: -170 },
-    { at: cell, text: "CELLS", color: "#ffb7a0", k: seg(l, AT(425, 3) - 4, AT(425, 3) + 4), dx: 90, dy: -200 },
-  ], pills: [TOP("ICE ONLY BETWEEN CELLS · ILLUSTRATION", "#7fd4ff", seg(l, 56, 64))] };
+// 4 · THE BLOOD PROBLEM. A push into the awake frog from below (thin red vessels showing), then a match cut to the large
+// see-through educational model: soft red discs, red blood cells, flowing inside the vessels (never outside the body).
+const SC = (w: World) => w.studio.root.position.clone();
+const s4: ShotFn = (w, f, l) => {
+  const tC = AT(372, 3);
+  if (l < tC) {
+    showOnly(w, ["frog", "branch", "jungle"]);
+    const F = homeFrog(w, 0, 1, 0.1); w.frog.set({ rest: 0, eyes: 1, pose: 0.1, f }); glow(w, 0.5);
+    lightAt(w, F, { from: F.clone().add(v3(1.5, -2, 2)), key: 0.9, fill: 1.0 });
+    const t = tween(l, 0, tC, E.inCubic), p = under(w, F, 0.7 - 0.25 * t, 1.6, 0.62);
+    return { cam: look(P3(p), P3(F), 40), bg: CANOPY, vig: 0.3 };
+  }
+  showOnly(w, ["modelA", "studio", "standA"]);
+  w.fog.far = 400; const S0 = SC(w); w.standA.root.position.copy(S0); model(w.modelA, S0.clone().add(v3(0, 0.93, 0)), Math.PI + 0.45); w.modelA.set({ rest: 0, f });
+  const M = frogAt(w, w.modelA, v3(0, 0, 0));
+  lightAt(w, M, { from: M.clone().add(v3(-3, 5, 4)), key: 0.9, fill: 0.9, rimA: 1.4, rimB: 1.4 }); w.fill.color.set("#cfffee"); w.fill.groundColor.set("#1a3a3a");
+  const t = tween(l, tC, 135, E.outCubic), p = M.clone().add(v3(0.15 - 0.1 * t, 2.0 - 0.3 * t, 1.5 - 0.25 * t));
+  return { cam: look(P3(p), P3(M.clone().add(v3(0, -0.05, 0.05))), 44), bg: STUDIO, vig: 0.3, labels: [
+    { at: frogAt(w, w.modelA, v3(0.13, -0.02, -0.1)), text: "RED BLOOD CELLS", color: "#ff7a7a", k: seg(f, 376, 384), dx: 130, dy: -220 },
+  ], pills: [TOP(l, "THEY ABSORB LIGHT", "#ff8a8a", AT(396, 3), 9999, 30)] };
 };
 
-// 5 · NATURAL ANTIFREEZE. A glowing hologram of the frog: the liver sends golden glucose (sugar) along the vessels to
-// the cells, which glow safe and whole; then the flow slows as circulation stops. Mike watches. Smooth follow shot.
-const HOLO5 = v3(0.35, 0.35, -0.7), M5: V3 = [-0.75, 0.42, 0.65];
-const s5: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "holo", "platform", "sparkles"]);
-  const h = w.holo; h.root.position.copy(HOLO5); h.root.rotation.set(0, 0.55, 0);
-  const slow = seg(l, 112, 134), flow = seg(l, AT(548, 4) - 12, AT(548, 4));
-  poseHolo(h, l, flow, 0.014 * (1 - 0.85 * slow));
-  const cellGlow = seg(l, 70, 90); h.cellMat.opacity = 0.35 + 0.55 * cellGlow; h.cells.forEach((c, k) => c.scale.setScalar(1 + 0.12 * cellGlow * Math.sin(f / 5 + k)));
-  (h.liver.material as THREE.ShaderMaterial).uniforms.uK.value = 1.2 + 0.8 * seg(l, AT(525, 4) - 4, AT(525, 4) + 4) * (0.7 + 0.3 * Math.sin(f / 4));
-  h.root.updateMatrixWorld(true);
-  w.platform.position.set(M5[0], M5[1] - 0.15, M5[2]); w.platform.scale.setScalar(0.6);
-  const liver = h.root.localToWorld(h.liver.position.clone()), cell = h.root.localToWorld(h.cells[3].position.clone()), mid = h.root.localToWorld(h.vessels[2].getPoint(0.5));
-  poseMike(w, f, { at: M5, yaw: yawTo(M5, HOLO5) - 0.1, look: l < 60 ? liver : cell, scale: 0.8, joy: l > 92 && l < 112, surprise: 0.4 * seg(l, 34, 42) * (1 - seg(l, 70, 80)),
-    arms: { right: { target: reach(ballAt(f, M5, false, 0.8), liver, 0.44), weight: tween(l, 8, 18, E.outBack) * (1 - seg(l, 52, 60)) } } });
-  sparkle(w, f, cell, 0.25, 6, 13, 0.3 * cellGlow, "#ffe69a");
-  lightAt(w, HOLO5, { dir: v3(0.3, 0.8, 0.8), fill: 0.7 });
-  setFog(w, "#0f2a4a", 60, 120);
-  const t = tween(l, 0, len, E.inOutSine), tg = liver.clone().lerp(cell, 0.5 * t);
-  return { cam: look([0.0 + 0.3 * t, 1.6, 4.9 - 0.6 * t], [tg.x - 0.45, tg.y + 0.15, tg.z], 50), bg: HOLO, labels: [
-    { at: liver, text: "LIVER", color: "#ff8a4a", k: seg(l, AT(525, 4) - 2, AT(525, 4) + 6) * (1 - seg(l, 60, 66)), dx: -120, dy: -220 },
-    { at: mid, text: "GLUCOSE = SUGAR", color: "#ffd23f", k: seg(l, AT(548, 4) - 2, AT(548, 4) + 6) * (1 - seg(l, 84, 90)), dx: 0, dy: -260 },
-    { at: cell, text: "CELLS PROTECTED", color: "#ffe69a", k: seg(l, AT(597, 4) - 4, AT(597, 4) + 4), dx: -60, dy: -240 },
-  ], pills: [TOP("SIMPLIFIED ILLUSTRATION", "#8fffc8", seg(l, 6, 14))] };
+// 5 · 89% OF RED BLOOD CELLS. Two matching models side by side: ACTIVE, discs circulating; RESTING, most discs gathering
+// into the liver while some keep circulating. Organs stay in place. Mike points at the comparison.
+const s5: ShotFn = (w, f, l) => {
+  showOnly(w, ["modelA", "modelB", "studio", "standA", "standB", "mike"]);
+  w.fog.far = 400; const S0 = SC(w), A0 = S0.clone().add(v3(-0.62, 0, -0.1)), B0 = S0.clone().add(v3(0.62, 0, -0.1));
+  w.standA.root.position.copy(A0); w.standB.root.position.copy(B0);
+  model(w.modelA, A0.clone().add(v3(0, 0.93, 0)), Math.PI + 0.12, 1.15); model(w.modelB, B0.clone().add(v3(0, 0.93, 0)), Math.PI - 0.12, 1.15);
+  const k = tween(f, 523, 604, E.inOutSine); w.modelA.set({ rest: 0, f }); w.modelB.set({ rest: k, f: f + 40 });
+  const MK: V3 = P3(S0.clone().add(v3(0.0, 0, 0.3))), tgt = frogAt(w, w.modelB, w.modelB.liverAt);
+  poseMike(w, f, { at: MK, yaw: yawTo(MK, S0.clone().add(v3(0.4, 0, 0))), look: tgt, joy: f > 600,
+    arms: f > 540 ? { right: { target: reach(ballAt(f, MK), tgt, 0.55), weight: seg(f, 540, 550) } } : {} });
+  const C = S0.clone().add(v3(0, 1.05, 0));
+  lightAt(w, C, { from: C.clone().add(v3(-3, 5, 4)), key: 0.9, fill: 0.9, rimA: 1.4, rimB: 1.4 }); w.fill.color.set("#cfffee"); w.fill.groundColor.set("#1a3a3a");
+  const t = tween(l, 0, 135, E.inOutSine), p = C.clone().add(v3(-0.1 + 0.2 * t, 2.1, 2.2));
+  return { cam: look(P3(p), P3(C.clone().add(v3(0, -0.45, -0.1))), 46), bg: STUDIO, vig: 0.28, labels: [
+    { at: frogAt(w, w.modelA, v3(0, 0.12, 0)), text: "ACTIVE", color: "#ff8a8a", k: seg(f, 488, 496), dx: 0, dy: -170 },
+    { at: frogAt(w, w.modelB, v3(0, 0.12, 0)), text: "RESTING", color: "#7fe7d0", k: seg(f, 488, 496), dx: 0, dy: -170 },
+    { at: tgt, text: "INTO THE LIVER", color: "#e8f4ff", k: seg(f, 596, 604), dx: 60, dy: 170 },
+  ], pills: [TOP(l, "≈89% OF RED BLOOD CELLS", "#ff8a8a", AT(546, 4), 9999, 32, 0.3)] };
 };
 
-// 6 · HEART STOPS. Over the frog in its snowy hollow a soft see-through heart beats slower and slower, then stops; its
-// pulse light fades and the heart melts away to the still frog. Mike watches quietly. Slow push in.
-const M6: V3 = [-0.75, 0, 0.6], BEATS6 = [0, 12, 27, 47];
-const s6: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "frog", "forest", "shelter", "heart", "snowfall", "sparkles"]);
-  shelterAt(w, 0.65, 1); nestFrog(w, f, { frozen: 1 });
-  snowAt(w, f, v3(0, 2.4, 0), 6, 5, 0.6, 0.005);
-  const fade = 1 - seg(l, 56, 70);
-  heartAt(w, l, BEATS6, v3(0.05, 0.78, 0.35), 0.42, fade);
-  poseMike(w, f, { at: M6, yaw: yawTo(M6, FROG_C), look: l < 60 ? v3(0.05, 0.78, 0.35) : FROG_C, tilt: -0.06, lean: 0.05 });
-  lightAt(w, FROG_C, { key: 0.7, fill: 0.8 }); w.key.color.set("#dfe8ff"); w.fill.groundColor.set("#a8bcd6");
-  setFog(w, "#c6d6ea");
-  w.spot.position.set(0.05, 0.9, 0.7); w.spot.intensity = 1.8 * fade;
-  const t = tween(l, 0, len, E.inOutSine);
-  return { cam: look([0.25 - 0.1 * t, 1.15 - 0.35 * t, 2.8 - 0.8 * t], [-0.15, 0.42 - 0.12 * t, 0], 50), bg: mixBg(WINTER, NIGHT, 0.35), exposure: 0.95, labels: [
-    { at: FROG_C.clone().add(v3(0.0, 0.05, 0.1)), text: "MOTIONLESS", color: "#b8c8ff", k: seg(l, AT(702, 5) - 4, AT(702, 5) + 4), dx: 130, dy: -230 },
-  ], pills: [TOP("NO HEARTBEAT · NO BREATHING", "#ff8aa8", seg(l, AT(689, 5) - 6, AT(689, 5) + 2))] };
+// 6 · TWO TO THREE TIMES CLEARER. The same frog, same leaf, same framing and light: awake on the left, resting on the
+// right, revealed by a gentle wipe. The resting frog lets more light through; eyes, organs and bones still show.
+const s6: ShotFn = (w, f, l) => {
+  showOnly(w, ["frog", "branch", "jungle"]);
+  glow(w, 0.55);
+  const F = homeFrog(w, 0, 0); w.frog.set({ rest: 0, eyes: 0, pose: 0, f });
+  lightAt(w, F, { from: F.clone().add(v3(1.2, -2.2, 2)), key: 0.85, fill: 1.0, rimA: 1.2, rimB: 1.0 });
+  const p = under(w, F, 0.62, 1.75, 0.66);
+  const x = 1 - 0.36 * tween(f, 636, 664, E.inOutCubic);
+  return { cam: look(P3(p), P3(F), 40), bg: CANOPY, vig: 0.3,
+    split: { x, apply: (ww) => { ww.frog.set({ rest: 1, eyes: 0, pose: 0, f }); } },
+    pills: [
+      { x: 0.32, y: 0.64, text: "AWAKE", color: "#ff8a8a", k: seg(f, 640, 648), px: 34 },
+      { x: 0.84, y: 0.64, text: "RESTING", color: "#7fe7d0", k: seg(f, 664, 672), px: 34 },
+      TOP(l, "2–3× MORE TRANSPARENT", "#7fe7d0", AT(700, 5), 9999, 32),
+    ] };
 };
 
-// 7 · MONTHS FROZEN. A locked-off time-lapse over the same snowy shelter: the sun and the moon wheel across the sky,
-// snow falls and the light changes, while Mike watches a blank flip calendar spin through its pages.
-const M7: V3 = [-0.95, 0, 0.45], CAL7: V3 = [0.5, 0, 0.85];
-const s7: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "frog", "forest", "shelter", "calendar", "sun", "moon", "snowfall", "sparkles"]);
-  shelterAt(w, 0.7, 1); nestFrog(w, f, { frozen: 1 });
-  const P = 46, a = (l / P) * TAU - Math.PI / 2 + 0.6, day = sstep(-0.25, 0.35, Math.sin(a));
-  w.sky.sun.position.set(Math.cos(a) * 9, Math.sin(a) * 6 + 2.5, -16); w.sky.moon.position.set(-Math.cos(a) * 9, -Math.sin(a) * 6 + 2.5, -16);
-  w.sky.sun.visible = w.sky.sun.position.y > -1; w.sky.moon.visible = w.sky.moon.position.y > -1;
-  snowAt(w, f, v3(0, 2.4, 0), 7, 5, 0.8, 0.012);
-  const c = w.calendar; c.root.position.set(...CAL7); c.root.rotation.set(0, -0.35 + 0.2 * Math.sin(l / 25), 0); c.root.scale.setScalar(0.66);
-  c.pages.forEach((p, k) => { const u = frac(l / 9 / c.pages.length + k / c.pages.length); p.rotation.x = -Math.PI * sstep(0.0, 0.16, u) * (1 - sstep(0.95, 1, u)); });
-  poseMike(w, f, { at: M7, yaw: yawTo(M7, v3(CAL7[0], 0.4, CAL7[2])), look: v3(CAL7[0], 0.4, CAL7[2]), surprise: 0.7 * seg(l, AT(819, 6) - 4, AT(819, 6) + 2), lean: 0.06,
-    arms: { right: { target: reach(ballAt(f, M7), v3(CAL7[0], 0.45, CAL7[2]), 0.5), weight: tween(l, AT(819, 6) - 4, AT(819, 6) + 6, E.outBack) * (1 - seg(l, 120, 130)) } } });
-  lightAt(w, v3(-0.4, 0.3, 0.3), { key: 0.25 + 0.75 * day, fill: 0.45 + 0.55 * day, env: 0.5 + 0.5 * day, rimA: 0.6 + 0.6 * day });
-  w.key.color.set("#bcd0ff").lerp(new THREE.Color("#fff2dc"), day); w.fill.color.set("#7088c8").lerp(new THREE.Color("#e6f6ff"), day); w.fill.groundColor.set("#a8bcd6");
-  w.spot.position.set(0, 0.9, 0.8); w.spot.intensity = 0.6 * (1 - day);
-  setFog(w, "#" + new THREE.Color(NIGHT.low).lerp(new THREE.Color(WINTER.low), day).getHexString(), 12, 40);
-  sparkle(w, f, v3(0, 0.6, 0.2), 0.9, 8, 15, 0.3 * (1 - day));
-  return { cam: look([0.0, 1.25, 3.6], [-0.1, 0.4, 0.2], 50), bg: mixBg(NIGHT, WINTER, day), labels: [
-    { at: v3(CAL7[0], 0.65, CAL7[2]), text: "≈193 DAYS (AVERAGE)", color: "#ffd23f", k: seg(l, AT(828, 6), AT(828, 6) + 8), dx: -150, dy: -330 },
-  ], pills: [TOP(l < AT(810, 6) ? "ALASKA · FIELD STUDY" : "OVER 6 MONTHS FROZEN", "#b8c8ff", seg(l, AT(752, 6) - 4, AT(752, 6) + 4))] };
+// 7 · A HIDDEN STORAGE SPACE. A controlled orbit around the resting model: the red discs packed closely inside the white,
+// reflective liver, organised, not blocking other vessels. Mike examines the model. No intervention, no medical claim.
+const s7: ShotFn = (w, f, l) => {
+  showOnly(w, ["modelB", "studio", "standB", "mike", "sparkles"]);
+  w.fog.far = 400; const S0 = SC(w); w.standB.root.position.copy(S0); model(w.modelB, S0.clone().add(v3(0, 0.93, 0)), Math.PI + 0.6 - 0.5 * tween(l, 0, 135, E.inOutSine)); w.modelB.set({ rest: 1, f: f + 40 });
+  const L = frogAt(w, w.modelB, w.modelB.liverAt), MK: V3 = P3(S0.clone().add(v3(-0.95, 0, 0.55)));
+  poseMike(w, f, { at: MK, yaw: yawTo(MK, L), look: L, joy: f > 870 });
+  if (f > 813) sparkle(w, f, L, 0.16, 6, 7, 0.12 * seg(f, 813, 820));
+  lightAt(w, L, { from: L.clone().add(v3(-3, 5, 4)), key: 0.9, fill: 0.9, rimA: 1.4, rimB: 1.4 }); w.fill.color.set("#cfffee"); w.fill.groundColor.set("#1a3a3a");
+  const t = tween(l, 0, 135, E.inOutSine), p = L.clone().add(v3(0.35 - 0.15 * t, 1.25, 1.05 - 0.15 * t));
+  return { cam: look(P3(p), P3(L.clone().add(v3(-0.1, -0.1, 0))), 44), bg: STUDIO, vig: 0.3, labels: [
+    { at: L.clone(), text: "LIVER", color: "#e8f4ff", k: seg(f, 779, 787), dx: 120, dy: -200 },
+    { at: L.clone().add(v3(0.05, 0.02, 0.05)), text: "PACKED TIGHTLY", color: "#ff8a8a", k: seg(f, 813, 821), dx: 110, dy: 210 },
+  ], pills: [TOP(l, "NO CLOTS OBSERVED", "#7fe7d0", AT(851, 6), 9999, 30)] };
 };
 
-// 8 · SPRING THAW. Warm sunlight melts the snow on the shelter, drops of meltwater gather and fall; a soft heart
-// starts to pulse again over the frog, and the frog opens its eyes as Mike smiles. Gentle focus shift.
-const M8: V3 = [-0.8, 0, 0.6], BEATS8 = [68, 84, 98, 109];
-const s8: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "frog", "forest", "shelter", "heart", "sparkles"]);
-  const melt = tween(l, 4, 74, E.inOutSine);
-  w.forest.set({ autumn: 1, snow: 1 - 0.85 * melt, spring: melt });
-  shelterAt(w, 0.7 * (1 - melt), 1 - melt);
-  const thaw = seg(l, 40, 92), open = seg(l, AT(959, 7) - 4, AT(959, 7) + 4);
-  nestFrog(w, f, { frozen: 1 - thaw, eyes: open, breathe: open });
-  { const d = w.shelter.drops, r = rand(5301), m = new THREE.Matrix4(), q = new THREE.Quaternion(); d.visible = melt > 0.05 && melt < 0.98;
-    for (let i = 0; i < d.count; i++) { const ph = (r() * 0.9 + 0.05) * Math.PI, R = w.shelter.R + 0.2 * (1 - melt), u = frac(l / (14 + 10 * r()) + r()), x = Math.cos(ph) * R * 0.98, z = -Math.sin(ph) * R * 0.3;
-      m.compose(v3(x, Math.max(0, 0.12 * (1 - u) + 0.05), z + 0.15), q, v3(1, 1.3, 1).multiplyScalar(Math.sin(Math.PI * u))); d.setMatrixAt(i, m); }
-    d.instanceMatrix.needsUpdate = true; }
-  const hk = seg(l, 64, 70) * (1 - seg(l, 112, 119));
-  heartAt(w, l, BEATS8, v3(0.0, 0.62, 0.25), 0.26, hk);
-  poseMike(w, f, { at: M8, yaw: yawTo(M8, FROG_C), look: FROG_C, joy: l > AT(959, 7) - 2, lean: 0.08, lift: 0.04 * Math.max(0, Math.sin((l - 95) / 4)) * seg(l, 95, 100),
-    arms: { left: { offset: [-0.2, 0.25, 0.1], weight: seg(l, 96, 104) }, right: { offset: [0.2, 0.25, 0.1], weight: seg(l, 96, 104) } } });
-  sparkle(w, f, v3(0, 0.7, 0.1), 0.7, 10, 17, 0.35, "#fff2c0");
-  lightAt(w, FROG_C, { key: 1.1, dir: v3(0.6, 0.7, 0.5) }); w.key.color.set("#ffe2b0"); w.fill.groundColor.set("#8a7a5a");
-  setFog(w, "#" + new THREE.Color(WINTER.low).lerp(new THREE.Color(SPRING.low), melt * 0.6).getHexString());
-  const t = tween(l, 0, len, E.inOutSine);
-  return { cam: look([0.45 - 0.25 * t, 1.25 - 0.55 * t, 2.2 + 0.2 * t], [-0.05 - 0.15 * t, 0.62 - 0.3 * t, 0], 50), bg: mixBg(WINTER, SPRING, melt * 0.7), labels: [
-    { at: v3(0.5, 0.5, 0.05), text: "ICE MELTS", color: "#7fd4ff", k: seg(l, AT(908, 7) - 4, AT(908, 7) + 4) * (1 - seg(l, 62, 66)), dx: 60, dy: -260 },
-    { at: v3(0.0, 0.62, 0.25), text: "BEATING AGAIN", color: "#ff8aa8", k: seg(l, AT(951, 7) - 4, AT(951, 7) + 4), dx: 110, dy: -230 },
-  ] };
+// 8 · WHEN IT WAKES UP. Dusk: the same frog opens its eyes, untucks and steps across to the next leaf (no sudden colour
+// change); a match cut to the model as the discs flow out of the liver back into the vessels.
+const s8: ShotFn = (w, f, l) => {
+  const tC = AT(960, 7);
+  if (l < tC) {
+    showOnly(w, ["frog", "branch", "jungle"]);
+    w.fog.color.set("#c09070"); w.key.color.set("#ffb070"); w.fill.color.set("#f0c8a0"); w.fill.groundColor.set("#4a3a3a"); glow(w, 0.32);
+    for (const lf of w.branch.leaves) lf.mat.emissive.set("#ffc890");
+    const eyes = tween(f, 916, 924, E.outQuad), pose = tween(f, 922, 934, E.inOutSine), mv = tween(f, 930, 956, E.inOutSine);
+    const pA = attachP(HOME(w), HX, HY), qA = attachQ(HOME(w), HYAW), pB = attachP(NEXT(w), 0.0, 0.45), qB = attachQ(NEXT(w), -0.4, 0.45);
+    const P = pA.clone().lerp(pB, mv).add(leafN(HOME(w)).multiplyScalar(-0.06 * Math.sin(Math.PI * mv)));
+    w.frog.root.position.copy(P); w.frog.root.quaternion.copy(qA.clone().slerp(qB, mv)); w.frog.root.scale.setScalar(FROG_S); w.frog.root.updateMatrixWorld(true);
+    w.frog.set({ rest: 1 - 0.3 * pose, eyes, pose: pose * (1 - 0.6 * Math.max(0, mv - 0.8) * 5), f });
+    const C = pA.clone().lerp(pB, 0.5);
+    lightAt(w, C, { from: C.clone().add(v3(2, -1.5, 2)), key: 0.85, fill: 0.9, rimA: 0.9, rimB: 1.4 });
+    const p = under(w, C, 1.0, 1.3, 0.45);
+    const out = { cam: look(P3(p), P3(C), 42), bg: DUSK, vig: 0.32, exposure: 0.98 } as Out;
+    return out;
+  }
+  showOnly(w, ["modelA", "studio", "standA"]);
+  w.fog.far = 400; const S0 = SC(w); w.standA.root.position.copy(S0); model(w.modelA, S0.clone().add(v3(0, 0.93, 0)), Math.PI + 0.45);
+  const k = 1 - tween(f, 962, 1012, E.inOutSine); w.modelA.set({ rest: k, f });
+  const M = frogAt(w, w.modelA, v3(0, 0, 0));
+  lightAt(w, M, { from: M.clone().add(v3(-3, 5, 4)), key: 0.9, fill: 0.9, rimA: 1.4, rimB: 1.4 }); w.fill.color.set("#cfffee"); w.fill.groundColor.set("#1a3a3a");
+  const t = tween(l, tC, 135, E.outCubic), p = M.clone().add(v3(-0.2 + 0.15 * t, 2.0 - 0.3 * t, 1.5 - 0.25 * t));
+  return { cam: look(P3(p), P3(M.clone().add(v3(0, -0.05, 0.05))), 44), bg: STUDIO, vig: 0.3, labels: [
+    { at: frogAt(w, w.modelA, v3(-0.13, -0.02, -0.1)), text: "BACK INTO CIRCULATION", color: "#ff8a8a", k: seg(f, 966, 974), dx: -40, dy: -230 },
+  ], pills: [TOP(l, "LESS TRANSPARENT", "#ffc070", AT(990, 7), 9999, 30)] };
 };
 
-// 9 · BACK TO HOPPING. Spring: fresh green shoots and flowers; the frog hops out of its shelter toward the sparkling
-// pond while Mike cheers with raised arms. Low tracking camera, warm sunlight.
-const F9A: V3 = [0.15, 0, 0.35], F9B: V3 = [1.1, 0, 0.15], M9: V3 = [1.45, 0, -1.05];
-const s9: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "frog", "forest", "shelter", "sparkles"]);
-  w.forest.set(SEASON.spring); shelterAt(w, 0, 0);
-  const hp = hopsAlong(l, AT(1037, 8) - 8, 20, 3, F9A, F9B, 0.18), yaw = Math.atan2(F9B[0] - F9A[0], F9B[2] - F9A[2]);
-  placeFrog(w, f, hp.at, l < AT(1037, 8) - 14 ? yaw * seg(l, 0, 20) : yaw, 0.8, { hop: hp.hop, eyes: 1, breathe: 1 });
-  const cheer = seg(l, 40, 48);
-  poseMike(w, f, { at: M9, yaw: yawTo(M9, v3(hp.at[0], 0, hp.at[2])), look: v3(hp.at[0], 0.2, hp.at[2]), joy: l > 40, lift: 0.08 * Math.max(0, Math.sin((l - 40) / 5)) * cheer,
-    arms: { left: { offset: [-0.24, 0.32 + 0.04 * Math.sin(l / 3), 0.06], weight: cheer }, right: { offset: [0.24, 0.32 + 0.04 * Math.sin(l / 3 + 1), 0.06], weight: cheer } } });
-  sparkle(w, f, v3(POND.x - 0.3, 0.05, POND.z + 0.4), 1.0, 14, 19, 0.35, "#fff7d6");
-  w.forest.ripples.forEach((r, k) => { const u = frac(l / 50 + k / 3); r.position.set(-0.4 + k * 0.3, -0.04, 0.4 - k * 0.2); r.scale.setScalar(0.2 + 0.6 * u); (r.material as THREE.MeshBasicMaterial).opacity = 0.5 * (1 - u); });
-  lightAt(w, v3(0.4, 0.3, -0.4), { key: 1.1, dir: v3(0.6, 0.7, 0.4), rimA: 1.2 }); w.key.color.set("#fff0c8"); w.fill.color.set("#e6fff0"); w.fill.groundColor.set("#4a7a3a");
-  setFog(w, SPRING.low, 12, 40);
-  const t = tween(l, 0, len, E.inOutSine), fx = hp.at[0], fz = hp.at[2];
-  return { cam: look([0.75 + 0.2 * fx, 1.0, 2.9 + 0.2 * fz], [0.6 + 0.2 * fx, 0.3, -0.4 + 0.2 * fz], 50), bg: SPRING, labels: [
-    { at: v3(fx, 0.2, fz), text: "BREATHING", color: "#7dff9a", k: seg(l, AT(1006, 8) - 2, AT(1006, 8) + 6) * (1 - seg(l, 40, 46)), dx: 40, dy: -220 },
-  ], pills: [TOP("IT NEVER DIED!", "#7dff9a", seg(l, AT(1069, 8) - 4, AT(1069, 8) + 4))] };
-  void t;
+// 9 · NATURE'S CAMOUFLAGE. A wide look up into the dappled leaves; the camera slowly finds the sleeping frog under its
+// leaf (no predator, no chase). A cut to Mike far below, watching quietly on a fictional remote camera.
+const s9: ShotFn = (w, f, l) => {
+  const tC = AT(1104, 8);
+  if (l < tC) {
+    showOnly(w, ["frog", "branch", "jungle", "twig"]);
+    const F = homeFrog(w, 1, 0); w.frog.set({ rest: 1, eyes: 0, pose: 0, f }); glow(w, 0.5);
+    for (const lf of w.branch.leaves.slice(1)) lf.mat.emissiveIntensity = 0.32;
+    lightAt(w, F, { from: F.clone().add(v3(1, -2, 2)), key: 0.85, fill: 1.0 });
+    const t = tween(l, 0, tC, E.inOutSine), p = under(w, F, 2.6 - 1.75 * t, 2.4, 0.6), c = F.clone().add(v3(0.4 * (1 - t), 0.5 * (1 - t), -0.3 * (1 - t)));
+    return { cam: look(P3(p), P3(c), 46), bg: CANOPY, vig: 0.32, pills: [TOP(l, "HARD TO SPOT", "#9fe86a", AT(1097, 8), 9999, 30)] };
+  }
+  showOnly(w, ["mike", "monitor", "jungle", "branch", "frog", "twig"]);
+  const F = homeFrog(w, 1, 0);
+  const MK: V3 = P3(MKG), scr = w.monitor.root.localToWorld(v3(0, 1.18, 0));
+  poseMike(w, f, { at: MK, yaw: yawTo(MK, scr), look: scr, joy: f > 1130 });
+  lightAt(w, scr, { from: scr.clone().add(v3(-4, 6, 5)), key: 1.0, fill: 1.0 });
+  const t = tween(l, tC, 120, E.inOutSine), p = MKG.clone().add(v3(-1.6 - 0.3 * t, 1.0, 2.9 + 0.3 * t));
+  return { cam: look(P3(p), P3(MKG.clone().add(v3(0.35, 0.5, 0))), 44), bg: CANOPY, vig: 0.3, labels: [
+    { at: F.clone(), text: "THE FROG", color: "#9fe86a", k: seg(f, 1112, 1120), dx: 0, dy: -110 },
+  ], pills: [TOP(l, "HARD TO SPOT", "#9fe86a", 0, 9999, 30)] };
 };
 
-// 10 · NATURE IS AMAZING. Mike and the wood frog side by side at the spring pond; behind them the sky wipes from frost
-// to blossom, petals drift down. The frog gives a happy hop and Mike waves. Gentle pullback.
-const F10: V3 = [0.25, 0, -0.55], M10: V3 = [-0.45, 0, -0.35];
-const s10: ShotFn = (w, f, l, cam, len) => {
-  showOnly(w, ["mike", "frog", "forest", "sparkles", "petals"]);
-  w.forest.set(SEASON.spring);
-  const hop = l > 40 && l < 62 ? (l - 40) / 22 : 0, arc = hopArc(hop);
-  placeFrog(w, f, [F10[0], gh(F10[0], F10[2]) + 0.1 * arc.up, F10[2]], -0.3, 0.85, { hop, eyes: 1, breathe: 1 });
-  const wave = seg(l, AT(1144, 9), AT(1144, 9) + 6) * (1 - seg(l, 160, 175));
-  poseMike(w, f, { at: M10, yaw: 0.35, joy: true, look: v3(0.2, 0.8, 4), lift: 0.06 * Math.max(0, Math.sin((l - 20) / 5)) * seg(l, 20, 26) * (1 - seg(l, 34, 40)),
-    arms: { right: { offset: [0.16 + 0.07 * Math.sin(l / 3), 0.42, 0.08], weight: wave }, left: { offset: [-0.22, 0.25, 0.1], weight: seg(l, 14, 22) * (1 - seg(l, 34, 40)) } } });
-  petalsAt(w, f, v3(0, 1.6, -0.5), 5, 3.4, seg(l, 20, 40));
-  sparkle(w, f, v3(-0.1, 0.6, -0.4), 1.1, 14, 23, 0.45, "#fff2c0");
-  w.forest.ripples.forEach((r, k) => { const u = frac(l / 50 + k / 3); r.position.set(-0.4 + k * 0.3, -0.04, 0.4 - k * 0.2); r.scale.setScalar(0.2 + 0.6 * u); (r.material as THREE.MeshBasicMaterial).opacity = 0.5 * (1 - u); });
-  lightAt(w, v3(0, 0.3, -0.5), { key: 1.1, dir: v3(0.5, 0.7, 0.6), rimA: 1.3, rimB: 1.3 }); w.key.color.set("#fff0c8"); w.rimA.color.set("#ff9ad5"); w.fill.color.set("#e6fff0"); w.fill.groundColor.set("#4a7a3a");
-  setFog(w, SPRING.low, 14, 45);
-  const t = tween(l, 0, len, E.inOutSine), split = 0.55 - 0.7 * tween(l, 30, 120, E.inOutSine);
-  return { cam: look([0.0, 0.85 + 0.7 * t, 2.4 + 2.2 * t], [-0.05, 0.38 + 0.1 * t, -0.5], 50), bg: SPRING, split: Math.max(0, split), pills: [
-    TOP("NEVER FREEZE A REAL FROG", "#9fe2ff", seg(l, 6, 14) * (1 - seg(l, AT(1176, 9) - 10, AT(1176, 9) - 4))),
-    TOP("FOLLOW FACT TOONZ", "#ffd23f", seg(l, AT(1176, 9) - 2, AT(1176, 9) + 6)),
-  ] };
+// 10 · COULD YOU DO THAT? A hero shot of the same resting frog under its leaf, Mike in the foreground on his own twig;
+// he waves on "Follow", and the camera pulls back to the rainforest.
+const s10: ShotFn = (w, f, l) => {
+  showOnly(w, ["mike", "frog", "branch", "twig", "jungle", "sparkles"]);
+  const F = homeFrog(w, 1, 0); w.frog.set({ rest: 1, eyes: 0, pose: 0, f }); glow(w, 0.55);
+  const MK = mikeOnTwig(w, 0.1), mb = ballAt(f, MK, false, 0.42);
+  const wv = seg(f, 1238, 1246);
+  const camAt = mb.clone().add(v3(F.z - mb.z, 0, mb.x - F.x).normalize());
+  poseMike(w, f, { at: MK, yaw: f < 1232 ? yawTo(MK, F) : yawTo(MK, camAt), look: f < 1232 ? F : undefined, joy: f > 1190, scale: 0.42,
+    arms: f > 1232 ? { right: { target: wave(mb, l, 0.42), weight: wv } } : {} });
+  if (f > 1200) sparkle(w, f, F, 0.14, 6, 11, 0.1);
+  lightAt(w, F, { from: F.clone().add(v3(1.5, -1.5, 2.5)), key: 1.0, fill: 1.0, rimA: 1.3, rimB: 1.1 });
+  if (f < 1232) { const t = tween(l, 0, 77, E.inOutSine), p = under(w, F, 0.85 - 0.12 * t, 2.0 + 0.5 * t, 0.58);
+    return { cam: look(P3(p), P3(F), 40), bg: CANOPY, vig: 0.3, exposure: 1.02, pills: [TOP(l, "IT HIDES ITS OWN RED BLOOD CELLS", "#ff8a8a", AT(1189, 9), 9999, 28)] }; }
+  const t = tween(f, 1232, 1320, E.inOutSine), dd = F.clone().sub(mb).setY(0).normalize(), perp = v3(dd.z, 0, -dd.x);
+  const C = mb.clone().add(v3(0, -0.02, 0)), p = C.clone().add(perp.multiplyScalar(1.05 + 0.35 * t)).add(dd.clone().multiplyScalar(-0.35)).add(v3(0, 0.08, 0));
+  return { cam: look(P3(p), P3(C), 46), bg: CANOPY, vig: 0.3, exposure: 1.02,
+    pills: [TOP(l, "IT HIDES ITS OWN RED BLOOD CELLS", "#ff8a8a", AT(1189, 9), 9999, 28)] };
 };
 
 const FNS = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10];
 const SCORE = frogScore(), MUSIC = filmAudio(SCORE, N / FPS);
 const FX = filmSfx(MUSIC, { fps: FPS, frames: N, sfxVersion: 2, score: { piece: SCORE }, minDb: -9, cues: [
-  { frame: 70, kind: "chime", variant: "sparkle", label: "frost sparkles" },
-  { frame: 374 + 1, kind: "whoosh", variant: "soft", label: "into the tissue" },
-  { frame: 986 + AT(1037, 8) - 8 + 4, kind: "pop", label: "first hop" },
-  { frame: 1105 + 40 + 2, kind: "bubble", variant: "splash", label: "happy hop" },
+  { frame: 38, kind: "chime", variant: "sparkle", label: "see-through" },
+  { frame: 92, kind: "chime", variant: "glint", label: "Mike astonished" },
+  { frame: 207, kind: "chime", variant: "sparkle", label: "transparent" },
+  { frame: 372, kind: "whoosh", variant: "soft", label: "into the diagram" },
+  { frame: 546, kind: "chime", variant: "glint", label: "89 percent" },
+  { frame: 650, kind: "whoosh", variant: "soft", label: "wipe" },
+  { frame: 813, kind: "chime", variant: "sparkle", label: "packed" },
+  { frame: 919, kind: "chime", variant: "glint", label: "wakes" },
+  { frame: 1104, kind: "whoosh", variant: "soft", label: "remote camera" },
+  { frame: 1240, kind: "pop", label: "follow" },
 ] });
 const AUDIO = narrationAudio({ voice: VOICE, music: Object.assign(FX, { scores: MUSIC.scores }), frames: N, musicDb: -7, depthDb: -10 });
 
 export const frog: Film = {
-  meta: { title: "The Frog That Survives Being Frozen!", W: 1080, H: 1920, fps: FPS, bpm: BPM, durationFrames: N, kind: "explainer",
-    captions: toCaptions(EVENTS, FPS), sync: syncMarks(T), poster: 400,
-    score: { tempo: BPM, form: "mystery autumn winter ice glucose stop months thaw hop finale", grid: true } },
+  meta: { title: "The Frog That Becomes Almost Invisible!", W: 1080, H: 1920, fps: FPS, bpm: BPM, durationFrames: N, kind: "explainer",
+    captions: toCaptions(EVENTS, FPS), sync: syncMarks(T), poster: 60,
+    score: { tempo: BPM, form: "surprise meet hide problem reveal clearer storage wake camo finale", grid: true } },
   assets: { images: {} },
   shots: FNS.map((fn, i) => ({ id: `s${i + 1}`, start: CUTS[i], end: CUTS[i + 1], draw: shot(i, fn) })),
   audio: AUDIO,

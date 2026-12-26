@@ -25,8 +25,8 @@ import { buildMike, type Mike } from "./jonathanWorld";
 import { dotTexture, noise3 } from "./cleoWorld";
 
 const TAU = Math.PI * 2;
-const glossy = (color: THREE.ColorRepresentation, rough = 0.3) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.15 });
-const matte = (color: THREE.ColorRepresentation, rough = 0.85) => new THREE.MeshStandardMaterial({ color, roughness: rough });
+export const glossy = (color: THREE.ColorRepresentation, rough = 0.3) => new THREE.MeshPhysicalMaterial({ color, roughness: rough, metalness: 0, clearcoat: 1, clearcoatRoughness: 0.15 });
+export const matte = (color: THREE.ColorRepresentation, rough = 0.85) => new THREE.MeshStandardMaterial({ color, roughness: rough });
 const mesh = (g: THREE.BufferGeometry, m: THREE.Material | THREE.Material[]) => new THREE.Mesh(g, m);
 const sphere = (r: number, w = 32, h = 24) => new THREE.SphereGeometry(r, w, h);
 const cyl = (r1: number, r2: number, h: number, s = 24) => new THREE.CylinderGeometry(r1, r2, h, s);
@@ -34,32 +34,32 @@ const rbox = (w: number, h: number, d: number, r = 0.02) => new RoundedBoxGeomet
 const V = (x: number, y: number, z: number) => new THREE.Vector3(x, y, z);
 export const sstep = (a: number, b: number, x: number) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 const shadowAll = (o: THREE.Object3D) => o.traverse((c) => { const m = c as THREE.Mesh; if (m.isMesh && !(m.material as THREE.Material).transparent) { m.castShadow = true; m.receiveShadow = true; } });
-const lin = (hex: string) => new THREE.Color(hex);
-const put = (d: Uint8Array, i: number, c: THREE.Color, a = 1) => { const s = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055))); d[i] = s(c.r); d[i + 1] = s(c.g); d[i + 2] = s(c.b); d[i + 3] = Math.round(255 * Math.min(1, Math.max(0, a))); };
-const dataTex = (w: number, h: number, paint: (d: Uint8Array) => void) => {
+export const lin = (hex: string) => new THREE.Color(hex);
+export const put = (d: Uint8Array, i: number, c: THREE.Color, a = 1) => { const s = (v: number) => Math.round(255 * Math.min(1, Math.max(0, v <= 0.0031308 ? 12.92 * v : 1.055 * Math.pow(v, 1 / 2.4) - 0.055))); d[i] = s(c.r); d[i + 1] = s(c.g); d[i + 2] = s(c.b); d[i + 3] = Math.round(255 * Math.min(1, Math.max(0, a))); };
+export const dataTex = (w: number, h: number, paint: (d: Uint8Array) => void) => {
   const d = new Uint8Array(w * h * 4); paint(d); const t = new THREE.DataTexture(d, w, h, THREE.RGBAFormat);
   t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.ClampToEdgeWrapping; t.magFilter = THREE.LinearFilter; t.minFilter = THREE.LinearMipmapLinearFilter; t.generateMipmaps = true; t.needsUpdate = true; return t;
 };
 export const glowMat = (color: THREE.ColorRepresentation, k = 1.6, opacity = 1) => new THREE.MeshBasicMaterial({ color: new THREE.Color(color).multiplyScalar(k), toneMapped: false, fog: false, transparent: true, opacity, depthWrite: false, blending: THREE.AdditiveBlending });
-const tubeAlong = (pts: THREE.Vector3[], r0: number, r1: number, segs = 32, radial = 10) => {
+export const tubeAlong = (pts: THREE.Vector3[], r0: number, r1: number, segs = 32, radial = 10) => {
   const c = new THREE.CatmullRomCurve3(pts), g = new THREE.TubeGeometry(c, segs, 1, radial, false), p = g.attributes.position as THREE.BufferAttribute, P = new THREE.Vector3();
   for (let i = 0; i <= segs; i++) { const t = i / segs, ctr = c.getPointAt(t), r = r0 + (r1 - r0) * t; for (let j = 0; j <= radial; j++) { const k = i * (radial + 1) + j; P.fromBufferAttribute(p, k).sub(ctr).multiplyScalar(r).add(ctr); p.setXYZ(k, P.x, P.y, P.z); } }
   g.computeVertexNormals(); return g;
 };
 
 // ---------------------------------------------------------------- the LEAF (broad, ovate, pointed; length 1 along +y, base at 0)
-const LEAF_TEX = dataTex(256, 256, (d) => { const c = new THREE.Color(), base = lin("#4f9a2e"), dark = lin("#2f6e1e"), vein = lin("#a8d67a");
+export const LEAF_TEX = dataTex(256, 256, (d) => { const c = new THREE.Color(), base = lin("#4f9a2e"), dark = lin("#2f6e1e"), vein = lin("#a8d67a");
   for (let y = 0; y < 256; y++) for (let x = 0; x < 256; x++) { const u = x / 255, v = y / 255, du = Math.abs(u - 0.5);
     c.copy(dark).lerp(base, 0.55 + 0.45 * (1 - du * 2) * (0.6 + 0.4 * v));
     let vn = Math.max(0, 1 - Math.abs(du) / 0.012) * (1 - v * 0.6);
     for (let k = 0; k < 9; k++) { const v0 = 0.08 + k * 0.1, vv = v0 + du * 0.75; vn = Math.max(vn, Math.max(0, 1 - Math.abs(v - vv) / 0.008) * (1 - du * 1.6) * 0.8); }
     c.lerp(vein, Math.min(1, vn) * 0.7); put(d, (y * 256 + x) * 4, c); } });
-const leafGeo = (() => { const s = new THREE.Shape(), N = 28, hw = (t: number) => 0.4 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.9) * (1 - 0.2 * t) + 0.06 * Math.exp(-t * 25);
+export const leafGeo = (() => { const s = new THREE.Shape(), N = 28, hw = (t: number) => 0.4 * Math.pow(Math.sin(Math.PI * Math.pow(t, 0.8)), 0.9) * (1 - 0.2 * t) + 0.06 * Math.exp(-t * 25);
   s.moveTo(0, 0); for (let i = 1; i <= N; i++) { const t = i / N; s.lineTo(hw(t), t); } for (let i = N - 1; i >= 1; i--) { const t = i / N; s.lineTo(-hw(t), t); } s.lineTo(0, 0);
   const g = new THREE.ShapeGeometry(s, 6), p = g.attributes.position as THREE.BufferAttribute, uv = g.attributes.uv as THREE.BufferAttribute;
   for (let i = 0; i < p.count; i++) { const x = p.getX(i), y = p.getY(i); uv.setXY(i, x + 0.5, y); p.setZ(i, -0.16 * y * y - 0.25 * x * x + 0.04 * Math.sin(y * 9)); }
   g.computeVertexNormals(); return g; })();
-const leafMat = () => new THREE.MeshStandardMaterial({ map: LEAF_TEX, roughness: 0.5, side: THREE.DoubleSide });
+export const leafMat = () => new THREE.MeshStandardMaterial({ map: LEAF_TEX, roughness: 0.5, side: THREE.DoubleSide });
 // a leaf on a stalk, for close-ups
 const leafOnStalk = (len: number, stalk: number, mat: THREE.Material, stalkMat: THREE.Material) => { const g = new THREE.Group();
   const st = mesh(cyl(0.012 * len, 0.018 * len, stalk, 8), stalkMat); st.position.y = stalk / 2; g.add(st);
@@ -147,7 +147,7 @@ export const VIEW = V(7.4, 0, 6.9);                                 // Mike's di
 export const PATCH_AT = V(-7, 0, 7);                                // the forest-floor patch where seedlings grow
 const CLEAR: [number, number, number][] = [[PATCH_AT.x, PATCH_AT.z, 2.6], [VIEW.x, VIEW.z, 3.2], [10.5, 11.2, 7.5], [8.3, 4.4, 5], [13.2, -1.6, 6.5], [11.4, -5.0, 2.2]];
 export type Jungle = { root: THREE.Group; floor: THREE.Mesh; shafts: THREE.Mesh[]; motes: THREE.Points; under: THREE.InstancedMesh; trees: THREE.Group };
-const buildJungle = (dot: THREE.Texture): Jungle => {
+export const buildJungle = (dot: THREE.Texture): Jungle => {
   const root = new THREE.Group(), r = rand(4721);
   const g = new THREE.PlaneGeometry(140, 140, 280, 280); g.rotateX(-Math.PI / 2); const p = g.attributes.position as THREE.BufferAttribute, col = new Float32Array(p.count * 3), c = new THREE.Color();
   const moss = lin("#4d6b26"), soil = lin("#6b4a2a"), lit = lin("#8a6a3a"), trail = lin("#b58d5a");

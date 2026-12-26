@@ -3,101 +3,137 @@
   "provider": "kokoro",
   "voice": {
     "name": "af_heart",
-    "speed": 0.96,
+    "speed": 1.0,
     "lang": "en-us",
     "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
   },
   "lead": 6,
   "tail": 24,
-  "pause": 0.55,
+  "pause": 0.45,
   "lang": "en",
   "aliases": {
     "Toonz": [
       "toons",
       "tunes",
-      "toonz"
-    ],
-    "glucose": [
-      "glucose",
-      "glucos",
-      "glue",
-      "gluco's"
-    ],
-    "Alaskan": [
-      "alaskan",
-      "alaska",
-      "alaskin"
-    ],
-    "body's": [
-      "bodys",
-      "body's",
-      "bodies",
-      "body"
-    ],
-    "Its": [
-      "its",
-      "it's",
-      "it"
-    ],
-    "its": [
-      "its",
-      "it's",
-      "it"
+      "toonz",
+      "facttunes",
+      "facttoons"
     ],
     "FactToonz": [
       "facttunes",
       "facttoons",
       "facttoonz",
-      "factoons",
-      "fact"
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "two": [
+      "to",
+      "too",
+      "two",
+      "2"
+    ],
+    "three": [
+      "three",
+      "3"
+    ],
+    "eighty-nine": [
+      "eightynine",
+      "89",
+      "eighty",
+      "nine"
+    ],
+    "percent": [
+      "percent",
+      "%"
+    ],
+    "see-through": [
+      "seethrough",
+      "see",
+      "through"
+    ],
+    "can": [
+      "can",
+      "can."
+    ],
+    "clotting": [
+      "clotting",
+      "clouding",
+      "clothing"
     ]
   },
   "lines": [
     {
+      "voice": {
+        "speed": 0.95
+      },
       "id": "s1",
-      "text": "Imagine freezing all winter, then hopping away in spring!",
-      "voice": {
-        "speed": 0.9
-      }
+      "text": "Imagine turning almost see-through while you sleep! These tiny frogs can."
     },
     {
+      "voice": {
+        "speed": 0.95
+      },
       "id": "s2",
-      "text": "Meet the wood frog, a tiny frog with an amazing survival trick."
+      "text": "Meet the glass frog, with a partly transparent body."
     },
     {
-      "id": "s3",
-      "text": "As winter comes, it hides under leaves and starts to freeze."
-    },
-    {
-      "id": "s4",
-      "text": "Ice forms outside its cells, freezing much of its body's water."
-    },
-    {
-      "id": "s5",
-      "text": "Its liver releases glucose, a sugar that protects its cells."
-    },
-    {
-      "id": "s6",
-      "text": "Then its heartbeat and breathing stop completely.",
       "voice": {
-        "speed": 0.88
-      }
+        "speed": 0.95
+      },
+      "id": "s3",
+      "text": "By day, it rests under green leaves, blending in."
     },
     {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s4",
+      "text": "But red blood cells absorb light, making the frog easier to see."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s5",
+      "text": "Resting glass frogs move about eighty-nine percent of them into their liver!",
+      "display": "Resting glass frogs move about 89 percent of them into their liver!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "With fewer red cells circulating, they get two to three times more transparent."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
       "id": "s7",
-      "text": "Some Alaskan wood frogs survived over six months frozen!"
+      "text": "The liver packs those cells tightly, without the clotting you might expect."
     },
     {
+      "voice": {
+        "speed": 0.95
+      },
       "id": "s8",
-      "text": "In spring, the ice melts and its heart starts beating again."
+      "text": "When the frog wakes up, the cells return, and it gets less transparent."
     },
     {
+      "voice": {
+        "speed": 0.95
+      },
       "id": "s9",
-      "text": "Soon it breathes, moves and hops away. It never died!"
+      "text": "This helps the sleeping frog stay hard to spot in the rainforest."
     },
     {
+      "voice": {
+        "speed": 0.95
+      },
       "id": "s10",
-      "text": "Nature has amazing superpowers! Follow FactToonz for more!"
+      "text": "A frog that hides its red blood cells! Follow Fact Toonz for more!"
     }
   ]
 }
