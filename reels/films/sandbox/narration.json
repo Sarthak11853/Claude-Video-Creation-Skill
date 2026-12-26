@@ -1,0 +1,148 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.45,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "two": [
+      "3,200",
+      "3200",
+      "to",
+      "too",
+      "two"
+    ],
+    "Hura": [
+      "hura",
+      "hurra",
+      "hora",
+      "jura"
+    ],
+    "prickles": [
+      "prickles",
+      "pickles",
+      "prickle"
+    ],
+    "capsule": [
+      "capsule",
+      "capsules"
+    ],
+    "kilometres": [
+      "kilometers",
+      "kilometres"
+    ],
+    "252": [
+      "252",
+      "two hundred fifty-two",
+      "two hundred and fifty-two"
+    ],
+    "155": [
+      "155"
+    ],
+    "fling": [
+      "fling",
+      "flinging",
+      "flings"
+    ],
+    "flinging": [
+      "flinging",
+      "flinging",
+      "fling"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s1",
+      "text": "Imagine a fruit that bursts open, flinging seeds! One tree does this."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s2",
+      "text": "Meet the sandbox tree, from tropical America."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s3",
+      "text": "Its fruits look like tiny pumpkins, with ridged sections."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s4",
+      "text": "When ripe, its woody capsule splits with a sudden crack!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s5",
+      "text": "That sends seeds away from the tree, not just straight down."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "In one study, a seed started at over 252 kilometres per hour!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s7",
+      "text": "That was rare. The average was about 155 kilometres per hour."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s8",
+      "text": "Scattered seeds can reach fresh ground, with less competition."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s9",
+      "text": "With sharp prickles and toxic sap, admire it from a distance!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s10",
+      "text": "A tree that scatters its seeds at speed! Follow Fact Toonz for more!"
+    }
+  ]
+}
