@@ -1,0 +1,114 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.42,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "maths": [
+      "math",
+      "maths."
+    ],
+    "fly": [
+      "flight",
+      "fly"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s1",
+      "text": "Can a plant count, without a brain? Meet the Venus fly trap!",
+      "display": "Can a plant count, without a brain? Meet the Venus flytrap!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s2",
+      "text": "Inside each trap are tiny trigger hairs that sense movement."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s3",
+      "text": "When an insect bends one, it can fire an electrical signal through the leaf."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s4",
+      "text": "One signal usually isn't enough. The trap stays open, saving energy."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s5",
+      "text": "But a second signal soon after, and the trap snaps shut!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "Movement inside makes more signals, telling the plant that prey is there."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s7",
+      "text": "By five signals, researchers saw digestive enzymes switch on."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s8",
+      "text": "Then its glands absorb nutrients that its boggy soil lacks."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s9",
+      "text": "It's not doing maths like us. Its cells respond as signals add up."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s10",
+      "text": "Two signals to close, five to digest! Follow FactToonz for more!",
+      "display": "Two signals to close, five to digest! Follow Fact Toonz for more!"
+    }
+  ]
+}
