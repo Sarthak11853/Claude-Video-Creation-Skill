@@ -1,0 +1,148 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 24,
+  "pause": 0.42,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "brinicle": [
+      "brinicle",
+      "brinical",
+      "brynicle",
+      "brinickel",
+      "brineicle",
+      "brinnacle",
+      "pinnacle",
+      "brinicle,",
+      "brinicle.",
+      "brinocle"
+    ],
+    "Brinicles": [
+      "brinicles",
+      "brinicals",
+      "brynicles",
+      "brinickels",
+      "brineicles",
+      "pinnacles",
+      "brinocles",
+      "brinicles,"
+    ],
+    "centimetres": [
+      "centimeters",
+      "centimetres"
+    ],
+    "metres": [
+      "meters",
+      "metres"
+    ],
+    "centre": [
+      "center",
+      "centre"
+    ],
+    "seafloor": [
+      "seafloor",
+      "sea",
+      "floor"
+    ],
+    "seawater": [
+      "seawater",
+      "sea",
+      "water"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s1",
+      "text": "Imagine an icicle growing underwater! In polar oceans, it happens."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s2",
+      "text": "Meet the brinicle, a hollow tube of ice under floating sea ice."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s3",
+      "text": "When seawater freezes, much of its salt is left behind in liquid brine."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s4",
+      "text": "This brine is extra cold, and denser than the seawater below."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s5",
+      "text": "So it sinks, into water that's near freezing."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "The cold brine chills nearby water, so ice forms around the stream."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s7",
+      "text": "As the brine keeps flowing, the tube can grow toward the seafloor."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s8",
+      "text": "Unlike an ordinary icicle, it's hollow, with salty water flowing inside."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s9",
+      "text": "Brinicles can be just centimetres, or several metres long."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s10",
+      "text": "An icicle built by sinking brine! Follow Fact Toonz for more!"
+    }
+  ]
+}

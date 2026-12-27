@@ -120,7 +120,7 @@ export const makeGShark = (o: { holo?: boolean; color?: string; seed?: number } 
 
 // ---------------------------------------------------------------- Mike's submarine
 export type Sub = { root: THREE.Group; prop: THREE.Group; seat: THREE.Vector3; beams: THREE.Mesh[] };
-const buildSub = (): Sub => {
+export const buildSub = (): Sub => {
   const root = new THREE.Group(), teal = glossy("#18a99c", 0.22), yel = glossy("#ffc93a", 0.25), white = glossy("#eef6f4", 0.3), brass = metal("#d8a64a", 0.25);
   const hullG = new THREE.CapsuleGeometry(0.42, 0.9, 16, 40); hullG.rotateZ(Math.PI / 2); hullG.scale(1, 0.92, 1);
   const hull = mesh(hullG, teal); root.add(hull);
