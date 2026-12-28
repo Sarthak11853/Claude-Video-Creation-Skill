@@ -1,0 +1,119 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 12,
+  "pause": 0.5,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "chloroplasts": [
+      "chloroplasts",
+      "chloroplast",
+      "cloroplasts",
+      "chlorplasts"
+    ],
+    "algae": [
+      "algae",
+      "algee",
+      "alge",
+      "algy"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s1",
+      "text": "Imagine losing most of your body, then growing it all back!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s2",
+      "text": "Two kinds of little green sea slugs can do exactly that!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s3",
+      "text": "They can naturally shed their main body, leaving even the heart behind."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s4",
+      "text": "Amazingly, the head keeps moving, and starts eating algae within hours!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s5",
+      "text": "In young slugs, a brand new heart began forming within a week.",
+      "pauseAfter": 1.0
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "And in about twenty days, some had rebuilt their whole body!"
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s7",
+      "text": "These slugs keep chloroplasts from algae, which turn sunlight into food."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s8",
+      "text": "Scientists think this may help the head survive, but it isn't proven."
+    },
+    {
+      "voice": {
+        "speed": 0.88
+      },
+      "id": "s9",
+      "text": "The shed body never grows a new head, and older slugs failed.",
+      "pauseAfter": 0.8
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s10",
+      "text": "A whole new body, heart and all! Follow FactToonz for more!",
+      "display": "A whole new body, heart and all! Follow Fact Toonz for more!"
+    }
+  ]
+}
