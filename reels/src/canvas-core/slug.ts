@@ -401,7 +401,7 @@ const FX = filmSfx(MUSIC, { fps: FPS, frames: N, sfxVersion: 2, score: { piece: 
   { frame: 862, kind: "chime", variant: "glint", label: "sunlight" },
   { frame: 969, kind: "pop", label: "a question" },
   { frame: 1218, kind: "chime", variant: "sparkle", label: "heart and all" },
-  { frame: 1253, kind: "pop", label: "follow" },
+  { frame: 1302, kind: "pop", label: "for more" },
 ] });
 const AUDIO = narrationAudio({ voice: VOICE, music: Object.assign(FX, { scores: MUSIC.scores }), frames: N, musicDb: -7, depthDb: -10 });
 

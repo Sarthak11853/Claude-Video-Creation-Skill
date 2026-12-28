@@ -17,7 +17,7 @@
 //   bars 13-14  solar     F lydian, celesta shimmer and held strings (sunlight, chloroplasts)
 //   bars 15-16  survive   dorian, plucks and shaker: a question, not a proof
 //   bars 17-18  caution   aeolian, sparse harp and a low flute
-//   bars 19-21  finale    the motif once more, then a held major button
+//   bars 19-21  finale    the motif once more, then the texture thins under the sign-off and a soft major button
 import { line, type Note, type Part, type Piece } from "./music/plan";
 
 const B = 4, BARS = 22;
@@ -43,7 +43,7 @@ export const slugScore = (): Piece => {
   const motif = score({
     0: "F5:.5@.4 G5:.5@.4 A5:.5@.42 C6:.5@.44 G5:1@.4 E5:1@.38", 1: "A5:1.5@.4 F5:.5@.36 D5:2@.36",
     11: "F5:.5@.5 G5:.5@.5 A5:.5@.52 C6:.5@.54 E6:1@.56 C6:1@.52", 12: "D6:1@.54 F6:1@.56 E6:1@.54 C6:1@.5",
-    19: "F5:.5@.48 G5:.5@.48 A5:.5@.5 C6:.5@.52 E6:1@.52 C6:1@.5", 20: "D6:1@.5 Bb5:1@.46 C6:2@.48", 21: "A5:2@.46 F5:2@.42",
+    19: "F5:.5@.48 G5:.5@.48 A5:.5@.5 C6:.5@.52 E6:1@.52 C6:1@.5", 21: "r:2 F5:2@.34",
   }, "melody", 0.48);
   const flute = score({
     2: "A5:1@.36 C6:.5@.36 A5:.5@.34 F5:1@.36 D5:1@.34", 3: "E5:1@.36 G5:1@.36 F5:1@.36 A5:1@.38",
@@ -55,16 +55,16 @@ export const slugScore = (): Piece => {
     17: "r:2 Ab4:2@.28", 18: "F4:2@.28 G4:2@.28",
   }, "melody", 0.4);
   const cel = score({ 0: "r:3 C7:.5@.22 F7:.5@.24", 11: "r:2 E7:.5@.32 G7:.5@.32 C8:1@.34", 12: "r:2 E7:.5@.3 G7:.5@.3 C8:1@.32",
-    13: "r:2 B6:.5@.3 D7:.5@.3 G7:1@.32", 14: "r:2 B6:.5@.3 D7:.5@.3 G7:1@.32", 21: "r:1 C7:.5@.28 F7:.5@.28 A7:1@.3 r:1" }, "melody", 0.36);
+    13: "r:2 B6:.5@.3 D7:.5@.3 G7:1@.32", 14: "r:2 B6:.5@.3 D7:.5@.3 G7:1@.32", 21: "r:2 C7:.5@.22 F7:.5@.22 A7:1@.24" }, "melody", 0.36);
   const glock = score({ 9: "r:3 C7:1@.26", 13: "F6:1@.28 r:3", 16: "r:2 D7:.5@.22 r:1.5" }, "color", 0.3);
-  const marAcc = score(each([2, 3, 9, 10, 19, 20], (b) => halves(b, (c) => ripple(c, 4, 0.16))), "accomp", 0.3);
+  const marAcc = score(each([2, 3, 9, 10, 19], (b) => halves(b, (c) => ripple(c, 4, 0.16))), "accomp", 0.3);
   const pluck = score(each([6, 7, 8, 15, 16], (b) => halves(b, (c) => bubbles(c, 4, 0.16))), "accomp", 0.3);
   const harp = score(each([4, 5, 11, 12, 17, 18], (b) => halves(b, (c) => ripple(c, 3, 0.14))), "accomp", 0.32);
-  const strings = score(each([11, 12, 13, 14, 19, 20], (b) => halves(b, (c) => `[${voice(c).join(" ")}]:2@${b <= 12 ? 0.3 : 0.24}`)), "accomp", 0.32);
+  const strings = score(each([11, 12, 13, 14, 19], (b) => halves(b, (c) => `[${voice(c).join(" ")}]:2@${b <= 12 ? 0.3 : 0.24}`)), "accomp", 0.32);
   const pad = score({ ...each(Array.from({ length: 21 }, (_, i) => i), (b) => halves(b, (c) => `[${voice(c, 3).join(" ")}]:2`)), 21: "[F3 C4 A4]:2 r:2" }, "accomp", 0.26);
   const bass = score({ ...each([6, 7, 8, 15, 16, 19, 20], (b) => halves(b, (c) => `${low(TONES[c][0])}:1@.34 r:.5 ${low(TONES[c][0])}:.5@.26`)),
     ...each([0, 1, 2, 3, 4, 5, 9, 10, 11, 12, 13, 14, 17, 18], (b) => halves(b, (c) => `${low(TONES[c][0])}:2@.28`)), 21: "F2:1@.3 r:3" }, "bass", 0.42);
-  const ticks = score(each([6, 7, 8, 15, 16, 19, 20], () => "C4:.5 r:.5 C4:.25 r:.25 C4:.5 r:.5 C4:.5 C4:.25 r:.25 C4:.5"), "drum", 0.26);
+  const ticks = score(each([6, 7, 8, 15, 16, 19], () => "C4:.5 r:.5 C4:.25 r:.25 C4:.5 r:.5 C4:.5 C4:.25 r:.25 C4:.5"), "drum", 0.26);
   const tri = score({ 0: "C5:1 r:3", 11: "C5:1 r:3", 13: "C5:1 r:3", 19: "C5:1 r:3" }, "drum", 0.28);
   const parts: Part[] = [
     { id: "motif", inst: "marimba", role: "melody", notes: motif, gainDb: 3, pan: 0.05, send: 0.4 },
