@@ -1,0 +1,122 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 12,
+  "pause": 0.5,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "twenty-four": [
+      "24",
+      "twentyfour"
+    ],
+    "first-step": [
+      "first",
+      "firststep"
+    ],
+    "bumblebee": [
+      "bumble",
+      "bee",
+      "bumblebees"
+    ],
+    "bumblebees": [
+      "bumblebee",
+      "bumbles"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.82
+      },
+      "id": "s1",
+      "text": "Can bumblebees learn a puzzle from each other?"
+    },
+    {
+      "voice": {
+        "speed": 0.9
+      },
+      "id": "s2",
+      "text": "Scientists built a box that takes two steps to open."
+    },
+    {
+      "voice": {
+        "speed": 0.85
+      },
+      "id": "s3",
+      "text": "First, move the blue tab. No food yet."
+    },
+    {
+      "voice": {
+        "speed": 0.9
+      },
+      "id": "s4",
+      "text": "Then push the red tab to turn the lid and reach the sugar."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s5",
+      "text": "Alone, untrained bees never solved it, even after up to twenty-four days."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "So scientists trained demonstrator bees, then removed the first-step reward."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s7",
+      "text": "New bees then spent time with these expert demonstrators."
+    },
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s8",
+      "text": "About one in three observers learned how to open it, with no reward for step one."
+    },
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s9",
+      "text": "That's social learning: a skill they didn't figure out alone."
+    },
+    {
+      "voice": {
+        "speed": 0.86
+      },
+      "id": "s10",
+      "text": "Tiny brains, amazing skills! Follow FactToonz for more!",
+      "display": "Tiny brains, amazing skills! Follow Fact Toonz for more!"
+    }
+  ]
+}
