@@ -1,0 +1,111 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 12,
+  "pause": 0.4,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "it's": [
+      "its"
+    ],
+    "ballooning": [
+      "balooning",
+      "ballooning"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.9
+      },
+      "id": "s1",
+      "text": "Could some spiders fly without wings, using electricity?"
+    },
+    {
+      "voice": {
+        "speed": 0.87
+      },
+      "id": "s2",
+      "text": "This way of traveling through the air is called ballooning."
+    },
+    {
+      "voice": {
+        "speed": 0.99
+      },
+      "id": "s3",
+      "text": "The spider lets out fine silk, which can catch the air and carry it away."
+    },
+    {
+      "voice": {
+        "speed": 0.96
+      },
+      "id": "s4",
+      "text": "But wind isn't the only force that can help them take off."
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s5",
+      "text": "Tiny sensory hairs on spiders respond to electric fields."
+    },
+    {
+      "voice": {
+        "speed": 1.03
+      },
+      "id": "s6",
+      "text": "In a 2018 study, spiders faced electric fields in a closed chamber."
+    },
+    {
+      "voice": {
+        "speed": 0.97
+      },
+      "id": "s7",
+      "text": "They began ballooning, and some took off, even in still air."
+    },
+    {
+      "voice": {
+        "speed": 1.02
+      },
+      "id": "s8",
+      "text": "Electric forces on charged silk can add lift, alongside air currents."
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s9",
+      "text": "Ballooning can carry some spiders far from where they hatched."
+    },
+    {
+      "voice": {
+        "speed": 0.96
+      },
+      "id": "s10",
+      "text": "No wings, no engine: just silk, air, and a little electricity! Follow Fact Toonz!"
+    }
+  ]
+}
