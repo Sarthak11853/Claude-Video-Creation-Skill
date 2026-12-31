@@ -417,7 +417,7 @@ void sstep; void hash; void AT; void sky; void MX; void proLineY; void wp; void 
 const FNS = [s1, s2, s3, s4, s5, s6, s7, s8, s9, s10];
 const SCORE = vfrostScore(), MUSIC = filmAudio(SCORE, N / FPS);
 const FX = filmSfx(MUSIC, { fps: FPS, frames: N, sfxVersion: 2, score: { piece: SCORE }, minDb: -9, cues: [
-  { frame: 8, kind: "riser", variant: "soft", label: "mystery accent" },
+  { frame: 60, kind: "riser", variant: "soft", label: "mystery accent" },
   { frame: 120, kind: "whoosh", variant: "deep", label: "soft planetary rumble" },
   { frame: 188, kind: "whoosh", variant: "air", label: "through the clouds" },
   { frame: 254, kind: "tap", variant: "tickHi", label: "radar ping" },
