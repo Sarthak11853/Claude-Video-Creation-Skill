@@ -1,0 +1,146 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 34,
+  "pause": 0.4,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "it's": [
+      "its"
+    ],
+    "can't": [
+      "cant",
+      "can"
+    ],
+    "that's": [
+      "thats"
+    ],
+    "Fact": [
+      "facttunes",
+      "facttoons",
+      "fact"
+    ],
+    "radar-bright": [
+      "radarbright",
+      "radar",
+      "bright"
+    ],
+    "metal-containing": [
+      "metalcontaining",
+      "metal",
+      "containing"
+    ],
+    "sulfide": [
+      "sulfide",
+      "sulphide",
+      "sulfides"
+    ],
+    "bismuth": [
+      "bismuth",
+      "bizmuth"
+    ],
+    "Lead": [
+      "leed",
+      "lead",
+      "led"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s1",
+      "text": "Imagine mountain peaks coated in metal frost, instead of snow.",
+      "pauseAfter": 0.45
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s2",
+      "text": "This is Venus: thick clouds, and a scorching hot surface."
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s3",
+      "text": "Radar maps of Venus revealed something odd about its highlands."
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s4",
+      "text": "Some mountaintops reflect radar far more strongly than the land around them."
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s5",
+      "text": "Venus is hot everywhere, but its highest peaks are slightly cooler."
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s6",
+      "text": "One idea: metal-containing gases rise and condense on cooler peaks."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s7",
+      "text": "Lead sulfide and bismuth sulfide are possible ingredients."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s8",
+      "text": "That would be mineral frost, not frozen water.",
+      "pauseAfter": 0.45
+    },
+    {
+      "voice": {
+        "speed": 0.96
+      },
+      "id": "s9",
+      "text": "But nobody has confirmed what makes these peaks so radar-bright.",
+      "pauseAfter": 0.6
+    },
+    {
+      "voice": {
+        "speed": 0.93
+      },
+      "id": "s10",
+      "text": "Possible metal frost on Venus! Space is stranger than fiction! Follow Fact Toonz!"
+    }
+  ]
+}
