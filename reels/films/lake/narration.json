@@ -1,0 +1,130 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 40,
+  "pause": 0.4,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "it's": [
+      "its"
+    ],
+    "can't": [
+      "cant",
+      "can"
+    ],
+    "you're": [
+      "youre",
+      "your"
+    ],
+    "laser-like": [
+      "laserlike",
+      "laser",
+      "like"
+    ],
+    "drumhead": [
+      "drum",
+      "head"
+    ],
+    "that's": [
+      "thats"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s1",
+      "text": "Imagine hearing strange, otherworldly sounds from a frozen lake.",
+      "pauseAfter": 0.55
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s2",
+      "text": "These eerie noises can come from the ice itself."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s3",
+      "text": "As temperatures rise and fall, the ice expands and contracts."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s4",
+      "text": "When the shore holds it in, stress builds up inside the sheet."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s5",
+      "text": "Eventually, the ice can crack or flex, releasing that stress."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "That sudden movement sends vibrations racing through the ice."
+    },
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s7",
+      "text": "The whole lake can act like a giant drumhead."
+    },
+    {
+      "voice": {
+        "speed": 0.93
+      },
+      "id": "s8",
+      "text": "Depending on the ice, you might hear booms, groans, or even sounds like lasers!",
+      "pauseAfter": 0.5
+    },
+    {
+      "voice": {
+        "speed": 0.84
+      },
+      "id": "s9",
+      "text": "But these sounds can't tell you if ice is safe to walk on.",
+      "pauseAfter": 1.0
+    },
+    {
+      "voice": {
+        "speed": 0.8
+      },
+      "id": "s10",
+      "text": "So when a lake sings, that's physics in action! Follow Fact Toonz!"
+    }
+  ]
+}
