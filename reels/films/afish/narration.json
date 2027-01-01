@@ -1,0 +1,149 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 34,
+  "pause": 0.4,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "it's": [
+      "its"
+    ],
+    "can't": [
+      "cant",
+      "can"
+    ],
+    "that's": [
+      "thats"
+    ],
+    "Fact": [
+      "facttunes",
+      "facttoons",
+      "fact"
+    ],
+    "don't": [
+      "dont",
+      "do"
+    ],
+    "glycoproteins": [
+      "glycoproteins",
+      "glycoprotein",
+      "glyco",
+      "proteins",
+      "glycol"
+    ],
+    "Celsius": [
+      "celsius"
+    ],
+    "isn't": [
+      "isnt",
+      "is"
+    ],
+    "minus": [
+      "minus"
+    ],
+    "built-in": [
+      "builtin",
+      "built",
+      "in"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s1",
+      "text": "Some fish have natural antifreeze in their bodies!",
+      "pauseAfter": 0.4
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s2",
+      "text": "These Antarctic fish live in seawater close to minus two degrees Celsius."
+    },
+    {
+      "voice": {
+        "speed": 0.98
+      },
+      "id": "s3",
+      "text": "Without protection, growing ice crystals could badly damage their bodies."
+    },
+    {
+      "voice": {
+        "speed": 0.9
+      },
+      "id": "s4",
+      "text": "Their secret? Molecules called antifreeze glycoproteins.",
+      "pauseAfter": 0.45
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s5",
+      "text": "They stick to the surfaces of tiny ice crystals."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "By stopping crystal growth, they help keep body fluids from freezing."
+    },
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s7",
+      "text": "It evolved naturally. It's not car antifreeze!",
+      "pauseAfter": 0.4
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s8",
+      "text": "It helps these fish thrive in the icy Southern Ocean."
+    },
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s9",
+      "text": "Nature found a clever way to avoid freezing.",
+      "pauseAfter": 0.6
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s10",
+      "text": "A fish with built-in protection against ice! Isn't nature incredible? Follow Fact Toonz!"
+    }
+  ]
+}
