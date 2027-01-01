@@ -1,0 +1,152 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 34,
+  "pause": 0.4,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons"
+    ],
+    "it's": [
+      "its"
+    ],
+    "can't": [
+      "cant",
+      "can"
+    ],
+    "that's": [
+      "thats"
+    ],
+    "Fact": [
+      "facttunes",
+      "facttoons",
+      "fact"
+    ],
+    "don't": [
+      "dont",
+      "do"
+    ],
+    "Milky": [
+      "milky"
+    ],
+    "2013": [
+      "twenty thirteen",
+      "2013",
+      "twentythirteen"
+    ],
+    "twenty": [
+      "twenty",
+      "2013"
+    ],
+    "thirteen": [
+      "thirteen",
+      "2013"
+    ],
+    "planetarium": [
+      "planetarium",
+      "planetariums"
+    ],
+    "dung": [
+      "dung",
+      "done",
+      "dun"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s1",
+      "text": "This tiny beetle can use our galaxy as a compass!",
+      "pauseAfter": 0.45
+    },
+    {
+      "voice": {
+        "speed": 0.9
+      },
+      "id": "s2",
+      "text": "Some African dung beetles roll balls of dung away from rivals."
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s3",
+      "text": "A straight line is the quickest way out of the crowd."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s4",
+      "text": "Even on moonless nights, they can roll remarkably straight paths."
+    },
+    {
+      "voice": {
+        "speed": 0.96
+      },
+      "id": "s5",
+      "text": "But when clouds hid the sky, their paths became less direct."
+    },
+    {
+      "voice": {
+        "speed": 1.0
+      },
+      "id": "s6",
+      "text": "In twenty thirteen, scientists tested them inside a planetarium."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s7",
+      "text": "Just the Milky Way worked about as well as a full starry sky.",
+      "pauseAfter": 0.5
+    },
+    {
+      "voice": {
+        "speed": 0.98
+      },
+      "id": "s8",
+      "text": "That glowing band helps them keep a direction, not find a destination.",
+      "pauseAfter": 0.55
+    },
+    {
+      "voice": {
+        "speed": 0.9
+      },
+      "id": "s9",
+      "text": "They don't need to spot single stars.",
+      "pauseAfter": 0.8
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s10",
+      "text": "A tiny insect, guided by the Milky Way! Nature is amazing! Follow Fact Toonz!"
+    }
+  ]
+}
