@@ -1,0 +1,183 @@
+{
+  "fps": 30,
+  "provider": "kokoro",
+  "voice": {
+    "name": "af_heart",
+    "speed": 1.0,
+    "lang": "en-us",
+    "note": "Kokoro-82M v1.0 (Apache-2.0), run locally through kokoro-onnx (bin/kokoro-tts); model files from the kokoro-onnx GitHub release model-files-v1.0"
+  },
+  "lead": 6,
+  "tail": 34,
+  "pause": 0.3,
+  "lang": "en",
+  "aliases": {
+    "Toonz": [
+      "toons",
+      "tunes",
+      "toonz",
+      "facttunes",
+      "facttoons",
+      "factunes",
+      "factoons"
+    ],
+    "FactToonz": [
+      "facttunes",
+      "facttoons",
+      "facttoonz",
+      "facttunez",
+      "fact",
+      "tunes",
+      "toons",
+      "factunes",
+      "factoons"
+    ],
+    "it's": [
+      "its"
+    ],
+    "can't": [
+      "cant",
+      "can"
+    ],
+    "that's": [
+      "thats"
+    ],
+    "Fact": [
+      "facttunes",
+      "facttoons",
+      "fact",
+      "factunes",
+      "factoons"
+    ],
+    "don't": [
+      "dont",
+      "do"
+    ],
+    "isn't": [
+      "isnt",
+      "is"
+    ],
+    "kelvin": [
+      "kelvin",
+      "kelvins",
+      "calvin"
+    ],
+    "2001": [
+      "two thousand one",
+      "2001",
+      "two",
+      "thousand",
+      "one"
+    ],
+    "5,000": [
+      "five thousand",
+      "5000",
+      "five",
+      "thousand"
+    ],
+    "shockwave": [
+      "shockwave",
+      "shock",
+      "wave"
+    ],
+    "high-speed": [
+      "highspeed",
+      "high",
+      "speed"
+    ],
+    "low-pressure": [
+      "lowpressure",
+      "low",
+      "pressure"
+    ],
+    "super-powerful": [
+      "superpowerful",
+      "super",
+      "powerful"
+    ],
+    "shrimp's": [
+      "shrimps",
+      "shrimp"
+    ],
+    "doesn't": [
+      "doesnt",
+      "does"
+    ]
+  },
+  "lines": [
+    {
+      "voice": {
+        "speed": 0.96
+      },
+      "id": "s1",
+      "text": "Imagine a tiny shrimp making a bubble nearly as hot as the Sun's surface!",
+      "pauseAfter": 0.4
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s2",
+      "text": "Meet the pistol shrimp, with one super-powerful claw."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s3",
+      "text": "Its claw snaps shut, shooting out a high-speed jet of water."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s4",
+      "text": "The jet is so fast, it tears open a low-pressure bubble."
+    },
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s5",
+      "text": "Then the bubble collapses, releasing a powerful shockwave.",
+      "pauseAfter": 0.4
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s6",
+      "text": "Scientists even detected a tiny flash of light."
+    },
+    {
+      "voice": {
+        "speed": 0.98
+      },
+      "id": "s7",
+      "text": "A study in two thousand one estimated at least five thousand kelvin inside the bubble.",
+      "display": "A study in 2001 estimated at least 5,000 kelvin inside the bubble."
+    },
+    {
+      "voice": {
+        "speed": 0.92
+      },
+      "id": "s8",
+      "text": "But the shrimp stays cool. The heat lasts an instant, in a tiny bubble.",
+      "pauseAfter": 0.6
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s9",
+      "text": "The snap can stun small prey and defend the shrimp's home."
+    },
+    {
+      "voice": {
+        "speed": 0.95
+      },
+      "id": "s10",
+      "text": "One tiny claw, incredible physics! Nature is amazing! Follow Fact Toonz!"
+    }
+  ]
+}

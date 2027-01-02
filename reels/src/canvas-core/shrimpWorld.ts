@@ -159,7 +159,7 @@ export const shrimpPose = (s: Shrimp, f: number, o: ShrimpPose = {}) => {
 };
 /** the lids are hemispheres over the eye tops: built as full spheres clipped by thetaLength */
 const LIDG = new THREE.SphereGeometry(0.061, 32, 16, 0, TAU, 0, Math.PI * 0.5);
-const fixLids = (s: Shrimp) => s.lids.forEach((l) => { l.geometry = LIDG; });
+export const fixLids = (s: Shrimp) => s.lids.forEach((l) => { l.geometry = LIDG; });
 
 // ---------------------------------------------------------------- THE CRAB (shot 9)
 export type Crab = { root: THREE.Group; body: THREE.Group; eyes: THREE.Group[]; pupils: THREE.Mesh[]; claws: THREE.Group[]; legs: { a: THREE.Mesh; b: THREE.Mesh; hip: THREE.Vector3; side: number; k: number }[]; stars: THREE.Group };
@@ -227,7 +227,7 @@ const buildHelmet = (): Helmet => {
 // ---------------------------------------------------------------- the physics pieces
 export type Jet = { root: THREE.Group; cone: THREE.Mesh; core: THREE.Mesh; mat: THREE.MeshBasicMaterial; drops: THREE.InstancedMesh; low: THREE.Mesh };
 const NDROP = 70;
-const buildJet = (): Jet => {
+export const buildJet = (): Jet => {
   const root = new THREE.Group();
   const cg = new THREE.CylinderGeometry(0.11, 0.035, 1, 32, 1, true); cg.translate(0, 0.5, 0); cg.rotateX(Math.PI / 2);   // base at 0, along +z
   const mat = new THREE.MeshBasicMaterial({ color: "#3fb0ff", map: STREAK, transparent: true, opacity: 0.5, depthWrite: false, toneMapped: false, side: THREE.DoubleSide, fog: false });
@@ -252,7 +252,7 @@ export const setJet = (j: Jet, f: number, L: number, k: number) => {
   j.drops.instanceMatrix.needsUpdate = true;
 };
 export type Bubble = { root: THREE.Group; skin: THREE.Mesh; rim: THREE.Mesh; glow: THREE.Mesh; core: THREE.Mesh; coreGlow: THREE.Mesh; flash: THREE.Group; flashStar: THREE.Mesh; flashGlow: THREE.Mesh };
-const buildBubble = (): Bubble => {
+export const buildBubble = (): Bubble => {
   const root = new THREE.Group();
   const skin = mesh(sphere(1, 64, 40), new THREE.MeshPhysicalMaterial({ color: "#e6fbff", roughness: 0.02, metalness: 0, transparent: true, opacity: 0.2, clearcoat: 1, clearcoatRoughness: 0.02, iridescence: 0.8, iridescenceIOR: 1.3, depthWrite: false, envMapIntensity: 1.6 })); root.add(skin);
   const rim = mesh(sphere(1.005, 64, 40), fresnel("#aef0ff", 0.9, 2.4)); root.add(rim);
@@ -280,7 +280,7 @@ export const setBubble = (b: Bubble, r: number, o: { heat?: number; flash?: numb
 };
 export type Wave = { root: THREE.Group; shells: THREE.Mesh[]; rings: THREE.Mesh[] };
 const NWAVE = 4;
-const buildWave = (): Wave => {
+export const buildWave = (): Wave => {
   const root = new THREE.Group(), shells: THREE.Mesh[] = [], rings: THREE.Mesh[] = [];
   for (let i = 0; i < NWAVE; i++) {
     const s = mesh(sphere(1, 64, 40), fresnel("#9feaff", 1, 3.2)); root.add(s); shells.push(s);
@@ -302,7 +302,7 @@ export const setWave = (wv: Wave, t: number, o: { speed?: number; gap?: number; 
 };
 
 // ---------------------------------------------------------------- props
-const buildBurrow = (): THREE.Group => {
+export const buildBurrow = (): THREE.Group => {
   const g = new THREE.Group(), m = new THREE.MeshPhysicalMaterial({ color: "#a7896a", roughness: 0.85, sheen: 0.4, sheenColor: new THREE.Color("#e8cfa8") }), m2 = new THREE.MeshPhysicalMaterial({ color: "#8f86b8", roughness: 0.85, sheen: 0.3, sheenColor: new THREE.Color("#c9c2ee") });
   const parts: [number, number, number, number, number, number, number][] = [[-0.55, 0.22, 0, 0.42, 0.45, 0.45, 0], [0.55, 0.22, 0.02, 0.45, 0.48, 0.45, 1], [0, 0.6, -0.04, 0.8, 0.3, 0.48, 0], [-0.25, 0.12, -0.38, 0.5, 0.3, 0.35, 1], [0.35, 0.1, -0.42, 0.45, 0.26, 0.35, 0]];
   parts.forEach(([x, y, z, sx, sy, sz, k], i) => { const r = mesh(lumpy(1, 700 + i, 0.16), k ? m2 : m); r.position.set(x, y, z); r.scale.set(sx, sy, sz); g.add(r); });
